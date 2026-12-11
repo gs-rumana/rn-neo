@@ -59,11 +59,17 @@ export default function App() {
 | `Card` | `Box` with opinionated defaults — border, shadow, and surface background enabled. |
 | `Text` | Theme-aware typography with font size, weight, and color tokens. |
 | `Badge` | Small label for status indicators, tags, and counts. |
+| `Alert` | Inline callout with a title, description, and automatic text color. |
 | `Pressable` | Touchable container with a physical press animation. |
 | `Input` | Styled text input with animated shadow on focus. |
+| `Select` | Picker with a pressable trigger and a list of options, in a dialog or a bottom sheet. |
 | `Checkbox` | Toggleable checkbox with press animation and icon. |
 | `Radio` | Radio button with animated inner dot. |
 | `Switch` | Toggle switch with sliding thumb animation. |
+| `Tabs` | Tab list with panels, controlled or uncontrolled. |
+| `Progress` | Bordered progress bar with an animated fill. |
+| `Skeleton` | Pulsing placeholder for content that is loading. |
+| `Toaster` / `toast()` | Transient notifications you can fire from anywhere. |
 
 ## Customization
 

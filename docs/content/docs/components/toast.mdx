@@ -1,0 +1,124 @@
+---
+title: Toast
+description: Transient notifications you can fire from anywhere
+---
+
+Short messages that appear at the edge of the screen and dismiss themselves.
+Mount `Toaster` once, then call `toast()` from anywhere — a press handler, an
+async function, a file with no component in it.
+
+## Setup
+
+Render `Toaster` once, inside `NeoProvider` and after your app's content, in a
+view that fills the screen.
+
+```tsx
+import { NeoProvider, Toaster } from 'rn-neo';
+
+export default function App() {
+  return (
+    <NeoProvider>
+      <View style={{ flex: 1 }}>
+        <YourApp />
+        <Toaster />
+      </View>
+    </NeoProvider>
+  );
+}
+```
+
+## Usage
+
+```tsx
+import { toast } from 'rn-neo';
+
+toast('Draft saved');
+
+toast('Draft saved', { description: 'You can keep editing.' });
+
+toast.success('Profile updated');
+toast.warning('Storage almost full');
+toast.error('Upload failed', { description: 'Check your connection.' });
+
+// Stays until it is pressed or dismissed
+const id = toast('Uploading…', { duration: 0 });
+
+// Update it in place by passing the same id
+toast.success('Uploaded', { id });
+
+// Dismiss one, or all of them
+toast.dismiss(id);
+toast.dismiss();
+```
+
+## Behavior
+
+- Each toast is an [Alert](/docs/components/alert), so it has the same border,
+  hard shadow and automatic text color. `toast.success`, `toast.warning` and
+  `toast.error` set the matching `backgroundColor`.
+- A toast dismisses itself after `duration` milliseconds (`3000` by default) and
+  when pressed. `duration: 0` keeps it until then.
+- Calling `toast()` with the `id` of a toast that is still showing replaces its
+  content and restarts its timer.
+- At most `max` toasts show at once (`3` by default). A new toast beyond that
+  dismisses the oldest.
+- Toasts slide in from the edge and the stack closes up when one leaves. The
+  motion is skipped when `animation` is off in the theme.
+- Touches outside a toast pass through to the screen underneath.
+
+<Callout type="warn">`Toaster` renders in the normal view tree, so toasts appear
+**behind** an open `Dialog` or `Select`, which use the native `Modal`.</Callout>
+
+### Safe areas
+
+rn-neo has no safe-area dependency, so `Toaster` uses a fixed `offset` from the
+edge: `56` at the top and `40` at the bottom on native, `16` on web. If that
+doesn't clear the notch or home indicator on your layout, pass your own:
+
+```tsx
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+const insets = useSafeAreaInsets();
+
+<Toaster offset={insets.top + 8} />
+```
+
+## API
+
+### toast
+
+| Call                              | Description                                                |
+| :-------------------------------- | :--------------------------------------------------------- |
+| `toast(title, options?)`          | Shows a toast and returns its id.                          |
+| `toast(options)`                  | Same, with the title inside the options.                   |
+| `toast.success(title, options?)`  | Toast with a `success` background.                         |
+| `toast.warning(title, options?)`  | Toast with a `warning` background.                         |
+| `toast.error(title, options?)`    | Toast with an `error` background.                          |
+| `toast.dismiss(id?)`              | Dismisses one toast, or all of them when called bare.      |
+
+### Options
+
+| Option            | Type                 | Default             | Description                                            |
+| :---------------- | :------------------- | :------------------ | :----------------------------------------------------- |
+| `title`           | `string`             | —                   | Bold heading.                                          |
+| `description`     | `string`             | —                   | Text below the title.                                  |
+| `icon`            | `ReactNode`          | —                   | Element rendered to the left of the text.              |
+| `backgroundColor` | `BgColors \| string` | `'surface'`         | Background. The text color follows it.                 |
+| `duration`        | `number`             | From `Toaster`      | Milliseconds before it dismisses. `0` keeps it open.   |
+| `id`              | `string`             | Generated           | Pass an existing id to update that toast.              |
+| `onPress`         | `() => void`         | —                   | Called when the toast is pressed, before it dismisses. |
+
+### Toaster
+
+| Prop       | Type                   | Default     | Description                                       |
+| :--------- | :--------------------- | :---------- | :------------------------------------------------ |
+| `position` | `'top' \| 'bottom'`    | `'top'`     | Edge of the screen the toasts stack from.         |
+| `offset`   | `number`               | See above   | Distance from that edge.                          |
+| `max`      | `number`               | `3`         | Most toasts shown at once.                        |
+| `duration` | `number`               | `3000`      | Default lifetime of a toast, in milliseconds.     |
+| `style`    | `StyleProp<ViewStyle>` | —           | Style applied to the container around the stack.  |
+
+## Accessibility
+
+Each toast sets `accessibilityRole="alert"` and a polite live region, so screen
+readers announce it when it appears.

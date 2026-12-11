@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Alert Component:** Inline callout built on `Box`, with `title`, `description`, an `icon` slot and a text color picked from `backgroundColor`.
+- **Progress Component:** Determinate progress bar with `value` / `max`, three sizes, a `fillColor` and an animated fill.
+- **Skeleton Component:** Pulsing loading placeholder with `width`, `height` and the usual border, radius and background props.
+- **Tabs Components:** `Tabs`, `TabsList`, `TabsTrigger` and `TabsContent`, controlled through `value` / `onChange` or uncontrolled through `defaultValue`.
+- **Select Component:** Controlled picker with a `Pressable` trigger and an option list in a centered modal panel. Supports a `title`, a `placeholder`, disabled options and `string` or `number` values. Set `presentation="sheet"` to open the options in a bottom sheet instead.
+- **Toast:** `toast()`, `toast.success()`, `toast.warning()`, `toast.error()` and `toast.dismiss()`, rendered by a `Toaster` you mount once. Toasts stack from the top or bottom, dismiss themselves or on press, and can be updated in place by id.
+
 ### Changed
 
 - **One-step setup:** `Checkbox` draws its tick with views instead of the `NeoIcons` font, so installing the package is the whole setup. There's no font to link or `expo prebuild` to run, and the tick also works in Expo Go and Snack.
