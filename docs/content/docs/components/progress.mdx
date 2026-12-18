@@ -24,6 +24,7 @@ import { Progress } from 'rn-neo';
 
 - `value` is read against `max`, which defaults to `1`. Values outside the range
   are clamped, so `value={1.2}` shows a full bar.
+- A ratio that is not a number, such as `0 / 0`, shows an empty bar.
 - The fill width animates when `value` changes and `animation` is enabled in the
   theme.
 - A divider line closes the fill while it is partway. At `0` and at `max` the
@@ -61,5 +62,7 @@ reference.</Callout>
 
 ## Accessibility
 
-Progress sets `accessibilityRole="progressbar"` and reports the value as a
-percentage through `accessibilityValue` (`min: 0`, `max: 100`).
+Progress is `accessible`, so screen readers focus the bar as one element. It
+sets `accessibilityRole="progressbar"` and reports the value as a percentage
+through `aria-valuenow`, with `aria-valuemin` `0` and `aria-valuemax` `100`,
+on native and web. Pass `accessible={false}` to opt out.

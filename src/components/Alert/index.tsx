@@ -1,4 +1,4 @@
-import { forwardRef, memo } from 'react';
+import { Children, forwardRef, memo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import Box, { type BoxRef } from '../Box';
@@ -8,6 +8,7 @@ import { useNeo } from '../../core/hooks/useNeo';
 
 import { resolveColorFromBG } from '../../resolvers/colors';
 
+import type { Colors } from '../../typings';
 import type { AlertProps } from '../../typings/components';
 
 const Alert = memo(
@@ -57,7 +58,7 @@ const Alert = memo(
 
             {description ? <Text color={color}>{description}</Text> : null}
 
-            {children}
+            {wrapText(children, color)}
           </View>
         </Box>
       );
@@ -66,6 +67,35 @@ const Alert = memo(
 );
 
 Alert.displayName = 'Alert';
+
+// Bare strings must sit inside Text on native. Adjacent runs share one Text
+// so `You have {n} new messages` stays one paragraph.
+const wrapText = (children: ReactNode, color: Colors) => {
+  const nodes: ReactNode[] = [];
+  let run = '';
+
+  const flush = () => {
+    if (!run) return;
+    nodes.push(
+      <Text key={`text-${nodes.length}`} color={color}>
+        {run}
+      </Text>
+    );
+    run = '';
+  };
+
+  Children.toArray(children).forEach((child) => {
+    if (typeof child === 'string' || typeof child === 'number') {
+      run += child;
+    } else {
+      flush();
+      nodes.push(child);
+    }
+  });
+  flush();
+
+  return nodes;
+};
 
 export default Alert;
 

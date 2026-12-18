@@ -1,4 +1,5 @@
 import {
+  type ComponentRef,
   createContext,
   forwardRef,
   memo,
@@ -48,6 +49,8 @@ function useTabs(component: string) {
 }
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+type TabsTriggerRef = ComponentRef<typeof Pressable>;
 
 export const Tabs = memo(
   forwardRef<BoxRef, TabsProps>(
@@ -115,81 +118,89 @@ export const TabsList = memo(
 
 TabsList.displayName = 'TabsList';
 
-export const TabsTrigger = memo(function TabsTrigger({
-  value,
-  children,
-  disabled,
-  onPress,
-  style,
+export const TabsTrigger = memo(
+  forwardRef<TabsTriggerRef, TabsTriggerProps>(
+    (
+      {
+        value,
+        children,
+        disabled,
+        onPress,
+        style,
 
-  activeBackgroundColor = 'primary',
-  radius,
+        activeBackgroundColor = 'primary',
+        radius,
 
-  fontFamily,
-  fontSize,
-  fontWeight = 'bold',
-  textColor = 'onSurface',
+        fontFamily,
+        fontSize,
+        fontWeight = 'bold',
+        textColor = 'onSurface',
 
-  ...props
-}: TabsTriggerProps) {
-  const { theme } = useNeo();
-  const tabs = useTabs('TabsTrigger');
+        ...props
+      },
+      ref
+    ) => {
+      const { theme } = useNeo();
+      const tabs = useTabs('TabsTrigger');
 
-  const active = tabs.value === value;
+      const active = tabs.value === value;
 
-  // Inactive triggers keep a transparent border so the row doesn't shift when the tab changes.
-  const borderStyles = useBorderStyles({ radius });
+      // Inactive triggers keep a transparent border so the row doesn't shift when the tab changes.
+      const borderStyles = useBorderStyles({ radius });
 
-  const triggerStyles = useMemo<ViewStyle>(
-    () => ({
-      backgroundColor: active
-        ? resolveColors(activeBackgroundColor, theme.colors)
-        : 'transparent',
-      borderColor: active ? borderStyles.borderColor : 'transparent',
-      opacity: disabled ? 0.5 : 1,
-      ...(theme.animation && {
-        transitionProperty: ['backgroundColor', 'borderColor', 'opacity'],
-        transitionDuration: theme.animationDuration,
-        transitionTimingFunction: 'ease-in-out',
-      }),
-    }),
-    [active, activeBackgroundColor, borderStyles, disabled, theme]
-  );
+      const triggerStyles = useMemo<ViewStyle>(
+        () => ({
+          backgroundColor: active
+            ? resolveColors(activeBackgroundColor, theme.colors)
+            : 'transparent',
+          borderColor: active ? borderStyles.borderColor : 'transparent',
+          opacity: disabled ? 0.5 : 1,
+          ...(theme.animation && {
+            transitionProperty: ['backgroundColor', 'borderColor', 'opacity'],
+            transitionDuration: theme.animationDuration,
+            transitionTimingFunction: 'ease-in-out',
+          }),
+        }),
+        [active, activeBackgroundColor, borderStyles, disabled, theme]
+      );
 
-  const handlePress: RNPressableProps['onPress'] = (event) => {
-    tabs.select(value);
-    onPress?.(event);
-  };
+      const handlePress: RNPressableProps['onPress'] = (event) => {
+        tabs.select(value);
+        onPress?.(event);
+      };
 
-  return (
-    <AnimatedPressable
-      accessibilityRole="tab"
-      accessibilityState={{ selected: active, disabled: !!disabled }}
-      disabled={disabled}
-      onPress={handlePress}
-      style={[styles.trigger, borderStyles, triggerStyles, style]}
-      {...props}
-    >
-      {typeof children === 'string' || typeof children === 'number' ? (
-        <Text
-          color={
-            active
-              ? resolveColorFromBG(activeBackgroundColor, theme.colors)
-              : textColor
-          }
-          fontFamily={fontFamily}
-          fontSize={fontSize}
-          fontWeight={fontWeight}
-          numberOfLines={1}
+      return (
+        <AnimatedPressable
+          ref={ref}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: active, disabled: !!disabled }}
+          disabled={disabled}
+          onPress={handlePress}
+          style={[styles.trigger, borderStyles, triggerStyles, style]}
+          {...props}
         >
-          {children}
-        </Text>
-      ) : (
-        children
-      )}
-    </AnimatedPressable>
-  );
-});
+          {typeof children === 'string' || typeof children === 'number' ? (
+            <Text
+              color={
+                active
+                  ? resolveColorFromBG(activeBackgroundColor, theme.colors)
+                  : textColor
+              }
+              fontFamily={fontFamily}
+              fontSize={fontSize}
+              fontWeight={fontWeight}
+              numberOfLines={1}
+            >
+              {children}
+            </Text>
+          ) : (
+            children
+          )}
+        </AnimatedPressable>
+      );
+    }
+  )
+);
 
 TabsTrigger.displayName = 'TabsTrigger';
 

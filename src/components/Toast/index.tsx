@@ -1,5 +1,17 @@
-import { memo, useEffect, useSyncExternalStore } from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import {
+  forwardRef,
+  memo,
+  useEffect,
+  useLayoutEffect,
+  useSyncExternalStore,
+} from 'react';
+import {
+  AccessibilityInfo,
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+} from 'react-native';
 import Animated, {
   FadeInDown,
   FadeInUp,
@@ -9,14 +21,19 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import Alert from '../Alert';
+import { type BoxRef } from '../Box';
 
 import { useNeo } from '../../core/hooks/useNeo';
 
-import { getSnapshot, subscribe, toast, type ToastItem } from './store';
+import {
+  configure,
+  getSnapshot,
+  subscribe,
+  toast,
+  type ToastItem,
+} from './store';
 
 import type { ToasterProps } from '../../typings/components';
-
-const ANIMATION_DURATION = 200;
 
 // Without a safe-area dependency, these clear the notch and the home indicator on most phones.
 const DEFAULT_OFFSET = Platform.select({
@@ -24,44 +41,51 @@ const DEFAULT_OFFSET = Platform.select({
   default: { top: 56, bottom: 40 },
 });
 
+// useEffect only on the server, where neither runs, to avoid the SSR warning.
+const useIsomorphicLayoutEffect =
+  Platform.OS === 'web' && !('document' in globalThis)
+    ? useEffect
+    : useLayoutEffect;
+
 type ToastCardProps = {
   item: ToastItem;
   position: NonNullable<ToasterProps['position']>;
-  duration: number;
 };
 
-const ToastCard = memo(function ToastCard({
-  item,
-  position,
-  duration,
-}: ToastCardProps) {
+const ToastCard = memo(function ToastCard({ item, position }: ToastCardProps) {
   const { theme } = useNeo();
 
-  const lifetime = item.duration ?? duration;
+  const label =
+    [item.title, item.description].filter(Boolean).join(', ') || undefined;
 
+  // iOS has no live regions, so native platforms announce each fire
+  // explicitly. On web the role="alert" wrapper below does it.
   useEffect(() => {
-    if (lifetime <= 0 || !Number.isFinite(lifetime)) {
-      return undefined;
+    if (Platform.OS !== 'web' && label) {
+      AccessibilityInfo.announceForAccessibilityWithOptions(label, {
+        queue: true,
+      });
     }
-
-    const timeout = setTimeout(() => toast.dismiss(item.id), lifetime);
-
-    return () => clearTimeout(timeout);
-    // The title and description are dependencies so an update in place restarts the clock.
-  }, [item.id, item.title, item.description, lifetime]);
+  }, [item.version, label]);
 
   const top = position === 'top';
+  const motion = theme.animation ? theme.animationDuration : undefined;
 
   return (
     <Animated.View
+      // A button's children are presentational on web, so the alert role
+      // goes on this wrapper rather than on the Alert inside the Pressable.
+      accessibilityRole={Platform.OS === 'web' ? 'alert' : undefined}
       style={styles.card}
-      {...(theme.animation && {
-        entering: (top ? FadeInUp : FadeInDown).duration(ANIMATION_DURATION),
-        exiting: (top ? FadeOutUp : FadeOutDown).duration(ANIMATION_DURATION),
-        layout: LinearTransition.duration(ANIMATION_DURATION),
+      {...(motion !== undefined && {
+        entering: (top ? FadeInUp : FadeInDown).duration(motion),
+        exiting: (top ? FadeOutUp : FadeOutDown).duration(motion),
+        layout: LinearTransition.duration(motion),
       })}
     >
       <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
         accessibilityHint="Dismisses the notification"
         onPress={() => {
           item.onPress?.();
@@ -69,7 +93,7 @@ const ToastCard = memo(function ToastCard({
         }}
       >
         <Alert
-          accessibilityLiveRegion="polite"
+          accessibilityRole="none"
           title={item.title}
           description={item.description}
           icon={item.icon}
@@ -80,47 +104,42 @@ const ToastCard = memo(function ToastCard({
   );
 });
 
-const Toaster = memo(function Toaster({
-  position = 'top',
-  offset,
-  max = 3,
-  duration = 3000,
-  style,
-}: ToasterProps) {
-  const items = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+const Toaster = memo(
+  forwardRef<BoxRef, ToasterProps>(
+    ({ position = 'top', offset, max = 3, duration = 3000, style }, ref) => {
+      const items = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 
-  const overflow = items.length - max;
+      // Timers and eviction run in the store; it only needs this Toaster's
+      // settings. A layout effect applies them before any passive effect in
+      // the tree, so a toast fired from a mount effect already gets them.
+      useIsomorphicLayoutEffect(() => {
+        configure({ duration, max });
+      }, [duration, max]);
 
-  useEffect(() => {
-    if (overflow > 0) {
-      getSnapshot()
-        .slice(0, overflow)
-        .forEach((item) => toast.dismiss(item.id));
+      // Guards the render until the store has applied this `max`.
+      const visible =
+        items.length > max ? items.slice(items.length - max) : items;
+
+      return (
+        <View
+          ref={ref}
+          style={[
+            styles.host,
+            { [position]: offset ?? DEFAULT_OFFSET[position] },
+            style,
+          ]}
+        >
+          {/* The newest toast sits nearest the edge the stack grows from. */}
+          {(position === 'top' ? [...visible].reverse() : visible).map(
+            (item) => (
+              <ToastCard key={item.id} item={item} position={position} />
+            )
+          )}
+        </View>
+      );
     }
-  }, [overflow]);
-
-  const visible = overflow > 0 ? items.slice(overflow) : items;
-
-  return (
-    <View
-      style={[
-        styles.host,
-        { [position]: offset ?? DEFAULT_OFFSET[position] },
-        style,
-      ]}
-    >
-      {/* The newest toast sits nearest the edge the stack grows from. */}
-      {(position === 'top' ? [...visible].reverse() : visible).map((item) => (
-        <ToastCard
-          key={item.id}
-          item={item}
-          position={position}
-          duration={duration}
-        />
-      ))}
-    </View>
-  );
-});
+  )
+);
 
 Toaster.displayName = 'Toaster';
 

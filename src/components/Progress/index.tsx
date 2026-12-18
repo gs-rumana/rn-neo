@@ -39,7 +39,10 @@ const Progress = memo(
 
       const borderEnabled = border ?? theme.border ?? false;
 
-      const ratio = max > 0 ? Math.min(Math.max(value / max, 0), 1) : 0;
+      const raw = value / max;
+      // NaN (e.g. 0 / 0) reads as empty; Infinity clamps to full.
+      const ratio =
+        max > 0 && !Number.isNaN(raw) ? Math.min(Math.max(raw, 0), 1) : 0;
       const percent = Math.round(ratio * 100);
 
       const fillBackground = useBackgroundStyles({
@@ -71,8 +74,12 @@ const Progress = memo(
       return (
         <Box
           ref={ref}
+          accessible
           accessibilityRole="progressbar"
-          accessibilityValue={{ min: 0, max: 100, now: percent }}
+          // aria-* rather than accessibilityValue, which react-native-web ignores.
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
           backgroundColor={backgroundColor}
           border={borderEnabled}
           borderColor={borderColor}

@@ -63,7 +63,7 @@ same.
 ```
 
 The sheet slides up when it opens (skipped when `animation` is off in the
-theme), spans the full width up to `640px`, and has square bottom corners and
+theme), spans the full width of the screen, and has square bottom corners and
 no shadow, since it runs off the edge of the screen. It closes the same way the
 panel does. It can't be dragged, because that needs a gesture library rn-neo
 doesn't depend on.
@@ -91,8 +91,9 @@ const insets = useSafeAreaInsets();
   Android, the hardware back button.
 - The selected option fills with `primary` and turns bold. Disabled options are
   dimmed and can't be pressed.
-- The panel is `100%` wide capped at `420px` (`640px` for a sheet) and at most
-  `70%` of the screen tall. Longer lists scroll.
+- The panel is `100%` wide capped at `420px` (a sheet is never capped) and at
+  most `70%` of the screen tall. Longer lists scroll.
+- A `ref` is forwarded to the trigger.
 - The panel takes its background, border, radius and shadow from the same props
   as the trigger, so the two always match.
 

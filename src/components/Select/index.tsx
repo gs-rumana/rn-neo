@@ -1,4 +1,12 @@
-import { memo, useState } from 'react';
+import {
+  type ForwardedRef,
+  forwardRef,
+  memo,
+  type ReactElement,
+  type RefAttributes,
+  useMemo,
+  useState,
+} from 'react';
 import {
   Modal,
   Platform,
@@ -10,7 +18,7 @@ import {
 import Animated from 'react-native-reanimated';
 
 import Box from '../Box';
-import Pressable from '../Pressable';
+import Pressable, { type PressableRef } from '../Pressable';
 import Text from '../Text';
 
 import { useNeo } from '../../core/hooks/useNeo';
@@ -29,50 +37,49 @@ const DEFAULT_BOTTOM_INSET = Platform.select({
   default: 0,
 });
 
-const slideUp = {
-  animationName: {
-    from: { transform: [{ translateY: '100%' }] },
-    to: { transform: [{ translateY: '0%' }] },
-  },
-  animationDuration: 250,
-  animationTimingFunction: 'ease-out',
+const slideUpKeyframes = {
+  from: { transform: [{ translateY: '100%' }] },
+  to: { transform: [{ translateY: '0%' }] },
 } as const;
 
-function Select<T extends string | number = string>({
-  value,
-  onChange,
-  options,
-  placeholder = 'Select…',
-  title,
-  disabled,
-  style,
+function Select<T extends string | number = string>(
+  {
+    value,
+    onChange,
+    options,
+    placeholder = 'Select…',
+    title,
+    disabled,
+    style,
 
-  presentation = 'dialog',
-  bottomInset = DEFAULT_BOTTOM_INSET,
+    presentation = 'dialog',
+    bottomInset = DEFAULT_BOTTOM_INSET,
 
-  backgroundColor = 'surface',
-  activeBackgroundColor = 'primary',
-  backdropColor = 'rgba(0,0,0,0.5)',
+    backgroundColor = 'surface',
+    activeBackgroundColor = 'primary',
+    backdropColor = 'rgba(0,0,0,0.5)',
 
-  border,
-  borderColor,
-  borderSize,
-  radius,
+    border,
+    borderColor,
+    borderSize,
+    radius,
 
-  shadow,
-  shadowColor,
-  shadowSize,
+    shadow,
+    shadowColor,
+    shadowSize,
 
-  fontFamily,
-  fontSize,
-  fontWeight,
-  textColor,
+    fontFamily,
+    fontSize,
+    fontWeight,
+    textColor,
 
-  accessibilityLabel,
-  testID,
+    accessibilityLabel,
+    testID,
 
-  ...spacingProps
-}: SelectProps<T>) {
+    ...spacingProps
+  }: SelectProps<T>,
+  ref: ForwardedRef<PressableRef>
+) {
   const { theme } = useNeo();
 
   const [open, setOpen] = useState(false);
@@ -87,11 +94,24 @@ function Select<T extends string | number = string>({
 
   const sheet = presentation === 'sheet';
 
+  const slideUp = useMemo(
+    () =>
+      theme.animation
+        ? ({
+            animationName: slideUpKeyframes,
+            animationDuration: theme.animationDuration,
+            animationTimingFunction: 'ease-out',
+          } as const)
+        : undefined,
+    [theme.animation, theme.animationDuration]
+  );
+
   const close = () => setOpen(false);
 
   return (
     <>
       <Pressable
+        ref={ref}
         accessibilityRole="combobox"
         accessibilityLabel={accessibilityLabel}
         accessibilityState={{ disabled: !!disabled, expanded: open }}
@@ -160,7 +180,7 @@ function Select<T extends string | number = string>({
                     styles.panel,
                     styles.sheet,
                     { paddingBottom: bottomInset },
-                    theme.animation && slideUp,
+                    slideUp,
                   ]
                 : [styles.panel, styles.dialog]
             }
@@ -234,10 +254,14 @@ function Select<T extends string | number = string>({
   );
 }
 
-Select.displayName = 'Select';
+const MemoSelect = memo(forwardRef(Select));
 
-// `memo` erases the type parameter, so it is put back with the cast.
-export default memo(Select) as typeof Select;
+MemoSelect.displayName = 'Select';
+
+// `memo` and `forwardRef` erase the type parameter, so it is put back with the cast.
+export default MemoSelect as <T extends string | number = string>(
+  props: SelectProps<T> & RefAttributes<PressableRef>
+) => ReactElement | null;
 
 const styles = StyleSheet.create({
   trigger: {
@@ -281,7 +305,6 @@ const styles = StyleSheet.create({
   },
   // Open at the bottom: the sheet continues past the edge of the screen instead of ending in a border.
   sheet: {
-    maxWidth: 640,
     borderBottomWidth: 0,
     borderBottomLeftRadius: 0,
     borderBottomRightRadius: 0,

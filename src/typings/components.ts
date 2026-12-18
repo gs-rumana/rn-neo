@@ -364,7 +364,7 @@ export interface ToastOptions {
    * Milliseconds before the toast dismisses itself. `0` keeps it until it is
    * pressed or dismissed with `toast.dismiss`.
    *
-   * Defaults to the `duration` of `Toaster`.
+   * Defaults to the `duration` of `Toaster`, or `3000` when none has mounted.
    */
   duration?: number;
 

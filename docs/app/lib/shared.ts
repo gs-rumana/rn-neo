@@ -19,6 +19,7 @@ export const npmUrl = 'https://www.npmjs.com/package/rn-neo';
 
 /** Every component exported from `rn-neo`, in alphabetical order. Drives counts and links on the landing page. */
 export const components = [
+  { name: 'Alert', slug: 'alert' },
   { name: 'Badge', slug: 'badge' },
   { name: 'Box', slug: 'box' },
   { name: 'Card', slug: 'card' },
@@ -26,7 +27,12 @@ export const components = [
   { name: 'Dialog', slug: 'dialog' },
   { name: 'Input', slug: 'input' },
   { name: 'Pressable', slug: 'pressable' },
+  { name: 'Progress', slug: 'progress' },
   { name: 'Radio', slug: 'radio' },
+  { name: 'Select', slug: 'select' },
+  { name: 'Skeleton', slug: 'skeleton' },
   { name: 'Switch', slug: 'switch' },
+  { name: 'Tabs', slug: 'tabs' },
   { name: 'Text', slug: 'text' },
+  { name: 'Toast', slug: 'toast' },
 ] as const;
