@@ -27,6 +27,9 @@ export async function loader({ params }: Route.LoaderArgs) {
   };
 }
 
+/** Fumadocs mutes these icons, which is too faint on our yellow buttons. Match the label instead. */
+const pageActionClass = '[&_svg]:text-current';
+
 const clientLoader = browserCollections.docs.createClientLoader({
   component(
     { toc, frontmatter, default: Mdx },
@@ -46,8 +49,9 @@ const clientLoader = browserCollections.docs.createClientLoader({
         <DocsTitle>{frontmatter.title}</DocsTitle>
         <DocsDescription>{frontmatter.description}</DocsDescription>
         <div className="flex flex-row gap-2 items-center border-b -mt-4 pb-6">
-          <MarkdownCopyButton markdownUrl={markdownUrl} />
+          <MarkdownCopyButton markdownUrl={markdownUrl} className={pageActionClass} />
           <ViewOptionsPopover
+            className={pageActionClass}
             markdownUrl={markdownUrl}
             githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${path}`}
           />
