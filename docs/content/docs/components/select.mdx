@@ -1,0 +1,148 @@
+---
+title: Select
+description: Picker with a trigger and a list of options
+---
+
+A controlled picker. The trigger shows the selected option and opens the list of
+options over a dimmed backdrop — in a centered panel, or in a sheet at the bottom
+of the screen. Both are built on React Native's `Modal`, like
+[Dialog](/docs/components/dialog).
+
+## Usage
+
+```tsx
+import { Select } from 'rn-neo';
+import { useState } from 'react';
+
+const [fruit, setFruit] = useState<string>();
+
+<Select
+  value={fruit}
+  onChange={setFruit}
+  placeholder="Pick a fruit"
+  title="Choose a fruit"
+  options={[
+    { label: 'Apple', value: 'apple' },
+    { label: 'Banana', value: 'banana' },
+    { label: 'Durian (sold out)', value: 'durian', disabled: true },
+  ]}
+/>
+```
+
+The value type is inferred from `options`, so numbers and string unions work
+without casts:
+
+```tsx
+const [size, setSize] = useState<'s' | 'm' | 'l'>('m');
+
+<Select
+  value={size}
+  onChange={setSize}
+  options={[
+    { label: 'Small', value: 's' },
+    { label: 'Medium', value: 'm' },
+    { label: 'Large', value: 'l' },
+  ]}
+/>
+```
+
+### Bottom sheet
+
+Set `presentation="sheet"` to open the options in a sheet attached to the bottom
+edge instead of a centered panel. Everything else about the component stays the
+same.
+
+```tsx
+<Select
+  presentation="sheet"
+  title="Choose a fruit"
+  value={fruit}
+  onChange={setFruit}
+  options={options}
+/>
+```
+
+The sheet slides up when it opens (skipped when `animation` is off in the
+theme), spans the full width of the screen, and has square bottom corners and
+no shadow, since it runs off the edge of the screen. It closes the same way the
+panel does. It can't be dragged, because that needs a gesture library rn-neo
+doesn't depend on.
+
+rn-neo has no safe-area dependency either, so the sheet leaves a fixed
+`bottomInset` below the last option: `34` on iOS, `24` on Android and `0` on
+web. Pass the real inset if your app has it:
+
+```tsx
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+const insets = useSafeAreaInsets();
+
+<Select presentation="sheet" bottomInset={insets.bottom} … />
+```
+
+## Behavior
+
+- Fully controlled: `value` picks the option shown in the trigger, and
+  `onChange` receives the value of the option the user pressed. While `value`
+  matches no option, the trigger shows `placeholder` in the `muted` color.
+- The trigger is a [Pressable](/docs/components/pressable), so it has the same
+  press animation, and its border and shadow follow the theme.
+- Picking an option closes the list. So does pressing the backdrop or, on
+  Android, the hardware back button.
+- The selected option fills with `primary` and turns bold. Disabled options are
+  dimmed and can't be pressed.
+- The panel is `100%` wide capped at `420px` (a sheet is never capped) and at
+  most `70%` of the screen tall. Longer lists scroll.
+- A `ref` is forwarded to the trigger.
+- The panel takes its background, border, radius and shadow from the same props
+  as the trigger, so the two always match.
+
+## Props
+
+### Select
+
+| Prop                    | Type                                  | Default             | Description                                         |
+| :---------------------- | :------------------------------------ | :------------------ | :-------------------------------------------------- |
+| `value`                 | `T`                                   | —                   | Value of the selected option.                       |
+| `onChange`              | `(value: T) => void`                  | **Required**        | Called with the value of the picked option.         |
+| `options`               | `SelectOption<T>[]`                   | **Required**        | `{ label, value, disabled? }` for each option.      |
+| `placeholder`           | `string`                              | `'Select…'`         | Shown while nothing is selected.                    |
+| `title`                 | `string`                              | —                   | Heading at the top of the option list.              |
+| `disabled`              | `boolean`                             | —                   | Disables the trigger and reduces its opacity.       |
+| `presentation`          | `'dialog' \| 'sheet'`                 | `'dialog'`          | Centered panel, or a sheet at the bottom edge.      |
+| `bottomInset`           | `number`                              | See above           | Space below the last option of a sheet.             |
+| `backgroundColor`       | `BgColors \| string`                  | `'surface'`         | Background of the trigger and the list.             |
+| `activeBackgroundColor` | `BgColors \| string`                  | `'primary'`         | Background of the selected option.                  |
+| `backdropColor`         | `string`                              | `'rgba(0,0,0,0.5)'` | Overlay color behind the list.                      |
+| `style`                 | `StyleProp<ViewStyle>`                | —                   | Style applied to the trigger.                       |
+
+`T` is `string | number`.
+
+### Font
+
+| Prop         | Type                             | Default                | Description                              |
+| :----------- | :------------------------------- | :--------------------- | :--------------------------------------- |
+| `textColor`  | `Colors \| string`               | Auto (from background) | Color of the label and the options.      |
+| `fontSize`   | `FontSize`                       | —                      | Font size of the label and the options.  |
+| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | —                      | Font weight token.                       |
+| `fontFamily` | `string`                         | —                      | Font family.                             |
+
+### Border and shadow
+
+<Callout>Accepts the standard border props (`border`, `borderSize`,
+`borderColor`, `radius`) and shadow props (`shadow`, `shadowSize`,
+`shadowColor`). They style both the trigger and the list, and default to the
+theme.</Callout>
+
+### Spacing
+
+<Callout>Accepts the standard `padding*` and `margin*` props, applied to the
+trigger. `padding` defaults to `'md'`, the same as `Input`. See
+[Box → Spacing](/docs/components/box#spacing) for the full list.</Callout>
+
+## Accessibility
+
+The trigger sets `accessibilityRole="combobox"` and passes `expanded` and
+`disabled` to `accessibilityState`. Options set `accessibilityRole="menuitem"`
+with `selected` and `disabled`. The backdrop is a labeled button
+("Close options").

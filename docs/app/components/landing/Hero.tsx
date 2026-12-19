@@ -16,7 +16,10 @@ import { cn } from '@/lib/utils';
 const headlineUnit =
   '[--h:min(6.6vw,6rem)] supports-[width:1cqi]:[--h:min(7.5cqi,7rem)]';
 
-const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const COUNT_WORDS = [
+  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
+];
 const countWord = COUNT_WORDS[components.length] ?? String(components.length);
 
 /**

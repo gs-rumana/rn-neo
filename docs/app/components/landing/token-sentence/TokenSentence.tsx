@@ -65,7 +65,7 @@ const INITIAL: State = { tokens: DEFAULTS, changed: [], rev: 0, dir: 1, delays: 
 /**
  * The interactive section that replaced the feature grid. The theme is written
  * as a sentence whose yellow words are controls; one reducer drives the
- * sentence, a live replica built from all ten components, and the NeoProvider
+ * sentence, a live replica built from rn-neo components, and the NeoProvider
  * code you would ship. Prerenders at DefaultLightTheme with no client branches.
  */
 export function TokenSentence() {

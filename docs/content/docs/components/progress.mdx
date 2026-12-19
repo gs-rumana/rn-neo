@@ -1,0 +1,68 @@
+---
+title: Progress
+description: Bordered bar with an animated fill
+---
+
+A determinate progress bar. The track is a bordered `Box` and the fill is a hard
+block of color that ends in the same line the border is drawn with.
+
+## Usage
+
+```tsx
+import { Progress } from 'rn-neo';
+
+<Progress value={0.4} />
+
+// Count against your own maximum
+<Progress value={3} max={5} />
+
+// Size, color and shape
+<Progress value={0.7} size="lg" fillColor="secondary" radius="full" shadow />
+```
+
+## Behavior
+
+- `value` is read against `max`, which defaults to `1`. Values outside the range
+  are clamped, so `value={1.2}` shows a full bar.
+- A ratio that is not a number, such as `0 / 0`, shows an empty bar.
+- The fill width animates when `value` changes and `animation` is enabled in the
+  theme.
+- A divider line closes the fill while it is partway. At `0` and at `max` the
+  track's own border does that job.
+- The shadow is off by default. Pass `shadow` to turn it on.
+
+## Size
+
+| Size | Height |
+| :--- | :----- |
+| `sm` | 12px   |
+| `md` | 18px   |
+| `lg` | 26px   |
+
+The height includes the border.
+
+## Props
+
+### Progress
+
+| Prop              | Type                   | Default      | Description                          |
+| :---------------- | :--------------------- | :----------- | :----------------------------------- |
+| `value`           | `number`               | **Required** | Current progress, from `0` to `max`. |
+| `max`             | `number`               | `1`          | Value that counts as complete.       |
+| `size`            | `'sm' \| 'md' \| 'lg'` | `'md'`       | Height of the bar.                   |
+| `fillColor`       | `BgColors \| string`   | `'primary'`  | Color of the filled part.            |
+| `backgroundColor` | `BgColors \| string`   | `'surface'`  | Color of the track.                  |
+
+### Box props
+
+<Callout>Progress renders a `Box`, so it also accepts the `Box` border, shadow
+and spacing props, plus `style`. `border` follows the theme and `shadow`
+defaults to `false`. See the [Box](/docs/components/box) page for the full
+reference.</Callout>
+
+## Accessibility
+
+Progress is `accessible`, so screen readers focus the bar as one element. It
+sets `accessibilityRole="progressbar"` and reports the value as a percentage
+through `aria-valuenow`, with `aria-valuemin` `0` and `aria-valuemax` `100`,
+on native and web. Pass `accessible={false}` to opt out.

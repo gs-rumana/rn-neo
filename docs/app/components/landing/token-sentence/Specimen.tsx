@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 import type { Resolved } from './tokens';
 
 /*
- * Web replicas of the ten rn-neo components, drawn only from the resolved
+ * Web replicas of rn-neo components, drawn only from the resolved
  * tokens. The math is ported from src/components/* and src/core/hooks/styles/*:
  * hard offset shadows, a divisor of 2 on pressed/checked/selected/focused
  * states, Pressable's s/4 sink that only runs when theme.animation is on,
@@ -327,7 +327,7 @@ export function Specimen({
   return (
     <div
       role="group"
-      aria-label="Live preview: a sign-up screen built from all ten rn-neo components"
+      aria-label="Live preview: a sign-up screen built from rn-neo components"
       className={cn(
         'relative w-[calc(100%-12px)] overflow-hidden border-2 border-border shadow-[12px_12px_0_0_var(--border)]',
         className,
