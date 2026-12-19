@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [0.5.0] - 2026-12-19
+
 ### Added
 
 - **Alert Component:** Inline callout built on `Box`, with `title`, `description`, an `icon` slot and a text color picked from `backgroundColor`.
