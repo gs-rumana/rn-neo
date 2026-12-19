@@ -10,7 +10,7 @@ background on by default, and it picks a readable text color from the background
 ## Usage
 
 ```tsx
-import { Alert } from 'rn-neo';
+import { Alert, Pressable, Text } from 'rn-neo';
 
 <Alert
   title="Heads up"
@@ -34,7 +34,7 @@ import { Alert } from 'rn-neo';
 
 ## Behavior
 
-- `title` renders as bold `lg` text and `description` as regular text below it.
+- `title` renders as `lg` text in the `bold` font and `description` as regular text below it.
   Both are optional.
 - `children` render under the description, for actions or richer content.
   Plain strings and numbers are wrapped in `Text` and render as body text, in

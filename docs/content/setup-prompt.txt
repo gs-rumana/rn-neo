@@ -1,0 +1,41 @@
+Set up rn-neo in this project. It's a Neobrutalism UI library for React Native.
+Docs index: https://rn-neo.gs-rumana.com/llms.txt
+Add .md to the end of a docs page URL to read it as Markdown.
+
+1. Check the project first: Expo or React Native CLI, the package manager (from
+   the lockfile), and the version. rn-neo needs react-native-reanimated 4.2 or
+   later, which only runs on the New Architecture. That means:
+   - Expo: SDK 55 or later. SDK 54 pins an older Reanimated, so it doesn't work
+     even though its React Native version is new enough.
+   - React Native CLI: React Native 0.80 or later.
+   If the project is older, stop and tell me. Don't upgrade it or force the
+   install.
+
+2. Install rn-neo, react-native-reanimated and react-native-worklets.
+   - Expo: npx expo install rn-neo react-native-reanimated react-native-worklets
+     This may add "rn-neo" to the plugins in app.json. That's harmless.
+   - React Native CLI: use the project's package manager. The latest Reanimated
+     only supports recent React Native versions, so pick the Reanimated and
+     Worklets versions that match this project:
+   https://docs.swmansion.com/react-native-reanimated/docs/guides/compatibility
+
+3. React Native CLI only (Expo handles this, so leave its Babel config alone):
+   - Add 'react-native-worklets/plugin' to babel.config.js as the last plugin.
+     If 'react-native-reanimated/plugin' is there, replace it.
+   - Install the iOS pods.
+
+4. Don't add NeoProvider, fonts or anything else, and don't restyle my screens.
+   Components work without them.
+
+5. Check it works: temporarily render this on a screen, run the type check and
+   bundle the app for one platform, then remove it.
+
+   import { Pressable, Text } from 'rn-neo';
+
+   <Pressable backgroundColor="primary">
+     <Text>Sign Up</Text>
+   </Pressable>
+
+6. Tell me what you changed, what you couldn't check, and the commands to clear
+   the Metro cache and rebuild the app. Reanimated has native code, so a reload
+   isn't enough unless I'm using Expo Go.

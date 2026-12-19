@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CodeBlock } from '@/components/landing/CodeBlock';
 import { githubUrl } from '@/lib/shared';
+import setupPrompt from '../../../content/setup-prompt.txt?raw';
 
 const PEERS = 'react-native-reanimated react-native-worklets';
 
@@ -21,7 +22,7 @@ const REANIMATED_GUIDE =
 const tabsListClass =
   'h-11 rounded-none bg-background p-1 shadow-[3px_3px_0_0_var(--border)]';
 const tabClass =
-  'h-full rounded-none px-3 font-mono text-[13px] font-bold focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground';
+  'h-full rounded-none px-3 max-[359px]:px-1.5 font-mono text-[13px] font-bold focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground';
 /** Below 390px the 41-character lines need a slightly smaller face to avoid scrolling the code pane. */
 const codeClass = 'max-[389px]:[&_pre]:px-3 max-[389px]:[&_pre]:text-[11.5px]';
 const tabsContentClass =
@@ -74,7 +75,8 @@ export function Install() {
               Install.
             </h3>
             <p className="mt-4 max-w-[34ch] text-base leading-relaxed text-fd-muted-foreground md:text-lg">
-              That&apos;s the whole setup: no provider, fonts or native linking. Reanimated 4 needs
+              Paste the prompt into your coding agent, or run the command yourself. That&apos;s the
+              whole setup: no provider, fonts or native linking. Reanimated 4 needs
               Worklets as a peer, and React Native CLI apps also need its Babel plugin. Follow the{' '}
               <a
                 href={REANIMATED_GUIDE}
@@ -89,14 +91,20 @@ export function Install() {
             </p>
           </div>
           <div className="min-w-0 pr-1">
-            <Tabs defaultValue="npm">
-              <TabsList aria-label="Package manager" className={tabsListClass}>
+            <Tabs defaultValue="prompt">
+              <TabsList aria-label="Install method" className={tabsListClass}>
+                <TabsTrigger value="prompt" className={tabClass}>
+                  prompt
+                </TabsTrigger>
                 {INSTALL.map(({ key }) => (
                   <TabsTrigger key={key} value={key} className={tabClass}>
                     {key}
                   </TabsTrigger>
                 ))}
               </TabsList>
+              <TabsContent value="prompt" className={tabsContentClass}>
+                <CodeBlock title="Setup prompt" code={setupPrompt} scrollable />
+              </TabsContent>
               {INSTALL.map(({ key, cmd }) => (
                 <TabsContent key={key} value={key} className={tabsContentClass}>
                   <Command base={cmd} />

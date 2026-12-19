@@ -22,7 +22,7 @@ const [selected, setSelected] = useState(false);
   onChange={setSelected}
   size="lg"
   backgroundColor={{ true: 'secondary', false: 'surface' }}
-  innerColor={{ true: 'onSecondary', false: 'transparent' }}
+  innerColor={{ true: 'onSecondary', false: 'onSurface' }}
 />
 
 // Disabled
@@ -44,10 +44,10 @@ const [value, setValue] = useState('a');
 
 ## Behavior
 
-- The inner dot scales from `0` to `1` when `selected` switches — a clean pop-in.
+- The inner dot shows when `selected` is `true`. It appears instantly, without a transition.
 - The dot size derives from the container minus padding; its radius scales with
   the container's radius.
-- The shadow offset multiplier doubles (`1×` → `2×`) when selected.
+- The shadow offset halves when selected, so the button looks pressed in.
 - When `disabled`, it renders at reduced opacity and ignores interactions.
 - Background / shadow / opacity transitions animate when `animation` is enabled.
 - `padding` defaults to the size preset value if not set explicitly.
@@ -64,14 +64,15 @@ const [value, setValue] = useState('a');
 
 ### Radio
 
-| Prop              | Type                                            | Default                                       | Description                                       |
-| :---------------- | :---------------------------------------------- | :-------------------------------------------- | :------------------------------------------------ |
-| `selected`        | `boolean`                                       | **Required**                                  | Current selected state.                           |
-| `onChange`        | `(selected: boolean) => void`                   | **Required**                                  | Called with the new value on press.               |
-| `disabled`        | `boolean`                                       | —                                             | Disables interaction and reduces opacity.         |
-| `size`            | `'sm' \| 'md' \| 'lg'`                          | `'md'`                                        | Controls the dimensions of the radio button.      |
-| `backgroundColor` | `Record<'true' \| 'false', BgColors \| string>` | `{ true: 'primary', false: 'surface' }`       | Background color for each state.                  |
-| `innerColor`      | `Record<'true' \| 'false', Colors \| string>`   | `{ true: 'onPrimary', false: 'transparent' }` | Inner dot color for each state.                   |
+| Prop              | Type                                            | Default                                       | Description                                  |
+| :---------------- | :---------------------------------------------- | :-------------------------------------------- | :------------------------------------------- |
+| `selected`        | `boolean`                                       | **Required**                                  | Current selected state.                      |
+| `onChange`        | `(selected: boolean) => void`                   | **Required**                                  | Called with the new value on press.          |
+| `disabled`        | `boolean`                                       | —                                             | Disables interaction and reduces opacity.    |
+| `size`            | `'sm' \| 'md' \| 'lg'`                          | `'md'`                                        | Controls the dimensions of the radio button. |
+| `backgroundColor` | `Record<'true' \| 'false', BgColors \| string>` | `{ true: 'primary', false: 'surface' }`       | Background color for each state.             |
+| `innerColor`      | `Record<'true' \| 'false', Colors \| string>`   | `{ true: 'onPrimary', false: 'transparent' }` | Inner dot color for each state.              |
+| `style`           | `ViewStyle`                                     | —                                             | Style applied to the radio button.           |
 
 ### Border
 
@@ -87,7 +88,7 @@ const [value, setValue] = useState('a');
 | Prop          | Type                   | Default    | Description                                |
 | :------------ | :--------------------- | :--------- | :----------------------------------------- |
 | `shadow`      | `boolean`              | From theme | Whether to show a shadow.                  |
-| `shadowSize`  | `ShadowSize \| number` | From theme | Shadow offset size. Doubles when selected. |
+| `shadowSize`  | `ShadowSize \| number` | From theme | Shadow offset size. Halves when selected.  |
 | `shadowColor` | `Colors \| string`     | From theme | Shadow color.                              |
 
 ### Spacing

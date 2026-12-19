@@ -22,7 +22,7 @@ import { Input } from 'rn-neo';
 
 ## Behavior
 
-- On focus, the shadow offset multiplier goes from `1×` to `2×` the resolved
+- On focus, the shadow offset shrinks to half the resolved
   `shadowSize` — a subtle depth change signalling the active state.
 - `placeholderTextColor` defaults to the `muted` token; `selectionColor`
   defaults to `primary`. Pass either explicitly to override.
@@ -62,7 +62,7 @@ import { Input } from 'rn-neo';
 | Prop          | Type                   | Default    | Description                           |
 | :------------ | :--------------------- | :--------- | :------------------------------------ |
 | `shadow`      | `boolean`              | From theme | Whether to show a shadow.             |
-| `shadowSize`  | `ShadowSize \| number` | From theme | Shadow offset size. Doubles on focus. |
+| `shadowSize`  | `ShadowSize \| number` | From theme | Shadow offset size. Halves on focus.  |
 | `shadowColor` | `Colors \| string`     | From theme | Shadow color.                         |
 
 ### Spacing

@@ -89,7 +89,7 @@ const insets = useSafeAreaInsets();
   press animation, and its border and shadow follow the theme.
 - Picking an option closes the list. So does pressing the backdrop or, on
   Android, the hardware back button.
-- The selected option fills with `primary` and turns bold. Disabled options are
+- The selected option fills with `primary` and uses the `bold` font. Disabled options are
   dimmed and can't be pressed.
 - The panel is `100%` wide capped at `420px` (a sheet is never capped) and at
   most `70%` of the screen tall. Longer lists scroll.
@@ -101,20 +101,22 @@ const insets = useSafeAreaInsets();
 
 ### Select
 
-| Prop                    | Type                                  | Default             | Description                                         |
-| :---------------------- | :------------------------------------ | :------------------ | :-------------------------------------------------- |
-| `value`                 | `T`                                   | —                   | Value of the selected option.                       |
-| `onChange`              | `(value: T) => void`                  | **Required**        | Called with the value of the picked option.         |
-| `options`               | `SelectOption<T>[]`                   | **Required**        | `{ label, value, disabled? }` for each option.      |
-| `placeholder`           | `string`                              | `'Select…'`         | Shown while nothing is selected.                    |
-| `title`                 | `string`                              | —                   | Heading at the top of the option list.              |
-| `disabled`              | `boolean`                             | —                   | Disables the trigger and reduces its opacity.       |
-| `presentation`          | `'dialog' \| 'sheet'`                 | `'dialog'`          | Centered panel, or a sheet at the bottom edge.      |
-| `bottomInset`           | `number`                              | See above           | Space below the last option of a sheet.             |
-| `backgroundColor`       | `BgColors \| string`                  | `'surface'`         | Background of the trigger and the list.             |
-| `activeBackgroundColor` | `BgColors \| string`                  | `'primary'`         | Background of the selected option.                  |
-| `backdropColor`         | `string`                              | `'rgba(0,0,0,0.5)'` | Overlay color behind the list.                      |
-| `style`                 | `StyleProp<ViewStyle>`                | —                   | Style applied to the trigger.                       |
+| Prop                    | Type                   | Default             | Description                                    |
+| :---------------------- | :--------------------- | :------------------ | :--------------------------------------------- |
+| `value`                 | `T`                    | —                   | Value of the selected option.                  |
+| `onChange`              | `(value: T) => void`   | **Required**        | Called with the value of the picked option.    |
+| `options`               | `SelectOption<T>[]`    | **Required**        | `{ label, value, disabled? }` for each option. |
+| `placeholder`           | `string`               | `'Select…'`         | Shown while nothing is selected.               |
+| `title`                 | `string`               | —                   | Heading at the top of the option list.         |
+| `disabled`              | `boolean`              | —                   | Disables the trigger and reduces its opacity.  |
+| `presentation`          | `'dialog' \| 'sheet'`  | `'dialog'`          | Centered panel, or a sheet at the bottom edge. |
+| `bottomInset`           | `number`               | See above           | Space below the last option of a sheet.        |
+| `backgroundColor`       | `BgColors \| string`   | `'surface'`         | Background of the trigger and the list.        |
+| `activeBackgroundColor` | `BgColors \| string`   | `'primary'`         | Background of the selected option.             |
+| `backdropColor`         | `string`               | `'rgba(0,0,0,0.5)'` | Overlay color behind the list.                 |
+| `style`                 | `StyleProp<ViewStyle>` | —                   | Style applied to the trigger.                  |
+| `accessibilityLabel`    | `string`               | —                   | Screen reader label of the trigger.            |
+| `testID`                | `string`               | —                   | Test id of the trigger.                        |
 
 `T` is `string | number`.
 

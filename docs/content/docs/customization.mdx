@@ -29,8 +29,14 @@ These two props have different responsibilities:
   every token (`sm`, `md`, `lg`, etc.) for spacing, radius, border size, shadow
   size, and font sizes. It also maps font weight names to font family strings.
 
-Both are optional and support **partial overrides** — you only need to provide
-what you want to change. Everything else falls back to the built-in defaults.
+Both are optional and support **partial overrides** — any top-level field you leave
+out falls back to the built-in default.
+
+<Callout type="warn">
+  Groups such as `colors`, `spacing` and `fonts` are replaced whole, not merged.
+  Spread the defaults first (`...DefaultLightTheme.colors`) or pass every token
+  in the group.
+</Callout>
 
 ---
 
@@ -77,8 +83,8 @@ export default function App() {
 
 ## Customizing the Theme
 
-The `theme` prop accepts a `NeoTheme` object. Every field is optional — spread the
-built-in theme and override only what you need.
+The `theme` prop accepts a `Partial<NeoTheme>`. Spread a built-in theme and override
+only what you need.
 
 ```tsx
 import { DefaultLightTheme } from 'rn-neo';
@@ -99,23 +105,24 @@ const myTheme: NeoTheme = {
 
 ### NeoTheme Reference
 
-| Prop                | Type          | Default    | Description                               |
-| :------------------ | :------------ | :--------- | :---------------------------------------- |
-| `dark`              | `boolean`     | `false`    | Marks the theme as dark. Used internally. |
-| `colors`            | `ColorTokens` | —          | Full color token map.                     |
-| `radius`            | `Radius`      | `'none'`   | Default radius for all components.        |
-| `borderSize`        | `BorderSize`  | `'medium'` | Default border width for all components.  |
-| `shadowSize`        | `ShadowSize`  | `'md'`     | Default shadow offset for all components. |
-| `border`            | `boolean`     | `true`     | Show borders globally by default.         |
-| `shadow`            | `boolean`     | `true`     | Show shadows globally by default.         |
-| `animation`         | `boolean`     | `true`     | Enable animations globally.               |
-| `animationDuration` | `number`      | `100`      | Duration for animations in ms.            |
+| Prop                | Type          | Default    | Description                                                                                                                          |
+| :------------------ | :------------ | :--------- | :----------------------------------------------------------------------------------------------------------------------------------- |
+| `dark`              | `boolean`     | `false`    | Marks the theme as dark. For your own code; components don't read it.                                                                |
+| `colors`            | `ColorTokens` | —          | Full color token map.                                                                                                                |
+| `radius`            | `Radius`      | `'none'`   | Default radius. `Badge` uses `'full'` instead.                                                                                       |
+| `borderSize`        | `BorderSize`  | `'medium'` | Default border width for all components.                                                                                             |
+| `shadowSize`        | `ShadowSize`  | `'md'`     | Default shadow offset for all components.                                                                                            |
+| `border`            | `boolean`     | `true`     | Show borders by default. `Box`, `Card`, `Alert`, `Dialog`, `Tabs` and `Toast` set their own default.                                 |
+| `shadow`            | `boolean`     | `true`     | Show shadows by default on `Pressable`, `Input`, `Select`, `Checkbox`, `Radio` and `Switch`. Other components set their own default. |
+| `animation`         | `boolean`     | `true`     | Enable component animations. The `Input` focus shadow, `Pressable` style changes, and the `Dialog` and `Select` fade always run.     |
+| `animationDuration` | `number`      | `100`      | Duration for animations in ms.                                                                                                       |
 
 ### Color Tokens
 
 Colors are defined as a flat map of semantic token names to hex strings. Every
-token has a foreground counterpart (e.g. `primary` and `onPrimary`) that
-components use for text and icons rendered on top of that color.
+token except `border`, `shadow` and `muted` has a foreground counterpart (e.g.
+`primary` and `onPrimary`) that components use for text and icons rendered on top
+of that color.
 
 | Token        | Pair           | Usage                          |
 | :----------- | :------------- | :----------------------------- |
@@ -134,16 +141,16 @@ components use for text and icons rendered on top of that color.
 
 ## Customizing the Config
 
-The `config` prop accepts a `NeoConfig` object. It defines the concrete pixel
+The `config` prop accepts a `Partial<NeoConfig>`. It defines the concrete pixel
 values for every design token used across the library, and maps font weight names
 to font families.
 
-Like `theme`, it supports partial overrides.
+Leave out any group you don't want to change, and pass every token in the ones you do.
 
 ```tsx
 import type { NeoConfig } from 'rn-neo';
 
-const myConfig: NeoConfig = {
+const myConfig: Partial<NeoConfig> = {
   spacing: {
     'xs': 4,
     'sm': 8,
@@ -221,7 +228,8 @@ const myConfig: NeoConfig = {
 #### Font weight tokens (`FontWeight`)
 
 Maps weight names to font family strings. The library uses these internally when
-rendering text with a specific `fontWeight` prop.
+rendering text with a specific `fontWeight` prop. All three default to the same
+system font, so `fontWeight="bold"` looks the same as `normal` until you set them.
 
 | Token    | Default    |
 | :------- | :--------- |
@@ -253,7 +261,7 @@ looks.
 <Box />
 
 // Overrides radius and shadow for this instance only
-<Box radius="lg" shadowSize="sm" shadowColor="primary" />
+<Box shadow radius="lg" shadowSize="sm" shadowColor="primary" />
 
 // Disables border for this button only
 <Pressable border={false}>

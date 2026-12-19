@@ -5,19 +5,26 @@ description: Install RN Neo package to your React Native project
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-<Callout type="warn">From `v4` of `react-native-reanimated`, you must also
-install `react-native-worklets` as a peer dependency.</Callout>
+RN Neo needs `react-native-reanimated` 4.2 or later, which runs only on the New Architecture and
+needs `react-native-worklets` as a peer dependency. That means:
 
-Run this in your project root. It's the whole setup: there's no provider to add, font to link or
-native step to run.
+- **Expo:** SDK 55 or later
+- **React Native CLI:** React Native 0.80 or later
 
-<Tabs defaultValue="pnpm">
-  <TabsList className="grid w-full grid-cols-4">
+Paste the prompt into Claude Code, Cursor, Codex or any other coding agent, or run the command for
+your package manager in the project root.
+
+<Tabs defaultValue="prompt">
+  <TabsList className="grid w-full grid-cols-5">
+    <TabsTrigger value="prompt">prompt</TabsTrigger>
     <TabsTrigger value="npm">npm</TabsTrigger>
     <TabsTrigger value="yarn">yarn</TabsTrigger>
     <TabsTrigger value="pnpm">pnpm</TabsTrigger>
     <TabsTrigger value="expo">expo</TabsTrigger>
   </TabsList>
+  <TabsContent value="prompt">
+    <include lang="text" meta='title="Setup prompt"'>../setup-prompt.txt</include>
+  </TabsContent>
   <TabsContent value="npm">
     ```bash
     npm install rn-neo react-native-reanimated react-native-worklets
@@ -40,12 +47,25 @@ native step to run.
   </TabsContent>
 </Tabs>
 
+On Expo that's the whole setup: there's no provider to add or font to link. If you use a development
+build, rebuild it, because Reanimated has native code.
+
 ### React Native CLI
 
-Expo projects include the Worklets Babel plugin already. On the React Native CLI, add
-`react-native-worklets/plugin` to `babel.config.js` as the
-[Reanimated setup guide](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started/)
-describes.
+The prompt covers these steps. If you ran a command instead, do them yourself.
+
+The latest Reanimated only supports recent React Native versions. If yours is older, pick matching
+Reanimated and Worklets versions from the
+[compatibility table](https://docs.swmansion.com/react-native-reanimated/docs/guides/compatibility/).
+
+Then finish the Reanimated setup:
+
+1. Add `react-native-worklets/plugin` to `babel.config.js` as the last plugin.
+2. Run `pod install` in the `ios` folder.
+3. Clear the Metro cache and rebuild the app.
+
+The [Reanimated setup guide](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started/)
+covers each step.
 
 ### Upgrading from 0.4
 
