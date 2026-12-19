@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import type { ReactNode } from 'react';
 
-import type { Colors, BgColors } from './theme';
+import type { NeoBgColor, NeoColor } from './theme';
 import type {
   BackgroundProps,
   BorderProps,
@@ -23,7 +23,7 @@ import type {
 export type ComponentSize = 'sm' | 'md' | 'lg';
 
 interface ToggleComponentProps extends BorderProps, ShadowProps, SpacingProps {
-  backgroundColor?: Record<'true' | 'false', BgColors & string>;
+  backgroundColor?: Record<'true' | 'false', NeoBgColor>;
 }
 
 export interface AlertProps extends BoxProps {
@@ -47,7 +47,7 @@ export interface AlertProps extends BoxProps {
    *
    * Picked from `backgroundColor` when not set.
    */
-  textColor?: Colors & string;
+  textColor?: NeoColor;
 }
 
 export interface BadgeProps extends BoxProps, FontProps {
@@ -82,7 +82,7 @@ export interface DialogProps extends BoxProps {
    *
    * @default "onSurface"
    */
-  titleColor?: Colors & string;
+  titleColor?: NeoColor;
 
   /**
    * Content rendered below the title (e.g. action buttons).
@@ -117,7 +117,7 @@ export interface DialogProps extends BoxProps {
 }
 
 export interface CheckboxProps extends ToggleComponentProps {
-  checkColor?: Record<'true' | 'false', Colors & string>;
+  checkColor?: Record<'true' | 'false', NeoColor>;
   checked: boolean;
   onChange: (checked: boolean) => void;
   disabled?: boolean;
@@ -149,11 +149,11 @@ export interface ProgressProps extends Omit<BoxProps, 'children'> {
    *
    * @default "primary"
    */
-  fillColor?: BgColors & string;
+  fillColor?: NeoBgColor;
 }
 
 export interface RadioProps extends ToggleComponentProps {
-  innerColor?: Record<'true' | 'false', Colors & string>;
+  innerColor?: Record<'true' | 'false', NeoColor>;
   selected: boolean;
   onChange: (selected: boolean) => void;
   disabled?: boolean;
@@ -236,7 +236,7 @@ export interface SelectProps<T extends string | number = string>
    *
    * @default "primary"
    */
-  activeBackgroundColor?: BgColors & string;
+  activeBackgroundColor?: NeoBgColor;
 
   /**
    * Backdrop overlay color behind the option list.
@@ -276,7 +276,7 @@ export interface SkeletonProps
 }
 
 export interface SwitchProps extends ToggleComponentProps {
-  thumbColor?: Record<'true' | 'false', Colors & string>;
+  thumbColor?: Record<'true' | 'false', NeoColor>;
   value: boolean;
   onChange: (value: boolean) => void;
   disabled?: boolean;
@@ -323,7 +323,7 @@ export interface TabsTriggerProps
    *
    * @default "primary"
    */
-  activeBackgroundColor?: BgColors & string;
+  activeBackgroundColor?: NeoBgColor;
 
   style?: StyleProp<ViewStyle>;
 }
@@ -337,7 +337,7 @@ export interface TabsContentProps extends BoxProps {
 
 export interface TextProps
   extends RNTextProps, Omit<FontProps, 'textColor'>, ShadowProps, SpacingProps {
-  color?: Colors & string;
+  color?: NeoColor;
   align?: TextStyle['textAlign'];
 }
 
@@ -358,7 +358,7 @@ export interface ToastOptions {
   /**
    * @default "surface"
    */
-  backgroundColor?: BgColors & string;
+  backgroundColor?: NeoBgColor;
 
   /**
    * Milliseconds before the toast dismisses itself. `0` keeps it until it is

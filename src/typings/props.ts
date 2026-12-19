@@ -1,9 +1,9 @@
 import type {
-  BgColors,
   BorderSize,
-  Colors,
   FontSize,
   FontWeight,
+  NeoBgColor,
+  NeoColor,
   Radius,
   ShadowSize,
   Spacing,
@@ -19,7 +19,7 @@ export interface BackgroundProps {
    * @example "#ffffff"
    * @example "rgba(0,0,0,0.5)"
    */
-  backgroundColor?: BgColors & string;
+  backgroundColor?: NeoBgColor;
 }
 
 export interface BorderProps {
@@ -51,7 +51,7 @@ export interface BorderProps {
    * @example "primary"
    * @example "#000000"
    */
-  borderColor?: Colors & string;
+  borderColor?: NeoColor;
 
   /**
    * Border radius of the component.
@@ -93,7 +93,7 @@ export interface FontProps {
    * @example "textPrimary"
    * @example "danger"
    */
-  textColor?: Colors & string;
+  textColor?: NeoColor;
 
   /**
    * Font weight of the text.
@@ -135,7 +135,7 @@ export interface ShadowProps {
    * @example "black"
    * @example "rgba(0,0,0,0.2)"
    */
-  shadowColor?: Colors & string;
+  shadowColor?: NeoColor;
 }
 
 export interface SpacingProps {
