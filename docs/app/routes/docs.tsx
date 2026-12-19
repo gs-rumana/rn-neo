@@ -53,7 +53,7 @@ const clientLoader = browserCollections.docs.createClientLoader({
           <ViewOptionsPopover
             className={pageActionClass}
             markdownUrl={markdownUrl}
-            githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${path}`}
+            githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/docs/content/docs/${path}`}
           />
         </div>
         <DocsBody>
