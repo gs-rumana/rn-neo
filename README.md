@@ -38,7 +38,7 @@ Paste this prompt into Claude Code, Cursor, Codex or any other coding agent, fro
 
 ```text
 Set up rn-neo in this project. It's a Neobrutalism UI library for React Native.
-Docs index: https://rn-neo.gs-rumana.com/llms.txt
+Docs index: https://rn-neo.dev/llms.txt
 Add .md to the end of a docs page URL to read it as Markdown.
 
 1. Check the project first: Expo or React Native CLI, the package manager (from
@@ -163,11 +163,11 @@ const config = {
 
 Both `theme` and `config` support partial overrides, so you can leave out any top-level field. Groups like `colors` and `fonts` are replaced whole, so spread the defaults first, as `colors` does above, or pass every token.
 
-For the full customization reference see the [docs](https://rn-neo.gs-rumana.com/docs/customization).
+For the full customization reference see the [docs](https://rn-neo.dev/docs/customization).
 
 ## Documentation
 
-Full documentation is available at [rn-neo.gs-rumana.com/docs](https://rn-neo.gs-rumana.com/docs).
+Full documentation is available at [rn-neo.dev/docs](https://rn-neo.dev/docs).
 
 ## Contributing
 

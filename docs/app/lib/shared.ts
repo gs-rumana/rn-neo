@@ -1,5 +1,5 @@
 export const appName = 'RN Neo';
-export const siteUrl = 'https://rn-neo.gs-rumana.com';
+export const siteUrl = 'https://rn-neo.dev';
 export const siteTagline = 'Neubrutalist UI for React Native';
 export const siteDescription =
   'RN Neo is an open-source UI library for React Native with a bold, consistent Neubrutalist design: raw borders, hard shadows, flat color. Token-driven, fully typed, Expo-ready.';

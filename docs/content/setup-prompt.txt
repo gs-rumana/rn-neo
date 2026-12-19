@@ -1,5 +1,5 @@
 Set up rn-neo in this project. It's a Neobrutalism UI library for React Native.
-Docs index: https://rn-neo.gs-rumana.com/llms.txt
+Docs index: https://rn-neo.dev/llms.txt
 Add .md to the end of a docs page URL to read it as Markdown.
 
 1. Check the project first: Expo or React Native CLI, the package manager (from
