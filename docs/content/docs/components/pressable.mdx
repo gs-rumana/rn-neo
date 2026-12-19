@@ -42,8 +42,8 @@ import { Pressable, Text } from 'rn-neo';
 
 ## Behavior
 
-- On `pressIn`, it shifts by half the resolved `shadowSize` on both axes and the
-  shadow offset doubles — simulating a physical push. On `pressOut` it returns.
+- On `pressIn`, it shifts by a quarter of the resolved `shadowSize` on both axes and the
+  shadow offset halves — simulating a physical push. On `pressOut` it returns.
 - The press animation only fires when `animation` is enabled in the theme and
   the component is neither `disabled` nor `loading`.
 - When `loading` is `true`, the component is disabled and ignores all
@@ -52,9 +52,9 @@ import { Pressable, Text } from 'rn-neo';
   they are not replaced.
 
 <Callout>Defaults that differ from `Box`: `padding` is `'md'`,
-`backgroundColor` is `'primary'`, and `accessibilityRole` is `'button'`. Font
-props (`textColor`, `fontSize`, `fontWeight`, `fontFamily`) cascade into any
-`Text` children.</Callout>
+`backgroundColor` is `'primary'`, `accessibilityRole` is `'button'`, and `border`
+and `shadow` follow the theme. Font props (`textColor`, `fontSize`, `fontWeight`,
+`fontFamily`) don't reach `Text` children, so set them on the `Text` itself.</Callout>
 
 ## Props
 
@@ -66,12 +66,12 @@ props (`textColor`, `fontSize`, `fontWeight`, `fontFamily`) cascade into any
 
 ### Font
 
-| Prop         | Type                             | Default | Description                      |
-| :----------- | :------------------------------- | :------ | :------------------------------- |
-| `textColor`  | `Colors \| string`               | —       | Text color cascaded to children. |
-| `fontSize`   | `FontSize`                       | —       | Font size token.                 |
-| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | —       | Font weight token.               |
-| `fontFamily` | `string`                         | —       | Custom font family string.       |
+| Prop         | Type                             | Default | Description                                                       |
+| :----------- | :------------------------------- | :------ | :---------------------------------------------------------------- |
+| `textColor`  | `Colors \| string`               | —       | Doesn't reach `Text` children. Set `color` on the `Text` instead. |
+| `fontSize`   | `FontSize`                       | —       | Font size token.                                                  |
+| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | —       | Font weight token.                                                |
+| `fontFamily` | `string`                         | —       | Custom font family string.                                        |
 
 ### Background
 
@@ -93,7 +93,7 @@ props (`textColor`, `fontSize`, `fontWeight`, `fontFamily`) cascade into any
 | Prop          | Type                   | Default    | Description                                      |
 | :------------ | :--------------------- | :--------- | :----------------------------------------------- |
 | `shadow`      | `boolean`              | From theme | Whether to show a shadow.                        |
-| `shadowSize`  | `ShadowSize \| number` | From theme | Shadow offset size. Doubles and shifts on press. |
+| `shadowSize`  | `ShadowSize \| number` | From theme | Shadow offset size. Halves and shifts on press.  |
 | `shadowColor` | `Colors \| string`     | From theme | Shadow color.                                    |
 
 ### Spacing

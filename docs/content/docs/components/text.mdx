@@ -49,11 +49,11 @@ import { Text } from 'rn-neo';
 
 ### Font
 
-| Prop         | Type                             | Default    | Description                                                   |
-| :----------- | :------------------------------- | :--------- | :------------------------------------------------------------ |
-| `fontSize`   | `FontSize`                       | `'md'`     | Font size token.                                              |
-| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | `'normal'` | Font weight token. Maps to the font family defined in config. |
-| `fontFamily` | `string`                         | —          | Custom font family string.                                    |
+| Prop         | Type                             | Default    | Description                                                                                                                                                |
+| :----------- | :------------------------------- | :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fontSize`   | `FontSize`                       | —          | Font size token. Uses React Native's own size when not set.                                                                                                |
+| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | `'normal'` | Font weight token. Maps to a font family in `config.fonts`, where all three [look the same by default](/docs/customization#font-weight-tokens-fontweight). |
+| `fontFamily` | `string`                         | —          | Custom font family string.                                                                                                                                 |
 
 ### Shadow
 

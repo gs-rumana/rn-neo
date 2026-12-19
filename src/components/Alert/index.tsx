@@ -8,7 +8,7 @@ import { useNeo } from '../../core/hooks/useNeo';
 
 import { resolveColorFromBG } from '../../resolvers/colors';
 
-import type { Colors } from '../../typings';
+import type { NeoColor } from '../../typings';
 import type { AlertProps } from '../../typings/components';
 
 const Alert = memo(
@@ -70,7 +70,7 @@ Alert.displayName = 'Alert';
 
 // Bare strings must sit inside Text on native. Adjacent runs share one Text
 // so `You have {n} new messages` stays one paragraph.
-const wrapText = (children: ReactNode, color: Colors) => {
+const wrapText = (children: ReactNode, color: NeoColor) => {
   const nodes: ReactNode[] = [];
   let run = '';
 

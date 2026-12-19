@@ -29,7 +29,8 @@ import { Badge } from 'rn-neo';
 
 <Callout>If `children` is a string or number, Badge wraps it in the internal
 `Text` and picks the contrast color automatically via `resolveColorFromBG` — you
-never think about contrast. Any other child renders as-is, unwrapped.</Callout>
+never think about contrast. On a raw color such as `#1d4ed8` it picks black or
+white. Any other child renders as-is, unwrapped.</Callout>
 
 ## Size
 
@@ -62,8 +63,8 @@ directly with `paddingHorizontal` / `paddingVertical` if a preset doesn't fit.
 
 ### Background
 
-| Prop              | Type                 | Default     | Description                                |
-| :---------------- | :------------------- | :---------- | :----------------------------------------- |
+| Prop              | Type                 | Default     | Description                                        |
+| :---------------- | :------------------- | :---------- | :------------------------------------------------- |
 | `backgroundColor` | `BgColors \| string` | `'primary'` | Background color. Theme token or any color string. |
 
 ### Border
@@ -79,7 +80,7 @@ directly with `paddingHorizontal` / `paddingVertical` if a preset doesn't fit.
 
 | Prop          | Type                   | Default    | Description                              |
 | :------------ | :--------------------- | :--------- | :--------------------------------------- |
-| `shadow`      | `boolean`              | From theme | Whether to show a shadow.                |
+| `shadow`      | `boolean`              | `false`    | Whether to show a shadow.                |
 | `shadowSize`  | `ShadowSize \| number` | From theme | Shadow offset size. Token or raw number. |
 | `shadowColor` | `Colors \| string`     | From theme | Shadow color.                            |
 

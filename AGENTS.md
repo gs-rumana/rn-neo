@@ -88,6 +88,11 @@ don't add assets that need linking (Checkbox draws its tick with views rather th
 `app.plugin.js` is a no-op Expo config plugin, kept so apps that still list `"rn-neo"` under
 `plugins` keep building.
 
+### Setup prompt
+
+The AI setup prompt lives in `docs/content/setup-prompt.txt`, which the installation page and the
+landing page both read. `README.md` has its own copy. Keep the two identical, and update the versions in it when the Reanimated peer range changes.
+
 ## Docs site (`docs/`)
 
 React Router 7 (SSG) + Fumadocs (`fumadocs-mdx`) + Tailwind + shadcn (neobrutalism

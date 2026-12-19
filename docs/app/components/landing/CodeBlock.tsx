@@ -10,12 +10,15 @@ export function CodeBlock({
   title,
   code,
   className,
+  scrollable = false,
   children,
 }: {
   title: string;
   /** Plain text that the copy button writes to the clipboard. */
   code: string;
   className?: string;
+  /** Cap the height and scroll the rest, for long text. The height cuts a line in half to show there's more. */
+  scrollable?: boolean;
   /** Optional custom rendering of `code` (e.g. highlighted lines). Defaults to `code`. */
   children?: React.ReactNode;
 }) {
@@ -30,7 +33,14 @@ export function CodeBlock({
         <span className="truncate">{title}</span>
         <CopyButton text={code} label={title} />
       </figcaption>
-      <pre className="p-4 overflow-x-auto font-mono text-[12.5px] md:text-sm leading-6">
+      <pre
+        className={cn(
+          'p-4 overflow-x-auto font-mono text-[12.5px] md:text-sm leading-6',
+          scrollable &&
+            'max-h-[21.25rem] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground',
+        )}
+        {...(scrollable && { tabIndex: 0, role: 'region', 'aria-label': title })}
+      >
         <code>{children ?? code}</code>
       </pre>
     </figure>

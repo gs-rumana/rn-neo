@@ -29,7 +29,11 @@ dark mode or your own tokens:
 import { NeoProvider, DefaultDarkTheme } from 'rn-neo';
 
 export default function App() {
-  return <NeoProvider theme={DefaultDarkTheme}>{/* Your app code */}</NeoProvider>;
+  return (
+    <NeoProvider theme={DefaultDarkTheme}>
+      <YourApp />
+    </NeoProvider>
+  );
 }
 ```
 

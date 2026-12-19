@@ -37,7 +37,7 @@ const [value, setValue] = useState(false);
   precisely regardless of `size` or `borderSize`.
 - Thumb size is 60% of the track height; its radius scales from the container's
   radius minus internal padding, so it always looks naturally inset.
-- The shadow offset multiplier doubles (`1×` → `2×`) when `value` is `true`.
+- The shadow offset halves when `value` is `true`, so the switch looks pressed in.
 - Track / shadow / opacity and the thumb's translate + color animate when
   `animation` is enabled.
 - When `disabled`, it renders at reduced opacity and ignores interactions.
@@ -64,22 +64,23 @@ const [value, setValue] = useState(false);
 | `size`            | `'sm' \| 'md' \| 'lg'`                          | `'md'`                                      | Controls track width and height.       |
 | `backgroundColor` | `Record<'true' \| 'false', BgColors \| string>` | `{ true: 'primary', false: 'muted' }`       | Track background for each state.       |
 | `thumbColor`      | `Record<'true' \| 'false', Colors \| string>`   | `{ true: 'onPrimary', false: 'onPrimary' }` | Thumb color for each state.            |
+| `style`           | `ViewStyle`                                     | —                                           | Style applied to the track.            |
 
 ### Border
 
-| Prop          | Type                   | Default    | Description                                                           |
-| :------------ | :--------------------- | :--------- | :-------------------------------------------------------------------- |
-| `border`      | `boolean`              | From theme | Whether to show a border.                                             |
-| `borderSize`  | `BorderSize \| number` | From theme | Border width. Affects thumb travel and padding calculations.         |
-| `borderColor` | `Colors \| string`     | From theme | Border color.                                                         |
-| `radius`      | `Radius \| number`     | From theme | Track radius. Thumb radius scales from this automatically.            |
+| Prop          | Type                   | Default    | Description                                                  |
+| :------------ | :--------------------- | :--------- | :----------------------------------------------------------- |
+| `border`      | `boolean`              | From theme | Whether to show a border.                                    |
+| `borderSize`  | `BorderSize \| number` | From theme | Border width. Affects thumb travel and padding calculations. |
+| `borderColor` | `Colors \| string`     | From theme | Border color.                                                |
+| `radius`      | `Radius \| number`     | From theme | Track radius. Thumb radius scales from this automatically.   |
 
 ### Shadow
 
 | Prop          | Type                   | Default    | Description                                       |
 | :------------ | :--------------------- | :--------- | :------------------------------------------------ |
 | `shadow`      | `boolean`              | From theme | Whether to show a shadow.                         |
-| `shadowSize`  | `ShadowSize \| number` | From theme | Shadow offset size. Doubles when value is `true`. |
+| `shadowSize`  | `ShadowSize \| number` | From theme | Shadow offset size. Halves when value is `true`.  |
 | `shadowColor` | `Colors \| string`     | From theme | Shadow color.                                     |
 
 ### Spacing

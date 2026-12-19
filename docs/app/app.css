@@ -243,8 +243,17 @@ html > body[data-scroll-locked] {
   font-weight: 600;
 }
 
-/* Inline code — bordered chip. */
+/* Keep blank lines in `text` blocks: Shiki puts an empty span in them, so Fumadocs' .line:empty misses. */
+#nd-page figure.shiki .line {
+  min-height: 1lh;
+}
+
+/* Inline code — bordered chip. inline-block keeps a chip whole instead of splitting it across
+   lines; one wider than the line still wraps inside its border. */
 #nd-page :not(pre) > code {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.5;
   background-color: var(--muted);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);

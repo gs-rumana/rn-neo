@@ -28,6 +28,15 @@ export type BgColors =
   | 'surface'
   | 'muted';
 
+/**
+ * A theme color token or any color string, such as `#fff`. `string & {}` keeps
+ * the tokens in autocomplete, which a plain `string` would swallow.
+ */
+export type NeoColor = Colors | (string & {});
+
+/** A theme background token or any color string, such as `#fff`. */
+export type NeoBgColor = BgColors | (string & {});
+
 export type ShadowSize = 'sm' | 'md' | 'lg';
 export type ShadowSizeTokens = Record<ShadowSize, number>;
 export type Radius = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
