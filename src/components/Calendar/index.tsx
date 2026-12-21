@@ -24,6 +24,7 @@ import { pressOnSpace } from '../../core/a11y/pressOnSpace';
 import { isRTL } from '../../core/a11y/isRTL';
 import { useNeo } from '../../core/hooks/useNeo';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
+import { fill } from '../../core/styles/fill';
 
 import { resolveColorFromBG, resolveColors } from '../../resolvers/colors';
 
@@ -539,7 +540,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   band: {
-    ...StyleSheet.absoluteFillObject,
+    ...fill,
     flexDirection: 'row',
   },
   today: {

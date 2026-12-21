@@ -33,6 +33,7 @@ import Text from '../Text';
 import { useNeo } from '../../core/hooks/useNeo';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
 import { useSpacingStyles } from '../../core/hooks/styles/useSpacingStyles';
+import { fill } from '../../core/styles/fill';
 
 import { resolveColorFromBG, resolveColors } from '../../resolvers/colors';
 
@@ -58,6 +59,8 @@ const ORIENTATIONS: ModalProps['supportedOrientations'] = [
 const FLICK = 0.5;
 
 const HANDLE_SLOP = { bottom: 12 };
+
+const web = Platform.OS === 'web';
 
 const Sheet = memo(
   forwardRef<BoxRef, SheetProps>(({ visible, onClose, ...props }, ref) => {
@@ -204,18 +207,19 @@ const SheetPanel = forwardRef<BoxRef, SheetPanelProps>(
       );
     }, [open, measured, swipes, duration, hidden]);
 
+    // Reanimated needs the dependencies on web, and warns about them elsewhere.
     const panelStyle = useAnimatedStyle(
       () => ({
         // The first frame is only there to be measured.
         opacity: height ? 1 : 0,
         transform: [{ translateY: hidden.get() * height }],
       }),
-      [height, hidden]
+      web ? [height, hidden] : undefined
     );
 
     const backdropStyle = useAnimatedStyle(
       () => ({ opacity: 1 - hidden.get() }),
-      [hidden]
+      web ? [hidden] : undefined
     );
 
     // The responder is created once: a new one would lose the swipe in progress.
@@ -253,7 +257,7 @@ const SheetPanel = forwardRef<BoxRef, SheetPanelProps>(
 
     // The keyboard makes the sheet shorter, which can leave the focused input below the fold.
     const revealInput = (viewport: number) => {
-      if (Platform.OS === 'web' || !content.current) return;
+      if (web || !content.current) return;
 
       TextInput.State.currentlyFocusedInput()?.measureLayout(
         content.current,
@@ -421,15 +425,14 @@ const openBottom: ViewStyle = {
 // The handle takes the place of the padding above the title.
 const underHandle: ViewStyle = {
   paddingTop: 0,
-  ...(Platform.OS === 'web' &&
-    ({ touchAction: 'none', userSelect: 'none' } as object)),
+  ...(web && ({ touchAction: 'none', userSelect: 'none' } as object)),
 };
 
 const handleOnly: ViewStyle = { paddingBottom: 0 };
 
 const styles = StyleSheet.create({
   backdrop: {
-    ...StyleSheet.absoluteFillObject,
+    ...fill,
   },
   container: {
     flex: 1,

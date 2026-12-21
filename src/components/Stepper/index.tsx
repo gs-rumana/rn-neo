@@ -22,6 +22,7 @@ import Text from '../Text';
 
 import { useNeo } from '../../core/hooks/useNeo';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
+import { fill } from '../../core/styles/fill';
 
 import { resolveColorFromBG, resolveColors } from '../../resolvers/colors';
 import { resolveFontSize } from '../../resolvers/text';
@@ -309,7 +310,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   fills: {
-    ...StyleSheet.absoluteFillObject,
+    ...fill,
     flexDirection: 'row',
     justifyContent: 'space-between',
     overflow: 'hidden',

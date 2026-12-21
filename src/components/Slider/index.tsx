@@ -18,6 +18,7 @@ import { useNeo } from '../../core/hooks/useNeo';
 import { useBackgroundStyles } from '../../core/hooks/styles/useBackgroundStyles';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
 import { useShadowStyles } from '../../core/hooks/styles/useShadowStyles';
+import { fill } from '../../core/styles/fill';
 
 import type { ComponentSize, SliderProps } from '../../typings/components';
 
@@ -475,7 +476,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   rail: {
-    ...StyleSheet.absoluteFillObject,
+    ...fill,
     flexDirection: 'row',
     alignItems: 'center',
   },

@@ -22,6 +22,7 @@ import Text from '../Text';
 import { getInitials } from './initials';
 
 import { useNeo } from '../../core/hooks/useNeo';
+import { fill } from '../../core/styles/fill';
 
 import { resolveColorFromBG } from '../../resolvers/colors';
 
@@ -212,7 +213,7 @@ const styles = StyleSheet.create({
     includeFontPadding: false,
   },
   image: {
-    ...StyleSheet.absoluteFillObject,
+    ...fill,
     width: '100%',
     height: '100%',
   },

@@ -23,6 +23,7 @@ import Text from '../Text';
 
 import { useNeo } from '../../core/hooks/useNeo';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
+import { fill } from '../../core/styles/fill';
 
 import { resolveColorFromBG, resolveColors } from '../../resolvers/colors';
 
@@ -288,7 +289,7 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   backdrop: {
-    ...StyleSheet.absoluteFillObject,
+    ...fill,
   },
   sheetContainer: {
     flex: 1,

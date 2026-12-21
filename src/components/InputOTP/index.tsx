@@ -13,6 +13,7 @@ import Box from '../Box';
 import Text from '../Text';
 
 import { useNeo } from '../../core/hooks/useNeo';
+import { fill } from '../../core/styles/fill';
 
 import { resolveColorFromBG } from '../../resolvers/colors';
 import { readableColor } from '../../resolvers/readableColor';
@@ -277,7 +278,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   input: {
-    ...StyleSheet.absoluteFillObject,
+    ...fill,
     // iOS hides fully see-through inputs from VoiceOver and touches.
     opacity: 0.02,
     // Even that faint, the text and the focus outline would show on a flat color.

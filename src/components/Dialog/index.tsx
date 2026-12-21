@@ -4,6 +4,8 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import Box from '../Box';
 import Text from '../Text';
 
+import { fill } from '../../core/styles/fill';
+
 import type { DialogProps } from '../../typings/components';
 
 const Dialog = memo(function Dialog({
@@ -89,7 +91,7 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   backdrop: {
-    ...StyleSheet.absoluteFillObject,
+    ...fill,
   },
   panel: {
     width: '100%',

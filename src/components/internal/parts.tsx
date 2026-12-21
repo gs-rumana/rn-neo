@@ -8,6 +8,8 @@ import {
 
 import Text from '../Text';
 
+import { fill } from '../../core/styles/fill';
+
 import type { TextProps } from '../../typings/components';
 
 /**
@@ -70,7 +72,7 @@ export function PressedTint({
 
 const styles = StyleSheet.create({
   tint: {
-    ...StyleSheet.absoluteFillObject,
+    ...fill,
     opacity: 0.15,
     pointerEvents: 'none',
   },
