@@ -1,0 +1,150 @@
+---
+title: Toggle
+description: Button that stays pressed, alone or in a group
+---
+
+A button that is on or off, for filter chips, format buttons or a follow button.
+While it is on, it fills with color and stays pressed into its shadow.
+`ToggleGroup` holds the value of several of them.
+
+## Usage
+
+```tsx
+import { Toggle } from 'rn-neo';
+import { useState } from 'react';
+
+const [following, setFollowing] = useState(false);
+
+<Toggle pressed={following} onChange={setFollowing}>
+  {following ? 'Following' : 'Follow'}
+</Toggle>
+```
+
+### Group
+
+A `ToggleGroup` with `multiple` holds an array of values.
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from 'rn-neo';
+
+const [filters, setFilters] = useState<string[]>([]);
+
+<ToggleGroup
+  multiple
+  value={filters}
+  onChange={setFilters}
+  accessibilityLabel="Filters"
+>
+  <ToggleGroupItem value="vegan">Vegan</ToggleGroupItem>
+  <ToggleGroupItem value="open">Open now</ToggleGroupItem>
+  <ToggleGroupItem value="near">Under 2 km</ToggleGroupItem>
+</ToggleGroup>
+```
+
+Without it, one item can be on. Pressing that item again turns it off and calls
+`onChange` with `null`. Set `required` to keep one item on.
+
+```tsx
+const [period, setPeriod] = useState<string | null>('week');
+
+<ToggleGroup
+  required
+  value={period}
+  onChange={setPeriod}
+  accessibilityLabel="Sales by"
+>
+  <ToggleGroupItem value="day">Day</ToggleGroupItem>
+  <ToggleGroupItem value="week">Week</ToggleGroupItem>
+</ToggleGroup>
+```
+
+## Behavior
+
+- Fully controlled: `Toggle` shows `pressed`, and `ToggleGroup` shows `value`.
+- While a toggle is on or held down, it moves by half the shadow and its shadow
+  shrinks by the same amount. The change is animated when `animation` is enabled
+  in the theme.
+- A string or number child is wrapped in bold `Text` that contrasts with the
+  background. Any other child renders as-is. Several children, such as an icon
+  and a word, sit in a row with a `6px` gap.
+- `textColor` applies while the toggle is off.
+- `ToggleGroup` is a row with an `8px` gap that wraps to the next line.
+- With `required`, a press on the only item that is on does nothing.
+- `ToggleGroupItem` throws if rendered outside `ToggleGroup`.
+
+## Size
+
+| Size | Minimum width and height | Padding (horizontal) | Font size   |
+| :--- | :----------------------- | :------------------- | :---------- |
+| `sm` | 36px                     | 10px                 | `sm` (12px) |
+| `md` | 44px                     | 14px                 | `md` (14px) |
+| `lg` | 52px                     | 18px                 | `lg` (16px) |
+
+On iOS and Android, the touch area of `sm` reaches `4px` past its edges.
+
+## Props
+
+### Toggle
+
+| Prop                    | Type                         | Default      | Description                                      |
+| :---------------------- | :--------------------------- | :----------- | :----------------------------------------------- |
+| `pressed`               | `boolean`                    | **Required** | Whether the toggle is on.                        |
+| `onChange`              | `(pressed: boolean) => void` | **Required** | Called with the opposite of `pressed` on press.  |
+| `disabled`              | `boolean`                    | —            | Disables the toggle and reduces its opacity.     |
+| `size`                  | `'sm' \| 'md' \| 'lg'`       | `'md'`       | Size of the toggle.                              |
+| `backgroundColor`       | `BgColors \| string`         | `'surface'`  | Background while it is off.                      |
+| `activeBackgroundColor` | `BgColors \| string`         | `'primary'`  | Background while it is on.                       |
+| `style`                 | `StyleProp<ViewStyle>`       | —            | Style applied to the toggle.                     |
+
+Also accepts React Native `Pressable` props such as `onLongPress`, `testID` and
+`accessibilityLabel`, except `onPress`.
+
+### ToggleGroup
+
+| Prop       | Type                                | Default      | Description                                       |
+| :--------- | :---------------------------------- | :----------- | :------------------------------------------------ |
+| `value`    | `string \| null`, or `string[]`     | **Required** | What is on. An array with `multiple`.             |
+| `onChange` | `(value) => void`                   | **Required** | Called with the new value, of the same type.      |
+| `multiple` | `boolean`                           | `false`      | Lets several items be on at once.                 |
+| `required` | `boolean`                           | `false`      | Keeps at least one item on.                       |
+| `disabled` | `boolean`                           | `false`      | Disables every item.                              |
+| `size`     | `'sm' \| 'md' \| 'lg'`              | `'md'`       | Size of every item that doesn't set its own.      |
+
+`ToggleGroup` is a `Box`, and accepts all `Box` props.
+
+### ToggleGroupItem
+
+| Prop    | Type     | Default      | Description          |
+| :------ | :------- | :----------- | :------------------- |
+| `value` | `string` | **Required** | Identifies the item. |
+
+Accepts all `Toggle` props except `pressed` and `onChange`.
+
+### Font
+
+| Prop         | Type                             | Default                | Description                       |
+| :----------- | :------------------------------- | :--------------------- | :-------------------------------- |
+| `textColor`  | `Colors \| string`               | Auto (from background) | Text color while the toggle is off. |
+| `fontSize`   | `FontSize`                       | From `size`            | Font size of the label.           |
+| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | `'bold'`               | Font weight token.                |
+| `fontFamily` | `string`                         | —                      | Font family.                      |
+
+### Border, shadow and spacing
+
+<Callout>`Toggle` and `ToggleGroupItem` accept the standard border props
+(`border`, `borderSize`, `borderColor`, `radius`) and shadow props (`shadow`,
+`shadowSize`, `shadowColor`), which default to the theme, and the `padding*` and
+`margin*` props. See [Box → Spacing](/docs/components/box#spacing) for the full
+list.</Callout>
+
+## Accessibility
+
+A toggle has the role `button`. On web it sets `aria-pressed`. React Native has
+no such state, so on iOS and Android a toggle that is on is announced as
+selected. Give a toggle that shows only an icon an `accessibilityLabel`.
+
+`ToggleGroup` has the role `group` and takes an `accessibilityLabel`. With
+`required` and without `multiple`, exactly one item is on, so the group is a
+`radiogroup` and its items are `radio`s with `aria-checked`. On web, Tab then
+reaches one item and the arrow keys move between them, as in
+[RadioGroup](/docs/components/radio-group).

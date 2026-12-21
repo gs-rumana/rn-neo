@@ -1,0 +1,125 @@
+---
+title: Carousel
+description: Row of slides that snap into place
+---
+
+A horizontal row with one slide per child. It is React Native's own `ScrollView`
+with snapping, so it moves like any other scroll view and needs no gesture
+library.
+
+## Usage
+
+```tsx
+import { Card, Carousel, Text } from 'rn-neo';
+
+<Carousel accessibilityLabel="Tips" arrows>
+  <Card>
+    <Text>Swipe to see how it works.</Text>
+  </Card>
+  <Card>
+    <Text>Save what you like for later.</Text>
+  </Card>
+  <Card>
+    <Text>Turn on alerts to hear about price drops.</Text>
+  </Card>
+</Carousel>
+```
+
+### Showing the next slide
+
+`peek` narrows the slides so that much of the next one shows at the edge.
+
+```tsx
+<Carousel peek={48}>…</Carousel>
+```
+
+### Moving it from code
+
+```tsx
+import { Carousel, type CarouselRef } from 'rn-neo';
+import { useRef } from 'react';
+
+const carousel = useRef<CarouselRef>(null);
+
+<Carousel ref={carousel}>…</Carousel>
+
+carousel.current?.next();
+carousel.current?.previous();
+carousel.current?.scrollTo(2);
+carousel.current?.scrollTo(0, false); // without animation
+```
+
+## Behavior
+
+- Every direct child is a slide. `null` and `false` are skipped, a string or
+  number is wrapped in `Text`, and a fragment counts as one slide.
+- A slide is as wide as the carousel, less `peek` and `gap` when `peek` is set.
+  The last slide then stops at the far edge, so the end of the one before it
+  shows.
+- All slides are as tall as the tallest. Give a child `flexGrow: 1` to fill that
+  height.
+- The shadow of a slide is drawn in full in the `gap` beside it and below it, up
+  to the largest `shadowSize` in the config. A `gap` smaller than the shadow
+  cuts it off on the side.
+- `onIndexChange` is called once the carousel has come to rest on another slide,
+  also after a dot, an arrow or the ref moved it. It isn't called for the first
+  layout, or when a new width moves the slides.
+- The carousel stays on its slide when its width changes. When slides are added
+  or removed it stays at the same index, or moves to the last slide if that index
+  is gone.
+- Each dot has a touch target of 44 by 44. If they don't all fit, a counter such
+  as `3 / 12` takes their place.
+- With a single slide there is nothing to scroll to, so dots and arrows are
+  hidden.
+- The arrows are disabled at the first and the last slide. It doesn't loop or
+  play by itself.
+- Without `animation` in the theme, dots, arrows and the ref jump straight to
+  the slide.
+- On the web a mouse can't drag the slides. Use `dots` or `arrows` there; a
+  trackpad and touch work as usual.
+
+## Props
+
+### Carousel
+
+| Prop                 | Type                      | Default     | Description                                            |
+| :------------------- | :------------------------ | :---------- | :----------------------------------------------------- |
+| `children`           | `ReactNode`               | —           | One child per slide.                                   |
+| `defaultIndex`       | `number`                  | `0`         | Slide shown first.                                     |
+| `onIndexChange`      | `(index: number) => void` | —           | Called with the index of the slide it came to rest on. |
+| `peek`               | `number`                  | `0`         | How much of the next slide shows, in pixels.           |
+| `gap`                | `number`                  | `12`        | Space between slides, in pixels.                       |
+| `dots`               | `boolean`                 | `true`      | Shows a marker for every slide.                        |
+| `arrows`             | `boolean`                 | `false`     | Shows previous and next buttons.                       |
+| `activeColor`        | `BgColors \| string`      | `'primary'` | Color of the current marker, or of the counter.        |
+| `accessibilityLabel` | `string`                  | —           | Names the carousel for screen readers.                 |
+| `style`              | `StyleProp<ViewStyle>`    | —           | Style of the view around the slides and the dots.      |
+| `testID`             | `string`                  | —           | Test id of that view.                                  |
+
+### Ref
+
+| Method     | Type                                          | Description                                              |
+| :--------- | :-------------------------------------------- | :------------------------------------------------------- |
+| `scrollTo` | `(index: number, animated?: boolean) => void` | Moves to a slide. An index out of range is brought back. |
+| `next`     | `() => void`                                  | Moves to the next slide, if there is one.                |
+| `previous` | `() => void`                                  | Moves to the previous slide, if there is one.            |
+
+### Spacing
+
+<Callout>Accepts the standard `padding*` and `margin*` props. See
+[Box → Spacing](/docs/components/box#spacing) for the full list.</Callout>
+
+## Accessibility
+
+On iOS and Android the dots are one element with
+`accessibilityRole="adjustable"`, like the page control of iOS. It reads
+`accessibilityLabel` and "2 of 4", and a swipe up or down moves by a slide.
+Without `dots`, `accessibilityLabel` isn't read there.
+
+On the web the carousel is a labeled group, each slide is a group named "2 of 4",
+and each dot is a button. The row of slides takes the focus, and the left and
+right arrow keys, `Home` and `End` move it. Slides that are out of view can't be
+reached with the Tab key or a screen reader, and the slide number is announced
+when it changes. The counter is a slider that takes the same keys.
+
+The labels, such as "Next slide" and "Slide 2 of 4", are always in English.

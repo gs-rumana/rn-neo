@@ -1,0 +1,126 @@
+---
+title: Item
+description: List row with a title, a description and a slot on each side
+---
+
+A row for settings, people, files and other lists. It has a title, a description
+and an element on each side. The whole row can be a button or a switch.
+`ItemGroup` puts rows on one bordered surface with a line between them.
+
+## Usage
+
+```tsx
+import { Avatar, Badge, Item } from 'rn-neo';
+
+<Item
+  start={<Avatar name="Ada Lin" />}
+  title="Ada Lin"
+  description="Joined yesterday"
+  end={<Badge>Admin</Badge>}
+/>
+```
+
+### Pressable row
+
+With `onPress` the whole row is a button, and shows a chevron at the end. `end`
+replaces the chevron; pass `null` to show nothing there.
+
+```tsx
+<Item title="Help center" onPress={openHelp} />
+<Item title="Language" end="English" onPress={openLanguages} />
+```
+
+### Switch row
+
+With `switchValue` and `onSwitchChange` the whole row is one switch, which is
+easier to hit than a [Switch](/docs/components/switch) by itself.
+
+```tsx
+const [push, setPush] = useState(true);
+
+<Item
+  title="Push notifications"
+  description="Replies and mentions"
+  switchValue={push}
+  onSwitchChange={setPush}
+/>
+```
+
+### Group
+
+```tsx
+import { Item, ItemGroup } from 'rn-neo';
+
+<ItemGroup>
+  <Item title="Profile" onPress={openProfile} />
+  {isAdmin && <Item title="Members" onPress={openMembers} />}
+  <Item title="Log out" end={null} onPress={logOut} />
+</ItemGroup>
+```
+
+## Behavior
+
+- Without `onPress` or `switchValue` the row is a plain `View`, so buttons in
+  `end` work as usual. Other press handlers, such as `onLongPress`, need
+  one of the two to be set.
+- An item by itself has no border, shadow or background. Turn them on with
+  `border`, `shadow` and `backgroundColor`.
+- While pressed, the row is tinted with its text color.
+- A switch row shows the same switch as `Switch` in its default size. `end`
+  shows before it. `onPress` is not called on a switch row; use
+  `onSwitchChange`.
+- `disabled` dims the row and keeps it from being pressed.
+- Strings and numbers in `start`, `end` and `children` are wrapped in `Text`. A
+  string in `end` takes at most half of the row.
+- `ItemGroup` draws the line above every item but the first. Items that are
+  `null`, in a fragment or inside your own components work too. The line follows
+  the group's border and is gone when that is off.
+- The corners of a group are rounded by `24px` at most, so that a radius of
+  `full` doesn't cut off the text.
+- `Item` forwards its `ref` to the row, `ItemGroup` to the surface.
+
+## Props
+
+### Item
+
+| Prop              | Type                       | Default                | Description                                                      |
+| :---------------- | :------------------------- | :--------------------- | :--------------------------------------------------------------- |
+| `title`           | `string`                   | —                      | Main text, in the `medium` font.                                 |
+| `description`     | `string`                   | —                      | Smaller, softer text below the title.                            |
+| `start`           | `ReactNode`                | —                      | Element before the text, e.g. an icon.                           |
+| `end`             | `ReactNode`                | Chevron with `onPress` | Element after the text.                                          |
+| `children`        | `ReactNode`                | —                      | Content below the description.                                   |
+| `onPress`         | `(event) => void`          | —                      | Makes the row a button.                                          |
+| `switchValue`     | `boolean`                  | —                      | Makes the row a switch with this value.                          |
+| `onSwitchChange`  | `(value: boolean) => void` | —                      | Called with the new value. Required with `switchValue`.          |
+| `disabled`        | `boolean`                  | —                      | Disables the row and reduces its opacity.                        |
+| `textColor`       | `Colors \| string`         | Auto (from background) | Color of the text and the chevron.                               |
+| `backgroundColor` | `BgColors \| string`       | —                      | Background of the row.                                           |
+| `border`          | `boolean`                  | `false`                | Whether to show a border.                                        |
+| `shadow`          | `boolean`                  | `false`                | Whether to show a shadow.                                        |
+| `padding`         | `Spacing \| number`        | `'lg'`                 | Space around the content.                                        |
+| `style`           | `StyleProp<ViewStyle>`     | —                      | Style applied to the row.                                        |
+
+Also accepts the other border, shadow and spacing props of
+[Box](/docs/components/box), and React Native `Pressable` props such as `testID`
+and `accessibilityLabel`. `children` and `style` can't be functions.
+
+### ItemGroup
+
+| Prop              | Type                 | Default     | Description                                |
+| :---------------- | :------------------- | :---------- | :----------------------------------------- |
+| `backgroundColor` | `BgColors \| string` | `'surface'` | Background behind the items.               |
+| `border`          | `boolean`            | From theme  | Border around the group and between items. |
+| `shadow`          | `boolean`            | From theme  | Whether to show a shadow.                  |
+
+Also accepts all other `Box` props.
+
+## Accessibility
+
+A pressable row sets `accessibilityRole="button"`. A switch row sets
+`accessibilityRole="switch"` with `aria-checked`, and on web both Space and Enter
+toggle it. The chevron and the drawn switch are hidden from screen readers. The
+row is read with the text in it; pass `accessibilityLabel` to replace that.
+
+A pressable or switch row is one element for screen readers, so they can't reach
+a button inside it. Leave out `onPress` when the row holds its own controls.

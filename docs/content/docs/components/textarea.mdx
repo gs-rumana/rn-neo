@@ -1,0 +1,63 @@
+---
+title: Textarea
+description: Multi-line text input that can grow with its text
+---
+
+An [Input](/docs/components/input) for longer text. Its height is set in rows, and
+it can grow with the text up to a maximum.
+
+## Usage
+
+```tsx
+import { Textarea } from 'rn-neo';
+
+<Textarea placeholder="Tell people what you make" />
+
+// Shorter, and grows to six lines before it scrolls
+<Textarea rows={2} maxRows={6} value={note} onChangeText={setNote} />
+```
+
+With a label and a hint, inside a [Field](/docs/components/field):
+
+```tsx
+<Field label="Bio" hint={`${160 - bio.length} characters left`}>
+  <Textarea value={bio} onChangeText={setBio} backgroundColor="surface" />
+</Field>
+```
+
+## Behavior
+
+- Without `maxRows` the height stays at `rows` lines and longer text scrolls.
+- With `maxRows` it grows with the text, stops at that many lines and scrolls
+  from there. It gets smaller again when text is removed. A `maxRows` below
+  `rows` is ignored.
+- Growing works with `value` and with `defaultValue`.
+- A line is 1.4 times the font size, rounded to a whole number. Set `lineHeight`
+  in `style` to change it. The rows follow `fontSize`, also when it is set in
+  `style`, and the font size the user picked in the system settings.
+- Text starts at the top, on Android too.
+- Everything else is the same as `Input`: the shadow halves on focus, and the
+  colors, border and shadow follow the theme.
+
+## Props
+
+### Textarea
+
+| Prop      | Type     | Default | Description                                               |
+| :-------- | :------- | :------ | :-------------------------------------------------------- |
+| `rows`    | `number` | `4`     | Lines shown while there is little or no text.             |
+| `maxRows` | `number` | —       | Grows up to this many lines. Stays at `rows` when not set. |
+
+### Input props
+
+<Callout>Textarea accepts all props of [Input](/docs/components/input), and so
+those of React Native's `TextInput`, except `multiline`, which is always on, and
+`numberOfLines`, which `rows` replaces. `padding` defaults to `'md'`. A `ref`
+gives you the text input.</Callout>
+
+## Accessibility
+
+Textarea is a native multi-line text input, so screen readers announce it as
+one. Give it an `accessibilityLabel`, or put it in a
+[Field](/docs/components/field) with a `label`. A placeholder is not a label: it
+is gone once there is text.

@@ -1,0 +1,134 @@
+---
+title: Slider
+description: Draggable block on a bordered track to pick a number
+---
+
+A controlled slider. The track is a bordered bar that fills up to the thumb, and
+the thumb is a bordered block with a small hard shadow. Tap anywhere on it to
+jump there, or drag.
+
+## Usage
+
+```tsx
+import { Slider } from 'rn-neo';
+import { useState } from 'react';
+
+const [volume, setVolume] = useState(0.4);
+
+<Slider accessibilityLabel="Volume" value={volume} onChange={setVolume} />
+```
+
+### Range and step
+
+`min` and `max` set the range and `step` the distance between two values.
+
+```tsx
+const [price, setPrice] = useState(120);
+
+<Slider
+  accessibilityLabel="Max price"
+  min={20}
+  max={300}
+  step={5}
+  value={price}
+  onChange={setPrice}
+  formatValue={(value) => `${value} dollars`}
+/>
+```
+
+### When the user lets go
+
+`onChange` runs many times during a drag. Use `onChangeEnd` for work that should
+happen once, such as a request.
+
+```tsx
+<Slider
+  value={price}
+  onChange={setPrice}
+  onChangeEnd={(value) => search({ maxPrice: value })}
+/>
+```
+
+## Behavior
+
+- Fully controlled: the thumb is always drawn at `value`, so it stays where it is
+  if you ignore `onChange`.
+- `onChange` is called only when the value differs from the one before.
+  `onChangeEnd` is called once after a tap or a drag, and after every change made
+  with the keyboard or a screen reader.
+- With a `step`, values are counted from `min`. If the range isn't a multiple of
+  `step`, the last value is the last whole step before `max`: with `max={10}` and
+  `step={3}` that is `9`.
+- Steps such as `0.1` give clean numbers: `0.3`, not `0.30000000000000004`.
+- A `value` outside the range is drawn at the nearest end. `NaN` is drawn at
+  `min`. When `min` isn't below `max`, the thumb stays at the start and can't be
+  moved.
+- A drag that starts on the thumb moves it along. One that starts elsewhere on
+  the track moves the thumb to the finger first.
+- Inside a scrolling page, a finger that goes up or down scrolls the page and
+  leaves the value alone. A finger that goes sideways moves the thumb.
+- The thumb presses into its shadow while it is held, animated when `animation`
+  is enabled in the theme. The thumb itself follows the value without animation.
+- In right-to-left layouts it fills from the right.
+- It takes the full width of a column. In a row, give it `style={{ flex: 1 }}`.
+- A `ref` is forwarded to the outer view.
+
+## Size
+
+| Size | Track | Thumb        |
+| :--- | :---- | :----------- |
+| `sm` | 10px  | 16 by 24px   |
+| `md` | 14px  | 20 by 32px   |
+| `lg` | 20px  | 26 by 40px   |
+
+The sizes include the border. The slider is always `44px` tall, and all of it can
+be touched.
+
+## Props
+
+### Slider
+
+| Prop                 | Type                        | Default       | Description                                             |
+| :------------------- | :-------------------------- | :------------ | :------------------------------------------------------ |
+| `value`              | `number`                    | **Required**  | Current value.                                          |
+| `onChange`           | `(value: number) => void`   | **Required**  | Called whenever the value changes.                      |
+| `onChangeEnd`        | `(value: number) => void`   | —             | Called with the final value when the user lets go.      |
+| `min`                | `number`                    | `0`           | Lowest value.                                           |
+| `max`                | `number`                    | `1`           | Highest value.                                          |
+| `step`               | `number`                    | `0`           | Distance between two values. `0` allows every value.    |
+| `disabled`           | `boolean`                   | `false`       | Disables the slider and reduces its opacity.            |
+| `size`               | `'sm' \| 'md' \| 'lg'`      | `'md'`        | Size of the track and the thumb.                        |
+| `fillColor`          | `BgColors \| string`        | `'primary'`   | Color of the track up to the thumb.                     |
+| `thumbColor`         | `BgColors \| string`        | `'secondary'` | Color of the thumb.                                     |
+| `backgroundColor`    | `BgColors \| string`        | `'surface'`   | Color of the rest of the track.                         |
+| `formatValue`        | `(value: number) => string` | —             | Turns the value into the text a screen reader says.     |
+| `style`              | `StyleProp<ViewStyle>`      | —             | Style applied to the outer view.                        |
+| `accessibilityLabel` | `string`                    | —             | Screen reader label.                                    |
+| `testID`             | `string`                    | —             | Test id of the outer view.                              |
+
+### Border and shadow
+
+<Callout>Accepts the standard border props (`border`, `borderSize`,
+`borderColor`, `radius`), applied to the track and the thumb, and shadow props
+(`shadow`, `shadowSize`, `shadowColor`), applied to the thumb. They default to
+the theme, except `shadowSize`, which defaults to `'sm'`.</Callout>
+
+### Spacing
+
+<Callout>Accepts the standard `padding*` and `margin*` props, applied to the
+outer view. See [Box → Spacing](/docs/components/box#spacing) for the full
+list.</Callout>
+
+## Accessibility
+
+Slider is one element with `accessibilityRole="adjustable"`, which is `slider` on
+the web. Give it an `accessibilityLabel`.
+
+- On iOS and Android it reports the value as a percentage of the range, or as the
+  text from `formatValue`. Swiping up or down with VoiceOver, or using the
+  adjust gestures of TalkBack, moves it by one `step`, or by a tenth of the range
+  without a `step`.
+- On the web it can be focused and reports `value`, `min` and `max`. The arrow
+  keys move it by one `step`, or by a hundredth of the range without a `step`.
+  Page Up and Page Down move it by about a tenth of the range. Home and End go to
+  the ends. Left and right follow the reading direction.

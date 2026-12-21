@@ -1,0 +1,103 @@
+---
+title: Avatar
+description: Picture of a person or thing, with initials as a fallback
+---
+
+A bordered tile that shows an image, or the initials of a name while there is no
+image to show. `AvatarGroup` overlaps several of them in a row.
+
+## Usage
+
+```tsx
+import { Avatar, AvatarGroup } from 'rn-neo';
+
+<Avatar source={{ uri: user.photo }} name="Maya Iyer" />
+
+// Initials only
+<Avatar name="Maya Iyer" size="lg" backgroundColor="primary" />
+
+// Round, with your own fallback
+<Avatar source={logo} name="Acme" radius="full" fallback={<StoreIcon />} />
+```
+
+### Group
+
+`max` limits how many avatars are shown. The others are counted in a last tile.
+
+```tsx
+<AvatarGroup max={3} size="sm">
+  {members.map((member) => (
+    <Avatar
+      key={member.id}
+      source={{ uri: member.photo }}
+      name={member.name}
+    />
+  ))}
+</AvatarGroup>
+```
+
+## Behavior
+
+- The fallback shows until the image has loaded, and stays when it can't be
+  loaded. When `source` changes, the fallback shows again until the new image has
+  loaded.
+- An image that failed is tried again only when `source` changes. A `source`
+  whose `uri` is empty counts as no image.
+- Initials are the first letters of the first and the last word of `name`, in
+  uppercase. A name of one word gives one letter. Accents and emoji stay whole,
+  and punctuation before a word is skipped.
+- A string or number `fallback` is drawn like the initials, and set smaller when
+  it is longer than two characters. Any other element renders as-is.
+- The letters scale with `size` and ignore the text size set on the device, since
+  they are part of a picture with a fixed size.
+- The corners follow the `radius` of the theme, so avatars are square by default.
+  Pass `radius="full"` for a circle.
+- Avatars in a group overlap a little and are kept apart by their borders. When the theme has no borders, they sit side by side with a
+  `4px` gap.
+
+## Size
+
+| Size | Width and height |
+| :--- | :--------------- |
+| `sm` | 32px             |
+| `md` | 44px             |
+| `lg` | 60px             |
+
+Pass a number for any other size. The size includes the border.
+
+## Props
+
+### Avatar
+
+| Prop              | Type                             | Default                | Description                                   |
+| :---------------- | :------------------------------- | :--------------------- | :-------------------------------------------- |
+| `source`          | `ImageSourcePropType`            | —                      | Image to show.                                |
+| `name`            | `string`                         | —                      | Read by screen readers, and gives the initials. |
+| `fallback`        | `ReactNode`                      | Initials of `name`     | Shown instead of the initials.                |
+| `size`            | `'sm' \| 'md' \| 'lg' \| number` | `'md'`                 | Width and height. Follows the group in a group. |
+| `backgroundColor` | `BgColors \| string`             | `'secondary'`          | Color behind the initials.                    |
+| `textColor`       | `Colors \| string`               | Auto (from background) | Color of the initials.                        |
+
+### AvatarGroup
+
+| Prop       | Type                             | Default | Description                                            |
+| :--------- | :------------------------------- | :------ | :----------------------------------------------------- |
+| `max`      | `number`                         | —       | Most avatars shown. All of them are shown when not set. |
+| `size`     | `'sm' \| 'md' \| 'lg' \| number` | `'md'`  | Size of every avatar that doesn't set its own.         |
+| `children` | `ReactNode`                      | —       | The avatars.                                           |
+
+### Box props
+
+<Callout>Both render a `Box`, so they also accept the `Box` border, shadow and
+spacing props, plus `style`. The border of an `Avatar` follows the theme, and
+`shadow` defaults to `false`. See the [Box](/docs/components/box) page for the
+full reference.</Callout>
+
+## Accessibility
+
+An avatar with a `name` is one image that screen readers announce by that name.
+Without a `name` it is hidden from them, which suits an avatar next to the name
+in plain text. Pass `accessibilityLabel` to announce something else.
+
+The last tile of a group is announced as "3 more". The group has the role
+`group`, and takes an `accessibilityLabel` such as "Members".

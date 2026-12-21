@@ -1,0 +1,139 @@
+---
+title: InputOTP
+description: One-time code input with a box per character
+---
+
+An input for the codes that arrive by text message or email. It draws one box per
+character, with a single text input over all of them, so pasting, code autofill
+and the delete key work as in any other input.
+
+## Usage
+
+```tsx
+import { InputOTP } from 'rn-neo';
+import { useState } from 'react';
+
+const [code, setCode] = useState('');
+
+<InputOTP value={code} onChange={setCode} onComplete={verify} />
+```
+
+### Wrong codes
+
+Set `error` to draw the boxes in the error color. Clear it when the user types
+again. A [Field](/docs/components/field) shows and announces the message.
+
+```tsx
+const [failed, setFailed] = useState(false);
+
+<Field label="Code" error={failed ? 'That code is not right.' : undefined}>
+  <InputOTP
+    value={code}
+    error={failed}
+    onChange={(next) => {
+      setCode(next);
+      setFailed(false);
+    }}
+    onComplete={async (next) => setFailed(!(await check(next)))}
+  />
+</Field>
+```
+
+### Letters and digits
+
+```tsx
+<InputOTP type="alphanumeric" length={5} value={invite} onChange={setInvite} />
+```
+
+Upper and lower case stay as typed.
+
+### Focus
+
+The `ref` has `focus()` and `blur()`:
+
+```tsx
+const input = useRef<InputOTPRef>(null);
+
+<InputOTP ref={input} value={code} onChange={setCode} />
+
+input.current?.focus();
+```
+
+## Behavior
+
+- Fully controlled: the boxes show `value`.
+- Characters that don't belong in the code are left out, so a pasted `123-456`
+  arrives as `123456`. Anything past `length` is cut off. Arabic, Persian and
+  full-width digits are turned into `0` to `9`.
+- `onChange` is called only when the code changes. `onComplete` is called right
+  after it when the last character is in, once per code. It is called again when
+  a character is removed and typed again.
+- While the input has focus, the box for the next character fills with
+  `activeBackgroundColor`. When the code is full that is the last box.
+- iOS and Android offer a code from a text message above the keyboard, and
+  browsers that support `autocomplete="one-time-code"` do too.
+- `type="numeric"` opens the number pad.
+- The boxes get narrower when the row doesn't fit. They stay in left-to-right
+  order in right-to-left layouts.
+- With `error` the characters and borders take the theme's `error` color, made
+  lighter or darker where it is too close to the background. The boxes get a
+  border even if the theme has borders off, unless `border` is `false`.
+- `disabled` reduces the opacity and blocks focus.
+
+## Size
+
+| Size | Box       | Font size |
+| :--- | :-------- | :-------- |
+| `sm` | 40 × 44px | `'xl'`    |
+| `md` | 48 × 56px | `'2xl'`   |
+| `lg` | 56 × 64px | `'3xl'`   |
+
+The width is the most a box takes. The characters grow with the system font size
+up to 1.4 times.
+
+## Props
+
+### InputOTP
+
+| Prop                    | Type                          | Default           | Description                                        |
+| :---------------------- | :---------------------------- | :---------------- | :------------------------------------------------- |
+| `value`                 | `string`                      | **Required**      | The code typed so far.                             |
+| `onChange`              | `(value: string) => void`     | **Required**      | Called with the new, cleaned code.                 |
+| `onComplete`            | `(value: string) => void`     | —                 | Called when the last character was entered.         |
+| `length`                | `number`                      | `6`               | Number of characters.                              |
+| `type`                  | `'numeric' \| 'alphanumeric'` | `'numeric'`       | Which characters the code can have.                |
+| `error`                 | `boolean`                     | `false`           | Draws the boxes in the error color.                |
+| `disabled`              | `boolean`                     | `false`           | Blocks focus and reduces the opacity.              |
+| `autoFocus`             | `boolean`                     | —                 | Focuses the input when it mounts.                  |
+| `size`                  | `'sm' \| 'md' \| 'lg'`        | `'md'`            | Size of the boxes and characters.                  |
+| `backgroundColor`       | `BgColors \| string`          | `'surface'`       | Background of the boxes.                           |
+| `activeBackgroundColor` | `BgColors \| string`          | `'primary'`       | Background of the box for the next character.      |
+| `onFocus`               | `() => void`                  | —                 | Called when the input gets focus.                  |
+| `onBlur`                | `() => void`                  | —                 | Called when the input loses focus.                 |
+| `style`                 | `StyleProp<ViewStyle>`        | —                 | Style applied to the row, e.g. `alignSelf` or `gap`. |
+| `accessibilityLabel`    | `string`                      | `'One-time code'` | Screen reader name of the input.                   |
+| `testID`                | `string`                      | —                 | Test id of the text input.                         |
+
+### Font
+
+| Prop         | Type                             | Default                | Description               |
+| :----------- | :------------------------------- | :--------------------- | :------------------------ |
+| `textColor`  | `Colors \| string`               | Auto (from background) | Color of the characters.  |
+| `fontSize`   | `FontSize`                       | From `size`            | Font size token.          |
+| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | `'bold'`               | Font weight token.        |
+| `fontFamily` | `string`                         | —                      | Font family.              |
+
+### Border, shadow and spacing
+
+<Callout>Accepts the standard border props (`border`, `borderSize`,
+`borderColor`, `radius`) and shadow props (`shadow`, `shadowSize`,
+`shadowColor`). They style each box and default to the theme. The `padding*` and
+`margin*` props apply to the row. See [Box](/docs/components/box) for the full
+list.</Callout>
+
+## Accessibility
+
+Screen readers find one text input named by `accessibilityLabel`. The boxes are
+hidden from them. `disabled` is passed as `aria-disabled` and, on web, `error`
+as `aria-invalid`. The color of the boxes is not announced, so show a message as
+well when a code is wrong.

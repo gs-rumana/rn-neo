@@ -1,0 +1,149 @@
+---
+title: Calendar
+description: Month grid for picking a day or a range
+---
+
+A controlled month grid. It picks one day, or a first and a last day with
+`range`. Dates are `YYYY-MM-DD` strings without a time, so a day can't shift
+between time zones.
+
+## Usage
+
+```tsx
+import { Calendar } from 'rn-neo';
+import { useState } from 'react';
+
+const [day, setDay] = useState<string | null>(null);
+
+<Calendar value={day} onChange={setDay} />
+```
+
+### Range
+
+With `range`, `value` and `onChange` use `{ start, end }`. The first press calls
+`onChange` with `end: null`, the second with both days.
+
+```tsx
+import { Calendar, type CalendarRange } from 'rn-neo';
+
+const [stay, setStay] = useState<CalendarRange | null>(null);
+
+<Calendar range value={stay} onChange={setStay} />
+```
+
+### Limits and disabled days
+
+```tsx
+const isWeekend = (date: string) =>
+  [0, 6].includes(new Date(`${date}T00:00:00Z`).getUTCDay());
+
+<Calendar
+  value={day}
+  onChange={setDay}
+  min="2026-12-01"
+  max="2027-02-28"
+  isDateDisabled={isWeekend}
+/>
+```
+
+### Language
+
+Names come from `Intl` and follow the device unless you pass `locale`. The first
+day of the week does not follow the language: set `weekStartsOn`.
+
+```tsx
+<Calendar value={day} onChange={setDay} locale="de" weekStartsOn={1} />
+```
+
+### Dates and strings
+
+Build the string from local parts. `toISOString()` gives the day in UTC, which
+can be the day before or after.
+
+```tsx
+const now = new Date();
+
+const today = [
+  now.getFullYear(),
+  String(now.getMonth() + 1).padStart(2, '0'),
+  String(now.getDate()).padStart(2, '0'),
+].join('-');
+```
+
+## Behavior
+
+- Fully controlled: a press calls `onChange`, and the calendar shows what
+  `value` says.
+- The first month shown is the one of `defaultMonth`, else of `value`, else of
+  today. When you change `value` to a day that isn't in the month shown, the
+  calendar moves to it. `onMonthChange` is called only when the user changes
+  month.
+- In a range, a second day before the first one swaps the two. Pressing the same
+  day twice picks a range of one day. A press after that starts a new range.
+- Disabled days can't be pressed, but a range can run across them. Check for
+  them in `onChange` if yours can't.
+- A picked day is a filled block with a border. A range is two such blocks with
+  a flat band between them. Today has a bold number with a line under it.
+  Disabled days are dimmed and struck through.
+- The buttons for the previous and next month are disabled when `min` or `max`
+  leaves no days there. The calendar never shows a month outside those limits.
+- The grid always has room for six weeks, so the height stays the same from
+  month to month. Days of other months are left blank.
+- The calendar fills the width it gets, up to `420px`. Set `maxWidth` in `style`
+  to change that.
+- `radius` rounds the frame, the buttons and the picked days. The frame stops at
+  `24px`, so a fully round theme gives round days and not a round calendar.
+- The grid is Gregorian in every language, from year 1 to 9999.
+- A string that isn't a real day, such as `2026-02-30`, counts as not set. A
+  `locale` that isn't a valid language tag falls back to the device's.
+
+## Props
+
+### Calendar
+
+| Prop                    | Type                              | Default       | Description                                              |
+| :---------------------- | :-------------------------------- | :------------ | :------------------------------------------------------- |
+| `value`                 | `CalendarDate \| null`            | —             | The picked day. With `range`: `CalendarRange \| null`.   |
+| `onChange`              | `(value: CalendarDate) => void`   | **Required**  | Called with the pressed day. With `range`: the range.    |
+| `range`                 | `boolean`                         | `false`       | Picks a first and a last day.                            |
+| `defaultMonth`          | `CalendarDate`                    | See above     | Month shown first, as any day in it.                     |
+| `onMonthChange`         | `(month: CalendarDate) => void`   | —             | Called with the first day of the month the user moved to. |
+| `min`                   | `CalendarDate`                    | —             | First day that can be picked.                            |
+| `max`                   | `CalendarDate`                    | —             | Last day that can be picked.                             |
+| `isDateDisabled`        | `(date: CalendarDate) => boolean` | —             | Return `true` for days that can't be picked.             |
+| `weekStartsOn`          | `0`–`6`                           | `0`           | First day of the week. `0` is Sunday.                    |
+| `locale`                | `string`                          | Device        | Language of the names, such as `'de'`.                   |
+| `activeBackgroundColor` | `BgColors \| string`              | `'primary'`   | Background of the picked days.                           |
+| `backgroundColor`       | `BgColors \| string`              | `'surface'`   | Background of the calendar.                              |
+| `padding`               | `Spacing \| number`               | `'md'`        | Space around the grid.                                   |
+
+`CalendarDate` is a `string`, and `CalendarRange` is
+`{ start: CalendarDate; end: CalendarDate | null }`. Both types are exported.
+
+### Box props
+
+<Callout>Calendar renders a `Box`, so it also accepts the `Box` border, shadow
+and spacing props, plus `style`. `border` and `shadow` follow the theme. The
+border props also style the picked days and the month buttons. See the
+[Box](/docs/components/box) page for the full reference.</Callout>
+
+## Accessibility
+
+Every day is named in full, such as "Friday, 25 December 2026", in the language
+of `locale`. Picked days are reported as selected, including the ones inside a
+range, and disabled days as disabled. The new month is announced when it changes
+through the buttons.
+
+On iOS and Android each day is a button, and today's name starts with "Today".
+On the web the days form an ARIA grid with a single tab stop, today has
+`aria-current="date"`, and `accessibilityLabel` names the calendar. These keys
+work inside the grid:
+
+| Key                    | Action                                 |
+| :--------------------- | :------------------------------------- |
+| Arrow keys             | Move by a day or a week.               |
+| `Home`, `End`          | Move to the start or end of the week.  |
+| `Page Up`, `Page Down` | Move to the previous or next month.    |
+| `Enter`, `Space`       | Pick the day.                          |
+
+The labels "Previous month", "Next month" and "Today" are always in English.

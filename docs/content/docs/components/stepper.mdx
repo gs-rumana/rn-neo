@@ -1,0 +1,140 @@
+---
+title: Stepper
+description: Minus and plus buttons around a number
+---
+
+A controlled number with a button on each side, for quantities. The three parts
+share one border, with a line between them.
+
+## Usage
+
+```tsx
+import { Stepper } from 'rn-neo';
+import { useState } from 'react';
+
+const [guests, setGuests] = useState(2);
+
+<Stepper
+  accessibilityLabel="Guests"
+  min={1}
+  max={12}
+  value={guests}
+  onChange={setGuests}
+/>
+```
+
+### Units
+
+`formatValue` turns the number into the text between the buttons.
+
+```tsx
+<Stepper
+  accessibilityLabel="Flour"
+  step={0.1}
+  value={flour}
+  onChange={setFlour}
+  formatValue={(value) => `${value} kg`}
+/>
+```
+
+### Removing the last one
+
+With `onRemove`, minus doesn't stop at `min`: pressing it there calls `onRemove`
+instead of `onChange`. Pass a `removeIcon` to show what it does.
+
+```tsx
+<Stepper
+  accessibilityLabel="Desk lamp"
+  min={1}
+  value={quantity}
+  onChange={setQuantity}
+  onRemove={() => removeFromCart(id)}
+  removeIcon={<Ionicons name="trash-outline" size={18} />}
+/>
+```
+
+## Behavior
+
+- Fully controlled: a press calls `onChange` with the new value, which is never
+  below `min` or above `max`.
+- Minus is disabled at `min`, unless `onRemove` is set, and plus at `max`. A
+  disabled button fades while the border and lines stay solid.
+- Steps such as `0.1` give clean numbers: `0.3`, not `0.30000000000000004`.
+- The value has room for two digits, so the buttons don't move between `9` and
+  `10`.
+- It takes the full width of a column, and the value fills the space between the
+  buttons. Set `style={{ alignSelf: 'flex-start' }}` to keep it small.
+- A button fades while it is held down.
+- A `ref` is forwarded to the outer view.
+
+## Size
+
+| Size | Button     | Text |
+| :--- | :--------- | :--- |
+| `sm` | 36 by 36px | `md` |
+| `md` | 44 by 44px | `lg` |
+| `lg` | 54 by 54px | `xl` |
+
+The border comes on top. The buttons grow taller with the text when the user has
+a large font size. On iOS and Android the `sm` buttons react to touches up to
+`4px` outside them, so their touch area is `44px` too.
+
+## Props
+
+### Stepper
+
+| Prop                 | Type                        | Default      | Description                                               |
+| :------------------- | :-------------------------- | :----------- | :-------------------------------------------------------- |
+| `value`              | `number`                    | **Required** | Current value.                                            |
+| `onChange`           | `(value: number) => void`   | **Required** | Called with the new value.                                |
+| `min`                | `number`                    | `0`          | Lowest value.                                             |
+| `max`                | `number`                    | —            | Highest value. No limit when not set.                     |
+| `step`               | `number`                    | `1`          | How much one press changes the value.                     |
+| `onRemove`           | `() => void`                | —            | Called when minus is pressed at `min`.                    |
+| `removeIcon`         | `ReactNode`                 | —            | Takes the place of the minus at `min` with `onRemove`.    |
+| `disabled`           | `boolean`                   | `false`      | Disables both buttons.                                    |
+| `size`               | `'sm' \| 'md' \| 'lg'`      | `'md'`       | Size of the buttons and the text.                         |
+| `buttonColor`        | `BgColors \| string`        | `'primary'`  | Background of the buttons.                                |
+| `backgroundColor`    | `BgColors \| string`        | `'surface'`  | Background of the value.                                  |
+| `formatValue`        | `(value: number) => string` | —            | Turns the value into the text between the buttons.        |
+| `accessibilityLabel` | `string`                    | —            | What is being counted, such as `Desk lamp`.               |
+| `decrementLabel`     | `string`                    | See below    | Screen reader name of the minus button.                   |
+| `incrementLabel`     | `string`                    | See below    | Screen reader name of the plus button.                    |
+| `removeLabel`        | `string`                    | See below    | Screen reader name of the minus button when it removes.   |
+| `style`              | `StyleProp<ViewStyle>`      | —            | Style applied to the outer view.                          |
+| `testID`             | `string`                    | —            | Test id of the outer view.                                |
+
+### Font
+
+| Prop         | Type                             | Default                | Description               |
+| :----------- | :------------------------------- | :--------------------- | :------------------------ |
+| `textColor`  | `Colors \| string`               | Auto (from background) | Color of the value.       |
+| `fontSize`   | `FontSize`                       | From `size`            | Font size of the value.   |
+| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | `'bold'`               | Font weight of the value. |
+| `fontFamily` | `string`                         | —                      | Font family of the value. |
+
+The color of the minus and plus is picked from `buttonColor`.
+
+### Border and shadow
+
+<Callout>Accepts the standard border props (`border`, `borderSize`,
+`borderColor`, `radius`) and shadow props (`shadow`, `shadowSize`,
+`shadowColor`), which default to the theme. The lines between the parts match the
+border.</Callout>
+
+### Spacing
+
+<Callout>`margin*` props add space around the stepper. `padding*` props add space
+around the value, and `paddingHorizontal` defaults to `'md'`. See
+[Box → Spacing](/docs/components/box#spacing) for the full list.</Callout>
+
+## Accessibility
+
+The outer view has the role `group`, named by `accessibilityLabel` on the web. The
+buttons are named "Decrease", "Increase" and "Remove", followed by the
+`accessibilityLabel`: "Decrease Desk lamp". Pass `decrementLabel`,
+`incrementLabel` and `removeLabel` to replace the whole names, for example in
+another language.
+
+The new value is announced after a press. On Android and the web the value is a
+polite live region, so changes from elsewhere are announced too.

@@ -1,0 +1,165 @@
+---
+title: Sheet
+description: Panel that slides up from the bottom of the screen
+---
+
+A controlled sheet attached to the bottom edge of the screen, for content that
+belongs to the current screen but doesn't fit on it: a short form, a summary, a
+set of filters. It is built on React Native's `Modal`, like
+[Dialog](/docs/components/dialog), and has a title, content that scrolls and a
+footer that stays in place.
+
+## Usage
+
+```tsx
+import { Input, Pressable, Sheet, Text } from 'rn-neo';
+import { useState } from 'react';
+
+const [visible, setVisible] = useState(false);
+const [street, setStreet] = useState('');
+
+<Pressable onPress={() => setVisible(true)}>
+  <Text color="onPrimary" fontWeight="bold">Edit address</Text>
+</Pressable>
+
+<Sheet
+  visible={visible}
+  onClose={() => setVisible(false)}
+  title="Delivery address"
+  description="Used for all your orders."
+  footer={
+    <Pressable onPress={() => setVisible(false)}>
+      <Text color="onPrimary" fontWeight="bold" align="center">Save</Text>
+    </Pressable>
+  }
+>
+  <Input value={street} onChangeText={setStreet} placeholder="Street" />
+</Sheet>
+```
+
+### Without a way to dismiss it
+
+With `dismissable={false}` the handle is gone, and pressing the backdrop or
+swiping does nothing. Close the sheet from a button of your own.
+
+```tsx
+<Sheet
+  visible={visible}
+  onClose={() => setVisible(false)}
+  dismissable={false}
+  title="New terms"
+  footer={
+    <Pressable onPress={() => setVisible(false)}>
+      <Text color="onPrimary" fontWeight="bold" align="center">Accept</Text>
+    </Pressable>
+  }
+/>
+```
+
+`onClose` is still called for the back button on Android and the Escape key on
+web. To ignore those too, leave `visible` as it is.
+
+### Lists
+
+Content is put in a `ScrollView`. Turn that off with `scrollable={false}` when
+the content scrolls by itself. The list then gets the height that is left.
+
+```tsx
+<Sheet
+  visible={visible}
+  onClose={() => setVisible(false)}
+  title="Country"
+  scrollable={false}
+>
+  <FlatList data={countries} renderItem={renderCountry} />
+</Sheet>
+```
+
+### Bottom inset
+
+rn-neo has no safe-area dependency, so the sheet leaves a fixed `bottomInset`
+below its content: `34` on iOS, `24` on Android and `0` on web. Pass the real
+inset if your app has it:
+
+```tsx
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+const insets = useSafeAreaInsets();
+
+<Sheet bottomInset={insets.bottom} … />
+```
+
+## Behavior
+
+- Fully controlled: `visible` opens and closes the sheet, and `onClose` asks you
+  to close it. A sheet that is swiped down but stays `visible` goes back up.
+- It slides up when it opens and down when it closes, and the backdrop fades
+  with it. The slide takes the theme's `animationDuration`, and is skipped when
+  `animation` is off in the theme.
+- When `dismissable`, it closes on a press on the backdrop or the handle, and on
+  a swipe down that starts on the handle, the title or the description. The
+  swipe has to be fast or cover a third of the sheet. Swiping the content
+  scrolls it and never closes the sheet.
+- The sheet is as tall as its content, up to `90%` of the window, and `100%` wide
+  up to `640px`. On wider windows it is centered.
+- The keyboard pushes the sheet up on iOS and Android, and covers the
+  `bottomInset`. If the sheet has to become
+  shorter, the content scrolls to the focused input.
+- The title and the footer are ruled off from the content with the line the
+  border is drawn with. The padding applies to each of the three parts.
+- There is no border at the bottom, the bottom corners are square, and there is
+  no shadow by default, since the sheet runs off the edge of the screen.
+- To open a `Dialog` or another `Sheet` while this one is open, render it inside
+  this one. iOS can't present two modals side by side, so don't close one sheet
+  and open another at the same time either: change the content of one sheet.
+- A `ref` is forwarded to the surface.
+
+## Defaults
+
+| Prop              | Default                              |
+| :---------------- | :----------------------------------- |
+| `backgroundColor` | `'surface'`                          |
+| `border`          | Follows the theme                    |
+| `shadow`          | `false`                              |
+| `padding`         | `'xl'`                               |
+| `dismissable`     | `true`                               |
+| `scrollable`      | `true`                               |
+| `bottomInset`     | `34` on iOS, `24` on Android, `0` on web |
+| `backdropColor`   | `'rgba(0,0,0,0.5)'`                  |
+
+## Props
+
+### Sheet
+
+| Prop            | Type               | Default                | Description                                              |
+| :-------------- | :----------------- | :--------------------- | :------------------------------------------------------- |
+| `visible`       | `boolean`          | **Required**           | Controls visibility.                                     |
+| `onClose`       | `() => void`       | **Required**           | Called when the user asks to close the sheet.            |
+| `title`         | `string`           | —                      | Bold heading at the top.                                 |
+| `titleColor`    | `Colors \| string` | Auto (from background) | Title text color.                                        |
+| `description`   | `string`           | —                      | Text below the title.                                    |
+| `children`      | `ReactNode`        | —                      | Content. Plain text is wrapped in a `Text`.              |
+| `footer`        | `ReactNode`        | —                      | Stays below the scrolling content.                       |
+| `dismissable`   | `boolean`          | `true`                 | Whether a backdrop press or a swipe down closes it.      |
+| `scrollable`    | `boolean`          | `true`                 | Whether content that doesn't fit scrolls.                |
+| `bottomInset`   | `number`           | See above              | Space below the content.                                 |
+| `backdropColor` | `string`           | `'rgba(0,0,0,0.5)'`    | Overlay color behind the sheet.                          |
+
+### Box props
+
+<Callout>The surface is a `Box`, so `Sheet` also accepts **all** `Box` props —
+`backgroundColor`, `border`, `borderColor`, `borderSize`, `radius`, `shadow`,
+`shadowSize`, `shadowColor`, `padding*` — plus `style`. See the
+[Box](/docs/components/box) page for the full reference. A `radius` above `24` is
+drawn as `24`.</Callout>
+
+## Accessibility
+
+- The surface sets `accessibilityViewIsModal`, so VoiceOver stays inside it. The
+  two-finger scrub gesture calls `onClose`.
+- The handle is a button named "Close sheet". The backdrop is hidden from screen
+  readers.
+- The title sets `accessibilityRole="header"`.
+- On web the sheet is a `dialog` named after `title`, or after
+  `accessibilityLabel` when that is set. Focus moves into it, stays inside, and
+  returns to where it was when the sheet closes.
