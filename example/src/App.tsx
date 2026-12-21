@@ -26,6 +26,8 @@ import {
 import { useState } from 'react';
 import { useFonts } from 'expo-font';
 
+import { sections } from './sections';
+
 export default function App() {
   const scheme = useColorScheme();
   const theme = scheme === 'dark' ? DefaultDarkTheme : DefaultLightTheme;
@@ -640,6 +642,12 @@ function Showcase() {
           </Pressable>
         </View>
       </Section>
+
+      {sections.map(({ title, Content }) => (
+        <Section key={title} title={title}>
+          <Content />
+        </Section>
+      ))}
     </ScrollView>
   );
 }
