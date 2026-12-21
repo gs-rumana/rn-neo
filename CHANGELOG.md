@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Text on raw backgrounds:** `Alert`, `Badge`, `Select`, `Tabs` and `Toast` pick black or white text when the background isn't a theme token. The text used to get the same color as the background.
 - **React Native 0.85 and newer:** `Dialog` and `Select` have their dimmed backdrop back, and pressing outside closes them again. They used a style that React Native removed.
+- **Input padding on Android:** an `Input` with a shadow no longer loses its padding once it has been focused. Its shadow now changes without an animation there.
 
 ---
 
