@@ -1,0 +1,42 @@
+---
+title: Blocks
+description: Add finished screens and sections to your app with one command
+---
+
+Blocks are finished screens and sections built with RN Neo, like a sign in screen. Each one is a
+single TypeScript file that gets copied into your app, so you can change anything in it.
+
+[See every block running](https://blocks.rn-neo.dev)
+
+## Add a block
+
+Run this in your project's root:
+
+```bash
+npx rn-neo@latest add sign-in
+```
+
+It copies the block to `components/blocks`, or to `src/components/blocks` if your code lives in
+`src`. Then it checks which packages the block needs. If your app is missing any, it lists them and
+asks before installing them, in versions that fit your Expo SDK or React Native version. Like RN Neo
+itself, blocks need Expo SDK 55 or React Native 0.80, or later.
+
+| Option | What it does |
+| :--- | :--- |
+| `--yes` | Installs missing packages without asking |
+| `--path <folder>` | Puts the files in another folder |
+| `--icons <expo\|bare>` | Uses `@expo/vector-icons` or `@react-native-vector-icons/ionicons`. By default it picks the one that fits your app |
+| `--overwrite` | Replaces a block you have changed |
+| `--dry-run` | Shows what would happen and changes nothing |
+| `--json` | Prints JSON and never asks anything, for scripts and coding agents |
+
+## List the blocks
+
+```bash
+npx rn-neo@latest list
+```
+
+## Colors
+
+Blocks take their colors, borders and corners from your theme. Change them with
+[`NeoProvider`](/docs/customization), or pick a color pair on a block's page and use **Copy theme**.

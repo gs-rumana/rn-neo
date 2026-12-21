@@ -8299,6 +8299,17 @@ __metadata:
     react-native: "*"
     react-native-reanimated: ">=4.2.0"
     react-native-worklets: "*"
+  peerDependenciesMeta:
+    react:
+      optional: true
+    react-native:
+      optional: true
+    react-native-reanimated:
+      optional: true
+    react-native-worklets:
+      optional: true
+  bin:
+    rn-neo: cli/index.mjs
   languageName: unknown
   linkType: soft
 

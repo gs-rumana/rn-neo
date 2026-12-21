@@ -15,6 +15,7 @@ export const gitConfig = {
 
 export const githubUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;
 export const snackUrl = 'https://snack.expo.dev/@gs-rumana/rn-neo-example';
+export const blocksUrl = 'https://blocks.rn-neo.dev';
 export const npmUrl = 'https://www.npmjs.com/package/rn-neo';
 
 /** Every component exported from `rn-neo`, in alphabetical order. Drives counts and links on the landing page. */

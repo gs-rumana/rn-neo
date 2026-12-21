@@ -9,8 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Blocks command:** `npx rn-neo@latest add <block>` copies a finished screen or section from [blocks.rn-neo.dev](https://blocks.rn-neo.dev) into your app. It finds the packages your app is missing and asks before installing them, in versions that fit the app. `npx rn-neo@latest list` shows every block.
+
 ### Changed
 
+- **Peer dependencies are optional for npm:** npm no longer installs React Native and Reanimated by itself when it fetches `rn-neo`, so `npx rn-neo` downloads one package instead of about 290. Install commands that name Reanimated and Worklets, like the ones in the docs, work as before, and npm still reports versions that don't fit.
 - **Raw colors in TypeScript:** every color prop now accepts any color string, such as `#fff`, as well as theme tokens. They already worked at runtime.
 
 ### Fixed

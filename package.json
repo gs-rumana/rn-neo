@@ -6,6 +6,7 @@
   "module": "lib/module/index",
   "react-native": "lib/module/index",
   "types": "lib/typescript/module/src/index.d.ts",
+  "bin": "cli/index.mjs",
   "exports": {
     ".": {
       "import": {
@@ -34,7 +35,9 @@
     "!**/__fixtures__",
     "!**/__mocks__",
     "!**/.*",
-    "app.plugin.js"
+    "app.plugin.js",
+    "cli",
+    "!cli/*.test.mjs"
   ],
   "scripts": {
     "example": "yarn workspace rn-neo-example",
@@ -42,6 +45,7 @@
     "prepare": "bob build",
     "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
+    "test": "node --test cli/*.test.mjs",
     "prepublishOnly": "yarn prepare"
   },
   "keywords": [
@@ -99,6 +103,20 @@
     "react-native": "*",
     "react-native-reanimated": ">=4.2.0",
     "react-native-worklets": "*"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "react-native-reanimated": {
+      "optional": true
+    },
+    "react-native-worklets": {
+      "optional": true
+    }
   },
   "workspaces": [
     "example"
