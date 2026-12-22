@@ -35,6 +35,9 @@ jobs:
       - name: Typecheck files
         run: yarn typecheck
 
+      - name: Test the command
+        run: yarn test
+
   build-library:
     runs-on: ubuntu-latest
 

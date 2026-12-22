@@ -22,6 +22,14 @@ Built on top of **React Native Reanimated 4** for smooth, performant animations 
 
 <br clear="right">
 
+## Blocks
+
+Finished screens and sections, copied into your app as one file each. The command finds the packages your app is missing and asks before installing them. See them all at [blocks.rn-neo.dev](https://blocks.rn-neo.dev).
+
+```sh
+npx rn-neo@latest add sign-in
+```
+
 ## Installation
 
 ```sh

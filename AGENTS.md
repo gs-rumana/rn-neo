@@ -17,10 +17,11 @@ Package manager is **Yarn 4** (`packageManager` in package.json). Node version i
 Library (run from repo root):
 - `yarn typecheck` — `tsc` (no emit)
 - `yarn lint` — eslint over `**/*.{js,ts,tsx}`
+- `yarn test` — tests for the `npx rn-neo` command in `cli/`
 - `yarn prepare` — full build: `bob build` (commonjs + esm + types into `lib/`)
 - `yarn clean` — remove `lib/`
 
-There is **no test runner** configured. Verification is typecheck + lint + the example app.
+The components have **no tests**. Verify them with typecheck + lint + the example app.
 
 Example app (Expo) — prefer the workspace shortcut from root:
 - `yarn example start` / `yarn example ios` / `yarn example android` / `yarn example web`
@@ -84,7 +85,14 @@ themes, all typings, all components). This is the single barrel; keep it in sync
 
 `react-native-builder-bob` emits CommonJS, ESM, and TypeScript declarations to `lib/`.
 The `exports`/`main`/`module`/`types` map in package.json points consumers there. Only
-`lib/` and `app.plugin.js` are published (`files` array).
+`lib/`, `cli/` and `app.plugin.js` are published (`files` array).
+
+### The `rn-neo` command (`cli/`)
+
+`npx rn-neo add|list` copies blocks from https://blocks.rn-neo.dev into an app and offers to install
+the packages the app is missing. The blocks live in the `rn-neo-blocks` repo. Keep it plain `.mjs`
+without dependencies or a build step, so it adds nothing to apps that install the library. Set
+`RN_NEO_BLOCKS_URL` to run it against a local copy of the site.
 
 ### No native setup
 
