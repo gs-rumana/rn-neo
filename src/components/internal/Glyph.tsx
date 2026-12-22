@@ -35,6 +35,13 @@ const NUDGE: Record<ChevronName, [x: number, y: number]> = {
 };
 
 /**
+ * For a mark drawn with the right and bottom borders of a turned box. React
+ * Native swaps the right border with the left one in right-to-left layouts,
+ * which would turn the mark by 90°.
+ */
+export const corner: ViewStyle = { direction: 'ltr' };
+
+/**
  * Small icons made of views, so the library needs no icon font. `start` and
  * `end` point the other way in right-to-left layouts.
  */
@@ -60,6 +67,7 @@ function draw(
     const box: ViewStyle = {
       width: short,
       height: size * 0.7,
+      ...corner,
       borderRightWidth: stroke,
       borderBottomWidth: stroke,
       borderColor: color,
@@ -93,6 +101,7 @@ function draw(
   const box: ViewStyle = {
     width: side,
     height: side,
+    ...corner,
     borderRightWidth: stroke,
     borderBottomWidth: stroke,
     borderColor: color,

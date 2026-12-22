@@ -13,7 +13,9 @@ type KeyEvent = {
  * `button`. Spread this on one with another role, such as
  * `radio` or `menuitem`, to make Space work there too.
  */
-export function pressOnSpace(press: () => void): object | undefined {
+export function pressOnSpace(
+  press: (event: KeyEvent) => void
+): object | undefined {
   if (Platform.OS !== 'web') {
     return undefined;
   }
@@ -24,7 +26,7 @@ export function pressOnSpace(press: () => void): object | undefined {
 
       // Keeps the page from scrolling.
       event.preventDefault();
-      if (!event.repeat) press();
+      if (!event.repeat) press(event);
     },
   };
 }

@@ -19,3 +19,9 @@ export function isRTL(element?: unknown) {
     ? page.getComputedStyle(element).direction === 'rtl'
     : page.document?.documentElement.dir === 'rtl';
 }
+
+/** Keeps the sign of a number in front of it in right-to-left layouts. */
+export function leftToRight(text: string) {
+  // An invisible left-to-right mark.
+  return isRTL() ? `\u200E${text}` : text;
+}

@@ -3,6 +3,9 @@ import { PixelRatio, Pressable, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { pressOnSpace } from '../../core/a11y/pressOnSpace';
+import { corner } from '../internal/Glyph';
+
 import { useNeo } from '../../core/hooks/useNeo';
 import { useSpacingStyles } from '../../core/hooks/styles/useSpacingStyles';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
@@ -176,6 +179,7 @@ const Checkbox = memo(function Checkbox({
     return {
       width: short,
       height: unit * TICK.long,
+      ...corner,
       borderRightWidth: stroke,
       borderBottomWidth: stroke,
       borderColor: resolvedCheckColor,
@@ -214,6 +218,7 @@ const Checkbox = memo(function Checkbox({
       // aria-* rather than accessibilityState, which react-native-web ignores.
       aria-checked={checked}
       aria-disabled={!!disabled}
+      {...(!disabled && pressOnSpace(() => onChange(!checked)))}
       {...props}
     >
       {checked ? <View style={tickStyle} /> : null}

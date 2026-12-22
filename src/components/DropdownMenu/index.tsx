@@ -14,7 +14,6 @@ import {
   I18nManager,
   type LayoutChangeEvent,
   Modal,
-  type ModalProps,
   Platform,
   Pressable as RNPressable,
   type PressableProps as RNPressableProps,
@@ -29,6 +28,7 @@ import Animated from 'react-native-reanimated';
 
 import Box from '../Box';
 import Glyph from '../internal/Glyph';
+import { ORIENTATIONS } from '../internal/orientations';
 import { capRadius, PressedTint } from '../internal/parts';
 import Text from '../Text';
 
@@ -52,13 +52,6 @@ const AnimatedBox = Animated.createAnimatedComponent(Box);
 const MARGIN = 8;
 
 const MAX_WIDTH = 320;
-
-// iOS turns the screen upright for a Modal that doesn't list the orientation it is opened in.
-const ORIENTATIONS: ModalProps['supportedOrientations'] = [
-  'portrait',
-  'portrait-upside-down',
-  'landscape',
-];
 
 type ViewRef = ComponentRef<typeof View>;
 

@@ -94,21 +94,16 @@ for the full reference.</Callout>
 ## Accessibility
 
 A single control gets `label` as its `accessibilityLabel`, unless it has its
-own. On web it also gets `aria-describedby`, which points to the hint or error,
-`aria-invalid` while there is an error, and `aria-required`. Several controls
-become a `group` on web, named by the label and described by the hint or error.
+own. On Android it also gets `accessibilityLabelledBy`, because TalkBack reads
+the placeholder of an input instead of its label. On web it also gets
+`aria-describedby`, which points to the hint or error, `aria-invalid` while there
+is an error, and `aria-required`. Several controls become a `group` on web, named
+by the label and described by the hint or error.
 
 The error has the `alert` role and a polite live region, which web and Android
 announce. iOS has no live regions, so there the message goes through
 `AccessibilityInfo`, queued behind what VoiceOver is saying. An error that is
 there on the first render is not announced on iOS.
 
-Some controls need more:
-
-- A `View` around the control, for example to put a button over the input, is
-  what gets the label. Set `accessibilityLabel` on the control inside it.
-- The label replaces the text of a `Select` trigger, so the picked option isn't
-  read. Give the `Select` a label with both, such as
-  ``accessibilityLabel={`Fruit, ${fruit ?? 'none'}`}``.
-- `Checkbox`, `Radio` and `Switch` don't accept an `accessibilityLabel`, so the
-  label of a field doesn't reach them.
+A `View` around the control, for example to put a button over the input, is what
+gets the label. Set `accessibilityLabel` on the control inside it.

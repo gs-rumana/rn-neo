@@ -9,7 +9,6 @@ import {
 import {
   KeyboardAvoidingView,
   Modal,
-  type ModalProps,
   PanResponder,
   Platform,
   Pressable,
@@ -27,6 +26,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import Box, { type BoxRef } from '../Box';
+import { ORIENTATIONS } from '../internal/orientations';
 import { capRadius, wrapText } from '../internal/parts';
 import Text from '../Text';
 
@@ -47,13 +47,6 @@ const DEFAULT_BOTTOM_INSET = Platform.select({
   android: 24,
   default: 0,
 });
-
-// iOS turns the screen upright for a Modal that doesn't list the orientation it is opened in.
-const ORIENTATIONS: ModalProps['supportedOrientations'] = [
-  'portrait',
-  'portrait-upside-down',
-  'landscape',
-];
 
 // Pixels per millisecond.
 const FLICK = 0.5;

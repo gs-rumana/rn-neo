@@ -3,6 +3,7 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
 import Box from '../Box';
 import Text from '../Text';
+import { ORIENTATIONS } from '../internal/orientations';
 
 import { fill } from '../../core/styles/fill';
 
@@ -37,6 +38,7 @@ const Dialog = memo(function Dialog({
       animationType={animationType}
       onRequestClose={onClose}
       statusBarTranslucent
+      supportedOrientations={ORIENTATIONS}
     >
       <View style={[styles.container, containerStyle]}>
         {/* Backdrop — sits behind the panel; closes on press when dismissable. */}

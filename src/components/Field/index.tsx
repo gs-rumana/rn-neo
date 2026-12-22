@@ -25,6 +25,7 @@ import type { FieldProps } from '../../typings/components';
 type ControlProps = {
   'accessibilityLabel'?: string;
   'aria-label'?: string;
+  'accessibilityLabelledBy'?: string | string[];
   'aria-invalid'?: boolean;
   'aria-required'?: boolean;
   'aria-describedby'?: string;
@@ -90,6 +91,11 @@ const Field = memo(
         return cloneElement(control, {
           accessibilityLabel:
             own.accessibilityLabel ?? own['aria-label'] ?? label,
+          // TalkBack reads the placeholder of an input instead of its label, but
+          // still says what the input is labelled by.
+          accessibilityLabelledBy:
+            own.accessibilityLabelledBy ??
+            (Platform.OS === 'android' && label ? labelId : undefined),
           ...(web && {
             'aria-invalid': own['aria-invalid'] ?? (error ? true : undefined),
             'aria-required': own['aria-required'] ?? (required || undefined),
