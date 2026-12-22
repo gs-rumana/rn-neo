@@ -12,6 +12,16 @@ import {
   Checkbox,
   Radio,
   Switch,
+  Alert,
+  Progress,
+  Skeleton,
+  Select,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  Toaster,
+  toast,
 } from 'rn-neo';
 import { useState } from 'react';
 import { useFonts } from 'expo-font';
@@ -24,7 +34,6 @@ export default function App() {
     'SpaceGrotesk-Bold': require('../assets/fonts/SpaceGrotesk-Bold.ttf'),
     'SpaceGrotesk-Medium': require('../assets/fonts/SpaceGrotesk-Medium.ttf'),
     'SpaceGrotesk-Regular': require('../assets/fonts/SpaceGrotesk-Regular.ttf'),
-    'NeoIcons': require('rn-neo/assets/fonts/NeoIcons.ttf'),
   });
 
   if (!fontsLoaded) {
@@ -49,6 +58,7 @@ export default function App() {
         ]}
       >
         <Showcase />
+        <Toaster />
       </View>
     </NeoProvider>
   );
@@ -61,6 +71,10 @@ function Showcase() {
   const [inputValue, setInputValue] = useState('');
   const [dialogVisible, setDialogVisible] = useState(false);
   const [plainDialogVisible, setPlainDialogVisible] = useState(false);
+  const [progress, setProgress] = useState(0.4);
+  const [selectValue, setSelectValue] = useState<string>();
+  const [sheetValue, setSheetValue] = useState<number>();
+  const [loading, setLoading] = useState(true);
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
@@ -472,6 +486,165 @@ function Showcase() {
           <Text color="muted">Disabled</Text>
         </View>
       </Section>
+
+      {/* ── Alert ── */}
+      <Section title="Alert">
+        <Alert
+          title="Heads up"
+          description="Your trial ends in 3 days. Add a card to keep your projects."
+        />
+        <Alert
+          backgroundColor="error"
+          title="Payment failed"
+          description="We couldn't charge the card ending in 4242."
+        />
+      </Section>
+
+      {/* ── Progress ── */}
+      <Section title="Progress">
+        <Progress value={progress} />
+        <Progress value={progress} size="sm" fillColor="secondary" />
+        <Progress value={progress} size="lg" radius="full" shadow />
+        <View style={styles.row}>
+          <Pressable
+            backgroundColor="surface"
+            onPress={() => setProgress((p) => Math.max(0, p - 0.2))}
+          >
+            <Text fontWeight="bold">− 20%</Text>
+          </Pressable>
+          <Pressable onPress={() => setProgress((p) => Math.min(1, p + 0.2))}>
+            <Text color="onPrimary" fontWeight="bold">
+              + 20%
+            </Text>
+          </Pressable>
+        </View>
+      </Section>
+
+      {/* ── Skeleton ── */}
+      <Section title="Skeleton">
+        <Card>
+          {loading ? (
+            <View style={styles.skeletonRow}>
+              <Skeleton width={44} height={44} radius="full" />
+              <View style={styles.skeletonLines}>
+                <Skeleton width="60%" />
+                <Skeleton height={12} />
+              </View>
+            </View>
+          ) : (
+            <View style={styles.skeletonRow}>
+              <Badge radius="full">AL</Badge>
+              <View style={styles.skeletonLines}>
+                <Text fontWeight="bold">Ada Lovelace</Text>
+                <Text color="muted" fontSize="sm">
+                  Loaded content replaces the placeholders
+                </Text>
+              </View>
+            </View>
+          )}
+        </Card>
+        <Pressable
+          backgroundColor="surface"
+          onPress={() => setLoading((l) => !l)}
+        >
+          <Text fontWeight="bold" align="center">
+            {loading ? 'Finish loading' : 'Load again'}
+          </Text>
+        </Pressable>
+      </Section>
+
+      {/* ── Tabs ── */}
+      <Section title="Tabs">
+        <Tabs defaultValue="account">
+          <TabsList>
+            <TabsTrigger value="account">Account</TabsTrigger>
+            <TabsTrigger value="billing">Billing</TabsTrigger>
+            <TabsTrigger value="team" disabled>
+              Team
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="account">
+            <Card>
+              <Text fontWeight="bold">Account</Text>
+              <Text color="muted" fontSize="sm">
+                Update your name and email address.
+              </Text>
+            </Card>
+          </TabsContent>
+          <TabsContent value="billing">
+            <Card>
+              <Text fontWeight="bold">Billing</Text>
+              <Text color="muted" fontSize="sm">
+                Manage your plan and payment method.
+              </Text>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </Section>
+
+      {/* ── Select ── */}
+      <Section title="Select">
+        <Select
+          title="Choose a fruit"
+          placeholder="Pick a fruit"
+          value={selectValue}
+          onChange={setSelectValue}
+          options={[
+            { label: 'Apple', value: 'apple' },
+            { label: 'Banana', value: 'banana' },
+            { label: 'Cherry', value: 'cherry' },
+            { label: 'Durian (sold out)', value: 'durian', disabled: true },
+          ]}
+        />
+
+        <Select
+          presentation="sheet"
+          title="Choose a size"
+          placeholder="Pick a size (bottom sheet)"
+          value={sheetValue}
+          onChange={setSheetValue}
+          options={[
+            { label: 'Small', value: 1 },
+            { label: 'Medium', value: 2 },
+            { label: 'Large', value: 3 },
+            { label: 'Extra large', value: 4 },
+          ]}
+        />
+      </Section>
+
+      {/* ── Toast ── */}
+      <Section title="Toast">
+        <View style={styles.row}>
+          <Pressable
+            backgroundColor="surface"
+            onPress={() =>
+              toast('Draft saved', { description: 'Tap to dismiss.' })
+            }
+          >
+            <Text fontWeight="bold">Default</Text>
+          </Pressable>
+          <Pressable
+            backgroundColor="success"
+            onPress={() => toast.success('Profile updated')}
+          >
+            <Text color="onSuccess" fontWeight="bold">
+              Success
+            </Text>
+          </Pressable>
+          <Pressable
+            backgroundColor="error"
+            onPress={() =>
+              toast.error('Upload failed', {
+                description: 'Check your connection and try again.',
+              })
+            }
+          >
+            <Text color="onError" fontWeight="bold">
+              Error
+            </Text>
+          </Pressable>
+        </View>
+      </Section>
     </ScrollView>
   );
 }
@@ -520,6 +693,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     flexWrap: 'wrap',
+  },
+  skeletonRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  skeletonLines: {
+    flex: 1,
+    gap: 8,
   },
   radioItem: {
     flexDirection: 'row',

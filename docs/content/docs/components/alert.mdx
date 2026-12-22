@@ -1,0 +1,79 @@
+---
+title: Alert
+description: Inline callout with a title and description
+---
+
+An inline callout for messages that sit in the page — a warning above a form, a
+confirmation after a save. It is a `Box` with border, hard shadow and `surface`
+background on by default, and it picks a readable text color from the background.
+
+## Usage
+
+```tsx
+import { Alert, Pressable, Text } from 'rn-neo';
+
+<Alert
+  title="Heads up"
+  description="Your trial ends in 3 days."
+/>
+
+// Tone comes from the background, like Badge
+<Alert
+  backgroundColor="error"
+  title="Payment failed"
+  description="We couldn't charge the card ending in 4242."
+/>
+
+// With an icon and custom content
+<Alert icon={<Icon name="info" size={20} />} title="Update available">
+  <Pressable onPress={update}>
+    <Text color="onPrimary" fontWeight="bold">Install</Text>
+  </Pressable>
+</Alert>
+```
+
+## Behavior
+
+- `title` renders as `lg` text in the `bold` font and `description` as regular text below it.
+  Both are optional.
+- `children` render under the description, for actions or richer content.
+  Plain strings and numbers are wrapped in `Text` and render as body text, in
+  the same color as the description. Adjacent text, such as
+  `You have {count} new messages`, joins into one paragraph.
+- `icon` renders to the left of the text, aligned to the top.
+- There is no `variant` prop. Set `backgroundColor` to `success`, `warning`,
+  `error` or any other background token, and the text color follows via
+  `resolveColorFromBG`. On a raw color such as `#1d4ed8` it is black or white.
+  Override it with `textColor`.
+
+## Defaults
+
+| Prop              | Default     |
+| :---------------- | :---------- |
+| `backgroundColor` | `'surface'` |
+| `border`          | `true`      |
+| `shadow`          | `true`      |
+| `padding`         | `'lg'`      |
+
+## Props
+
+### Alert
+
+| Prop          | Type               | Default                | Description                               |
+| :------------ | :----------------- | :--------------------- | :---------------------------------------- |
+| `title`       | `string`           | —                      | Bold heading.                             |
+| `description` | `string`           | —                      | Body text below the title.                |
+| `icon`        | `ReactNode`        | —                      | Element rendered to the left of the text. |
+| `children`    | `ReactNode`        | —                      | Content rendered below the description.   |
+| `textColor`   | `Colors \| string` | Auto (from background) | Color of the title and description.       |
+
+### Box props
+
+<Callout>Alert renders a `Box`, so it accepts **all** `Box` props —
+`backgroundColor`, `border`, `borderColor`, `borderSize`, `radius`, `shadow`,
+`shadowSize`, `shadowColor`, `padding*`, `margin*` — plus `style`. See the
+[Box](/docs/components/box) page for the full reference.</Callout>
+
+## Accessibility
+
+Alert sets `accessibilityRole="alert"`.

@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Raw colors in TypeScript:** every color prop now accepts any color string, such as `#fff`, as well as theme tokens. They already worked at runtime.
+
+### Fixed
+
+- **Text on raw backgrounds:** `Alert`, `Badge`, `Select`, `Tabs` and `Toast` pick black or white text when the background isn't a theme token. The text used to get the same color as the background.
+
+---
+
+## [0.5.0] - 2026-12-19
+
+### Added
+
+- **Alert Component:** Inline callout built on `Box`, with `title`, `description`, an `icon` slot and a text color picked from `backgroundColor`.
+- **Progress Component:** Determinate progress bar with `value` / `max`, three sizes, a `fillColor` and an animated fill.
+- **Skeleton Component:** Pulsing loading placeholder with `width`, `height` and the usual border, radius and background props.
+- **Tabs Components:** `Tabs`, `TabsList`, `TabsTrigger` and `TabsContent`, controlled through `value` / `onChange` or uncontrolled through `defaultValue`.
+- **Select Component:** Controlled picker with a `Pressable` trigger and an option list in a centered modal panel. Supports a `title`, a `placeholder`, disabled options and `string` or `number` values. Set `presentation="sheet"` to open the options in a bottom sheet instead.
+- **Toast:** `toast()`, `toast.success()`, `toast.warning()`, `toast.error()` and `toast.dismiss()`, rendered by a `Toaster` you mount once. Toasts stack from the top or bottom, dismiss themselves or on press, and can be updated in place by id.
+
+### Changed
+
+- **One-step setup:** `Checkbox` draws its tick with views instead of the `NeoIcons` font, so installing the package is the whole setup. There's no font to link or `expo prebuild` to run, and the tick also works in Expo Go and Snack.
+
+### Fixed
+
+- **Checkbox tick on npm installs:** the published 0.4.0 package didn't include `NeoIcons.ttf`, so the font-linking step had nothing to link.
+
+### Removed
+
+- `NeoIcons.ttf`, `react-native.config.js` and the Expo config plugin's font linking. `app.plugin.js` stays as a no-op, so `"plugins": ["rn-neo"]` in `app.json` keeps working and can be removed.
+
+---
+
 ## [0.4.0] - 2026-06-26
 
 ### Added

@@ -23,7 +23,7 @@ const [checked, setChecked] = useState(false);
   onChange={setChecked}
   size="lg"
   backgroundColor={{ true: 'secondary', false: 'surface' }}
-  checkColor={{ true: 'onSecondary', false: 'transparent' }}
+  checkColor={{ true: 'onSecondary', false: 'onSurface' }}
 />
 
 // Disabled
@@ -35,7 +35,7 @@ const [checked, setChecked] = useState(false);
 - Pressing calls `onChange` with the toggled value.
 - On press it shifts on both axes to simulate the shadow being pushed in.
 - When `disabled`, it renders at reduced opacity and ignores interactions.
-- The checkmark uses the internal `NeoIcons` font, sized at 70% of the container.
+- The tick is drawn with views, so there's no icon font to link. It's sized at 70% of the container.
 - Color / shadow / transform transitions animate when `animation` is enabled.
 
 ## Size
@@ -52,14 +52,15 @@ const [checked, setChecked] = useState(false);
 
 ### Checkbox
 
-| Prop              | Type                                            | Default                                       | Description                                       |
-| :---------------- | :---------------------------------------------- | :-------------------------------------------- | :------------------------------------------------ |
-| `checked`         | `boolean`                                       | **Required**                                  | Current checked state.                            |
-| `onChange`        | `(checked: boolean) => void`                    | **Required**                                  | Called with the new value on press.               |
-| `disabled`        | `boolean`                                       | —                                             | Disables interaction and reduces opacity.         |
-| `size`            | `'sm' \| 'md' \| 'lg'`                          | `'md'`                                        | Controls the dimensions of the checkbox.          |
-| `backgroundColor` | `Record<'true' \| 'false', BgColors \| string>` | `{ true: 'primary', false: 'surface' }`       | Background color for each state.                  |
-| `checkColor`      | `Record<'true' \| 'false', Colors \| string>`   | `{ true: 'onPrimary', false: 'transparent' }` | Checkmark color for each state.                   |
+| Prop              | Type                                            | Default                                       | Description                               |
+| :---------------- | :---------------------------------------------- | :-------------------------------------------- | :---------------------------------------- |
+| `checked`         | `boolean`                                       | **Required**                                  | Current checked state.                    |
+| `onChange`        | `(checked: boolean) => void`                    | **Required**                                  | Called with the new value on press.       |
+| `disabled`        | `boolean`                                       | —                                             | Disables interaction and reduces opacity. |
+| `size`            | `'sm' \| 'md' \| 'lg'`                          | `'md'`                                        | Controls the dimensions of the checkbox.  |
+| `backgroundColor` | `Record<'true' \| 'false', BgColors \| string>` | `{ true: 'primary', false: 'surface' }`       | Background color for each state.          |
+| `checkColor`      | `Record<'true' \| 'false', Colors \| string>`   | `{ true: 'onPrimary', false: 'transparent' }` | Checkmark color for each state.           |
+| `style`           | `ViewStyle`                                     | —                                             | Style applied to the checkbox.            |
 
 ### Border
 

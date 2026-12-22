@@ -1,0 +1,109 @@
+---
+title: Tabs
+description: Tab list with panels that switch in place
+---
+
+Four parts that work together: `Tabs` holds the active value, `TabsList` is the
+bordered row, `TabsTrigger` is one tab in it, and `TabsContent` is the panel
+shown for a tab.
+
+## Usage
+
+```tsx
+import { Tabs, TabsList, TabsTrigger, TabsContent, Text } from 'rn-neo';
+
+<Tabs defaultValue="account">
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="billing">Billing</TabsTrigger>
+    <TabsTrigger value="team" disabled>Team</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="account">
+    <Text>Update your name and email address.</Text>
+  </TabsContent>
+  <TabsContent value="billing">
+    <Text>Manage your plan and payment method.</Text>
+  </TabsContent>
+</Tabs>
+```
+
+### Controlled
+
+Pass `value` and `onChange` to own the active tab yourself.
+
+```tsx
+const [tab, setTab] = useState('account');
+
+<Tabs value={tab} onChange={setTab}>
+  …
+</Tabs>
+```
+
+## Behavior
+
+- Uncontrolled by default: `defaultValue` picks the tab that starts active and
+  `Tabs` keeps track from there. `onChange` still fires on every press.
+- Triggers share the row equally. The active one fills with `primary` and gains
+  a border; the others keep a transparent border, so nothing shifts when the tab
+  changes.
+- A string or number child of `TabsTrigger` is wrapped in bold `Text` and
+  colored to contrast with the active background. Any other child renders as-is.
+- `TabsContent` renders only while its tab is active, so inactive panels unmount
+  and lose their local state.
+- `TabsTrigger` and `TabsContent` throw if rendered outside `Tabs`.
+
+## Props
+
+### Tabs
+
+| Prop           | Type                      | Default | Description                                       |
+| :------------- | :------------------------ | :------ | :------------------------------------------------ |
+| `value`        | `string`                  | —       | Active tab. Pass with `onChange` to control it.   |
+| `defaultValue` | `string`                  | —       | Tab that starts active when `value` is not set.   |
+| `onChange`     | `(value: string) => void` | —       | Called with the value of the pressed tab.         |
+
+`Tabs` is a `Box` with a `12px` gap between its children, and accepts all `Box`
+props.
+
+### TabsList
+
+A `Box` laid out as a row. Accepts all `Box` props.
+
+| Prop              | Default     |
+| :---------------- | :---------- |
+| `backgroundColor` | `'surface'` |
+| `border`          | `true`      |
+| `shadow`          | `true`      |
+| `padding`         | `'sm'`      |
+
+### TabsTrigger
+
+| Prop                    | Type                             | Default       | Description                                     |
+| :---------------------- | :------------------------------- | :------------ | :---------------------------------------------- |
+| `value`                 | `string`                         | **Required**  | Identifies the tab.                             |
+| `disabled`              | `boolean`                        | —             | Disables the tab and reduces its opacity.       |
+| `activeBackgroundColor` | `BgColors \| string`             | `'primary'`   | Background while the tab is active.             |
+| `textColor`             | `Colors \| string`               | `'onSurface'` | Text color while the tab is inactive.           |
+| `fontSize`              | `FontSize`                       | —             | Font size of the label.                         |
+| `fontWeight`            | `'normal' \| 'medium' \| 'bold'` | `'bold'`      | Font weight of the label.                       |
+| `fontFamily`            | `string`                         | —             | Font family of the label.                       |
+| `radius`                | `Radius \| number`               | From theme    | Corner radius of the trigger.                   |
+| `style`                 | `StyleProp<ViewStyle>`           | —             | Style applied to the trigger.                   |
+
+Also accepts React Native `Pressable` props such as `onPress`, `testID` and
+`accessibilityLabel`.
+
+### TabsContent
+
+| Prop    | Type     | Default      | Description                                   |
+| :------ | :------- | :----------- | :-------------------------------------------- |
+| `value` | `string` | **Required** | Tab this panel belongs to.                    |
+
+A `Box`, so it accepts all `Box` props.
+
+## Accessibility
+
+`TabsList` sets `accessibilityRole="tablist"`. Each `TabsTrigger` sets
+`accessibilityRole="tab"` and passes `selected` and `disabled` to
+`accessibilityState`.
