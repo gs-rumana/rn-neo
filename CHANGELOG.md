@@ -28,6 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Textarea Component:** `Input` for several lines that can grow up to `maxRows`.
 - **Toggle Components:** `Toggle`, `ToggleGroup` and `ToggleGroupItem`, for filter chips and format buttons.
 
+---
+
+## [0.5.1] - 2026-12-22
+
 ### Changed
 
 - **Raw colors in TypeScript:** every color prop now accepts any color string, such as `#fff`, as well as theme tokens. They already worked at runtime.
