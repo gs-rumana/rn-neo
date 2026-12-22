@@ -59,9 +59,9 @@ const Progress = memo(
         () => ({
           width: `${ratio * 100}%`,
           // The track's own border closes the bar at both ends.
-          borderRightWidth:
+          borderEndWidth:
             ratio > 0 && ratio < 1 ? dividerStyles.borderWidth : 0,
-          borderRightColor: dividerStyles.borderColor,
+          borderEndColor: dividerStyles.borderColor,
           ...(theme.animation && {
             transitionProperty: 'width',
             transitionDuration: theme.animationDuration,
