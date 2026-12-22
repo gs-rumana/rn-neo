@@ -12,12 +12,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Raw colors in TypeScript:** every color prop now accepts any color string, such as `#fff`, as well as theme tokens. They already worked at runtime.
+- **Text in a Pressable:** `Text` inside a `Pressable` is black or white, whichever is easier to read on its background, unless it has a `color`. `textColor` on the `Pressable` now reaches it too. The text was hard to read in the dark theme.
 
 ### Fixed
 
 - **Text on raw backgrounds:** `Alert`, `Badge`, `Select`, `Tabs` and `Toast` pick black or white text when the background isn't a theme token. The text used to get the same color as the background.
+- **React Native 0.85 and newer:** `Dialog` and `Select` have their dimmed backdrop back, and pressing outside closes them again. They used a style that React Native removed.
+- **Input padding on Android:** an `Input` with a shadow no longer loses its padding once it has been focused. Its shadow now changes without an animation there.
 - **Checkbox, Radio and Switch props:** they pass `accessibilityLabel`, `testID`, `hitSlop`, `onLongPress` and other `Pressable` props on, instead of dropping them. Thanks to [@harry0x](https://github.com/harry0x).
 - **Checkbox, Radio and Switch state:** screen readers hear whether they are checked on web, and `Radio` is announced as checked instead of selected.
+- **Tabs and Select state:** screen readers hear which tab is selected and whether a `Select` is open on web. The options of a `Select` are a `listbox` there.
+- **Select with a label:** screen readers hear the picked option as well as the `accessibilityLabel`.
+- **Space key on web:** it now presses `Checkbox`, `Radio`, `Switch`, `TabsTrigger`, `Select` and its options, as Enter does.
+- **Font weight with system fonts:** `fontWeight="medium"` and `"bold"` make text heavier when no custom fonts are set.
+- **Right-to-left layouts:** the tick of `Checkbox` and the arrow of `Select` no longer turn sideways, and the thumb of `Switch` stays inside it.
+- **Rotation on iOS:** the screen can be rotated while a `Dialog` or `Select` is open.
 
 ---
 
