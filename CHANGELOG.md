@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [0.6.0] - 2026-12-22
+
 ### Added
 
 - **Accordion Components:** `Accordion`, `AccordionItem`, `AccordionTrigger` and `AccordionContent`. One item open at a time, or several with `multiple`.
