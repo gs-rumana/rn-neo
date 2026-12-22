@@ -67,6 +67,11 @@ resolved against the active theme/config at render time. The flow:
 When adding a component: build it from the existing style hooks rather than writing
 StyleSheet objects, and add its export to `src/index.tsx`.
 
+Small icons (chevrons, plus, minus, close, check) come from `src/components/internal/Glyph.tsx`,
+which draws them with views. Pass accessibility state as `aria-*` props: React Native maps them to
+`accessibilityState`, which React Native Web ignores. A pressable whose role isn't `button`
+also needs `pressOnSpace` (`src/core/a11y/`) for the keyboard on web.
+
 Note: the neobrutalism hard shadow is rendered via CSS `boxShadow`
 (`<size>px <size>px 0 <color>`) composed in the component, not RN's native shadow props —
 see `Box`.

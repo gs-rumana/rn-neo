@@ -1,0 +1,116 @@
+---
+title: RadioGroup
+description: List of choices where one can be picked
+---
+
+A controlled list where the user picks one value. `RadioGroupItem` draws the
+circle of [Radio](/docs/components/radio) with a label and a description, or
+anything you put in it.
+
+## Usage
+
+```tsx
+import { RadioGroup, RadioGroupItem } from 'rn-neo';
+import { useState } from 'react';
+
+const [shipping, setShipping] = useState('standard');
+
+<RadioGroup
+  value={shipping}
+  onChange={setShipping}
+  accessibilityLabel="Shipping"
+>
+  <RadioGroupItem
+    value="standard"
+    label="Standard"
+    description="Free, 3 to 5 days"
+  />
+  <RadioGroupItem value="express" label="Express" description="$12, tomorrow" />
+  <RadioGroupItem value="pickup" label="Pick up in store" disabled />
+</RadioGroup>
+```
+
+Values can be strings or numbers. `onChange` takes the type of `value`, so a
+union such as `'solo' | 'team'` works without casts.
+
+### Cards
+
+Pass `children` to draw an item yourself. They take the place of the circle, the
+label and the description. Pass a function to draw it differently while it is
+selected.
+
+```tsx
+<RadioGroup value={plan} onChange={setPlan} accessibilityLabel="Plan">
+  {plans.map(({ id, name, price }) => (
+    <RadioGroupItem key={id} value={id}>
+      {({ selected }) => (
+        <Card
+          shadow={selected}
+          backgroundColor={selected ? 'primary' : 'surface'}
+        >
+          <Text color={selected ? 'onPrimary' : 'onSurface'} fontWeight="bold">
+            {name}
+          </Text>
+          <Text color={selected ? 'onPrimary' : 'onSurface'}>{price}</Text>
+        </Card>
+      )}
+    </RadioGroupItem>
+  ))}
+</RadioGroup>
+```
+
+## Behavior
+
+- Fully controlled: `value` picks the selected item. Leave it `undefined` or
+  `null` to start without a selection.
+- `onChange` receives the value of the item the user picked. It isn't called when
+  that item was selected already.
+- The whole row can be pressed, not only the circle.
+- Items are stacked with a `12px` gap. Change it with `style`.
+- The circle has the sizes, border and shadow of `Radio`, and its corners follow
+  the `radius` of the theme.
+- Disabled items are dimmed, including the ones you draw yourself. `disabled` on
+  the group disables all of them.
+- Labels and descriptions contrast with the `backgroundColor` of the group. So do
+  bare strings and numbers in `children`, which are wrapped in `Text`.
+- `RadioGroupItem` throws if rendered outside `RadioGroup`.
+
+## Props
+
+### RadioGroup
+
+| Prop       | Type                 | Default      | Description                              |
+| :--------- | :------------------- | :----------- | :--------------------------------------- |
+| `value`    | `T \| null`          | —            | Value of the selected item.              |
+| `onChange` | `(value: T) => void` | **Required** | Called with the value of the picked item. |
+| `disabled` | `boolean`            | `false`      | Disables every item.                     |
+
+`T` is `string | number`. `RadioGroup` is a `Box`, and accepts all `Box` props.
+
+### RadioGroupItem
+
+| Prop                    | Type                                           | Default      | Description                                          |
+| :---------------------- | :--------------------------------------------- | :----------- | :--------------------------------------------------- |
+| `value`                 | `T`                                            | **Required** | Identifies the item.                                 |
+| `label`                 | `string`                                       | —            | Text next to the circle.                             |
+| `description`           | `string`                                       | —            | Lighter text below the label.                        |
+| `children`              | `ReactNode \| (state) => ReactNode`            | —            | Draws the item. `state` is `{ selected, disabled }`. |
+| `disabled`              | `boolean`                                      | —            | Disables the item and reduces its opacity.           |
+| `size`                  | `'sm' \| 'md' \| 'lg'`                         | `'md'`       | Size of the circle: 18, 22 or 28px.                  |
+| `activeBackgroundColor` | `BgColors \| string`                           | `'primary'`  | Color of the circle while selected.                  |
+| `style`                 | `StyleProp<ViewStyle>`                         | —            | Style applied to the item.                           |
+
+Also accepts React Native `Pressable` props such as `onPress`, `testID` and
+`accessibilityLabel`.
+
+## Accessibility
+
+`RadioGroup` sets `accessibilityRole="radiogroup"`. Give it an
+`accessibilityLabel` that says what is being picked. Each item sets
+`accessibilityRole="radio"` and `aria-checked`, and is announced by the text in
+it.
+
+On web, Tab moves to the selected item, or to the first one that isn't disabled
+when there is no selection. The arrow keys move to the next or previous item and
+select it, skip disabled items and wrap around at the ends. Space selects the
+focused item.

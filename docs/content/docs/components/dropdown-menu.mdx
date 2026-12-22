@@ -1,0 +1,149 @@
+---
+title: Dropdown Menu
+description: Menu of actions that opens next to a button
+---
+
+A button with a menu of actions. You pass the button as `trigger` and the actions
+as `items`. The menu opens next to the button and takes its border, shadow and
+`surface` background from the theme. To pick a value for a form, use
+[Select](/docs/components/select).
+
+## Usage
+
+```tsx
+import { DropdownMenu, Pressable, Text } from 'rn-neo';
+
+<DropdownMenu
+  trigger={
+    <Pressable backgroundColor="surface" accessibilityLabel="List actions">
+      <Text fontWeight="bold">•••</Text>
+    </Pressable>
+  }
+  items={[
+    { label: 'Rename', onPress: rename },
+    { label: 'Duplicate', onPress: duplicate },
+    { label: 'Share', disabled: true },
+    'separator',
+    { label: 'Delete', destructive: true, onPress: remove },
+  ]}
+/>
+```
+
+The trigger can be any element that takes `onPress`. Its own `onPress` still runs,
+before the menu opens.
+
+### Choices
+
+Set `checked` on an item to give it a tick. Pass `true` or `false` on every item
+of the group, so the labels stay lined up.
+
+```tsx
+const [sort, setSort] = useState('newest');
+
+<DropdownMenu
+  title="Sort by"
+  trigger={
+    <Pressable>
+      <Text color="onPrimary" fontWeight="bold">Sort</Text>
+    </Pressable>
+  }
+  items={[
+    {
+      label: 'Newest first',
+      checked: sort === 'newest',
+      onPress: () => setSort('newest'),
+    },
+    {
+      label: 'Oldest first',
+      checked: sort === 'oldest',
+      onPress: () => setSort('oldest'),
+    },
+  ]}
+/>
+```
+
+### Placement
+
+The menu lines up with the start of the trigger. In a button at the end of a row,
+set `align="end"`:
+
+```tsx
+<DropdownMenu align="end" trigger={trigger} items={items} />
+```
+
+## Behavior
+
+- The menu opens below the trigger. It opens above it when it doesn't fit below
+  and there is more room above.
+- It stays at least `8px` away from the edges of the window, and scrolls when it
+  is taller than the room there is.
+- It is at least as wide as the trigger and at most `320px`. Longer labels wrap.
+- `start` and `end` swap sides in right-to-left layouts.
+- Pressing an item closes the menu. So does a press outside of it, the hardware
+  back button on Android, and rotating the screen or resizing the window.
+- An item's `onPress` runs after the menu is gone, so it can open a
+  [Dialog](/docs/components/dialog) or a [Sheet](/docs/components/sheet).
+- Destructive items use the theme's `error` color. If that is hard to read on the
+  background of the menu, it is made lighter or darker until it has enough
+  contrast.
+- The trigger is wrapped in a `View` with `alignSelf: 'flex-start'`, so it is as
+  wide as its content and doesn't stretch.
+- The menu fades in with the theme's `animationDuration`, unless `animation` is
+  off in the theme. It closes at once.
+
+## Props
+
+### DropdownMenu
+
+| Prop              | Type                                | Default      | Description                                         |
+| :---------------- | :---------------------------------- | :----------- | :-------------------------------------------------- |
+| `trigger`         | `ReactElement`                      | **Required** | The button that opens the menu.                     |
+| `items`           | `(DropdownMenuItem \| 'separator')[]` | **Required** | Items from top to bottom, and lines between groups. |
+| `title`           | `string`                            | —            | Heading at the top of the menu.                     |
+| `align`           | `'start' \| 'end'`                  | `'start'`    | Edge of the trigger the menu lines up with.         |
+| `offset`          | `number`                            | `8`          | Space between the trigger and the menu.             |
+| `onOpenChange`    | `(open: boolean) => void`           | —            | Called when the menu opens or closes.               |
+| `backgroundColor` | `BgColors \| string`                | `'surface'`  | Background of the menu.                             |
+| `style`           | `StyleProp<ViewStyle>`              | —            | Style applied to the menu.                          |
+| `testID`          | `string`                            | —            | Test id of the menu.                                |
+
+### DropdownMenuItem
+
+| Field         | Type         | Default      | Description                                      |
+| :------------ | :----------- | :----------- | :----------------------------------------------- |
+| `label`       | `string`     | **Required** | Text of the item.                                |
+| `onPress`     | `() => void` | —            | Called after the menu has closed.                |
+| `icon`        | `ReactNode`  | —            | Element before the label.                        |
+| `destructive` | `boolean`    | —            | Draws the label in the error color.              |
+| `checked`     | `boolean`    | —            | Shows a tick, or leaves room for one if `false`. |
+| `disabled`    | `boolean`    | —            | Dims the item. It can't be pressed.              |
+
+### Font
+
+| Prop         | Type                             | Default                | Description                                          |
+| :----------- | :------------------------------- | :--------------------- | :--------------------------------------------------- |
+| `textColor`  | `Colors \| string`               | Auto (from background) | Color of the title and the items, except destructive ones. |
+| `fontSize`   | `FontSize`                       | —                      | Font size of the items.                              |
+| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | —                      | Font weight token of the items.                      |
+| `fontFamily` | `string`                         | —                      | Font family of the title and the items.              |
+
+### Border and shadow
+
+<Callout>Accepts the standard border props (`border`, `borderSize`,
+`borderColor`, `radius`) and shadow props (`shadow`, `shadowSize`,
+`shadowColor`). They style the menu and default to the theme. A `radius` above
+`24` is drawn as `24`.</Callout>
+
+## Accessibility
+
+- The trigger gets `aria-expanded`, and `aria-haspopup="menu"` on web. Give it an
+  `accessibilityLabel` when it only shows an icon.
+- The menu sets `accessibilityRole="menu"` and items `accessibilityRole="menuitem"`.
+  Items with `checked` also set `aria-checked`, and are a `menuitemcheckbox` on
+  web.
+- The menu sets `accessibilityViewIsModal`, so VoiceOver stays inside it. The
+  two-finger scrub gesture closes it. The area around the menu is hidden from
+  screen readers.
+- On web, focus moves to the first enabled item. The up and down arrows, Home and
+  End move between the items and skip disabled ones, Enter and Space press an
+  item, and Escape and Tab close the menu. Focus then returns to the trigger.

@@ -65,8 +65,8 @@ same.
 The sheet slides up when it opens (skipped when `animation` is off in the
 theme), spans the full width of the screen, and has square bottom corners and
 no shadow, since it runs off the edge of the screen. It closes the same way the
-panel does. It can't be dragged, because that needs a gesture library rn-neo
-doesn't depend on.
+panel does, but can't be dragged. Use [Sheet](/docs/components/sheet) for one
+that can.
 
 rn-neo has no safe-area dependency either, so the sheet leaves a fixed
 `bottomInset` below the last option: `34` on iOS, `24` on Android and `0` on

@@ -32,7 +32,9 @@ const [selected, setSelected] = useState(false);
 ## Building a Radio Group
 
 `Radio` is a controlled primitive — it does not manage group state. Wire up
-multiple buttons manually:
+multiple buttons manually, or use
+[RadioGroup](/docs/components/radio-group), which also adds labels and keyboard
+support:
 
 ```tsx
 const [value, setValue] = useState('a');

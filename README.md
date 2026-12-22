@@ -125,17 +125,33 @@ export default function App() {
 | `Box` | Base layout container with border, shadow, and spacing props. |
 | `Card` | `Box` with opinionated defaults — border, shadow, and surface background enabled. |
 | `Text` | Theme-aware typography with font size, weight, and color tokens. |
+| `Separator` | Line between content, with an optional label. |
+| `Item` | List row with start and end slots that can be a button or a switch. `ItemGroup` joins rows. |
+| `Avatar` | Image or initials of a person. `AvatarGroup` overlaps several. |
 | `Badge` | Small label for status indicators, tags, and counts. |
 | `Alert` | Inline callout with a title, description, and automatic text color. |
 | `Dialog` | Modal dialog with a title, a footer, and a backdrop that can dismiss it. |
+| `Sheet` | Panel that slides up from the bottom edge. |
 | `Pressable` | Touchable container with a physical press animation. |
+| `Toggle` | Button that stays on. `ToggleGroup` makes filter chips and single choices. |
+| `DropdownMenu` | Menu of actions that opens next to its button. |
+| `Field` | Label, hint and error around a form control. |
 | `Input` | Styled text input with animated shadow on focus. |
+| `Textarea` | Input for several lines that can grow with its text. |
+| `InputOTP` | Boxes for a one-time code, with paste and autofill. |
 | `Select` | Picker with a pressable trigger and a list of options, in a dialog or a bottom sheet. |
 | `Checkbox` | Toggleable checkbox with press animation and icon. |
 | `Radio` | Radio button with an inner dot. |
+| `RadioGroup` | Single choice from labelled rows or your own cards. |
 | `Switch` | Toggle switch with sliding thumb animation. |
+| `Slider` | Draggable thumb on a track to pick a number. |
+| `Stepper` | Minus and plus buttons around a number. |
+| `Calendar` | Month grid to pick a day or a range. |
 | `Tabs` | Tab list with panels, controlled or uncontrolled. |
+| `Accordion` | Sections that open and close. |
+| `Carousel` | Slides that snap into place, with dots and arrows. |
 | `Progress` | Bordered progress bar with an animated fill. |
+| `Spinner` | Animated mark for work in progress. |
 | `Skeleton` | Pulsing placeholder for content that is loading. |
 | `Toaster` / `toast()` | Transient notifications you can fire from anywhere. |
 

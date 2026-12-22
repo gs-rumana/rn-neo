@@ -1,0 +1,86 @@
+---
+title: Spinner
+description: Small square mark that shows something is loading
+---
+
+An indeterminate loading mark. It is a square of four bordered blocks with one
+dark block that steps round, driven by a Reanimated CSS animation. Use
+[Progress](/docs/components/progress) when you know how far along something is, and
+[Skeleton](/docs/components/skeleton) to hold the place of content.
+
+## Usage
+
+```tsx
+import { Spinner } from 'rn-neo';
+
+<Spinner />
+
+// Size and color
+<Spinner size="lg" color="secondary" />
+<Spinner size={32} />
+```
+
+### Inside a button
+
+On a `primary` button, pick another color so the blocks stand out.
+
+```tsx
+<Pressable
+  loading={saving}
+  accessibilityLabel={saving ? 'Saving' : 'Save'}
+  onPress={save}
+  style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}
+>
+  {saving ? <Spinner size="sm" color="surface" /> : null}
+  <Text color="onPrimary" fontWeight="bold">Save</Text>
+</Pressable>
+```
+
+## Behavior
+
+- Three blocks have `color`. The fourth, the one that moves, has the text color
+  that belongs to it, such as `onPrimary` on `primary`.
+- It moves one block at a time without sliding, once round in `800` ms.
+- The animation runs while `animation` is enabled in the theme. Set `animated` to
+  force it on or off for one spinner. Without it, the mark stands still.
+- The lines follow the border size and color of the theme, but are never thicker
+  than an eighth of the mark. They are left out when `border` is off in the theme.
+- The corners follow the theme radius, up to a quarter of the size, so the mark
+  never turns into a circle.
+- A `ref` is forwarded to the outer view.
+
+## Size
+
+| Size | Width and height |
+| :--- | :--------------- |
+| `sm` | 16px             |
+| `md` | 24px             |
+| `lg` | 40px             |
+
+Pass a number for any other size.
+
+## Props
+
+### Spinner
+
+| Prop                 | Type                             | Default     | Description                      |
+| :------------------- | :------------------------------- | :---------- | :------------------------------- |
+| `size`               | `'sm' \| 'md' \| 'lg' \| number` | `'md'`      | Width and height.                |
+| `color`              | `BgColors \| string`             | `'primary'` | Color of the blocks.             |
+| `animated`           | `boolean`                        | From theme  | Whether the spinner moves.       |
+| `accessibilityLabel` | `string`                         | `'Loading'` | Screen reader label.             |
+| `style`              | `StyleProp<ViewStyle>`           | —           | Style applied to the outer view. |
+| `testID`             | `string`                         | —           | Test id of the outer view.       |
+
+### Spacing
+
+<Callout>Accepts the standard `padding*` and `margin*` props. Both add space
+around the mark. See [Box → Spacing](/docs/components/box#spacing) for the full
+list.</Callout>
+
+## Accessibility
+
+Spinner is one element with `accessibilityRole="progressbar"`, `aria-busy` and the
+label "Loading". Pass an `accessibilityLabel` that says what is loading, or one in
+the language of your app. Screen readers don't announce it by itself when it
+appears.

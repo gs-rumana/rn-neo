@@ -1,0 +1,155 @@
+---
+title: Accordion
+description: Stack of panels that open and close
+---
+
+Four parts that work together: `Accordion` holds which items are open,
+`AccordionItem` is one bordered box, `AccordionTrigger` is the row you press,
+and `AccordionContent` is what slides open below it.
+
+## Usage
+
+```tsx
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from 'rn-neo';
+
+<Accordion defaultValue="park">
+  <AccordionItem value="unlock">
+    <AccordionTrigger>How do I unlock a bike?</AccordionTrigger>
+    <AccordionContent>Scan the code on the handlebar.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="park">
+    <AccordionTrigger>Where can I park?</AccordionTrigger>
+    <AccordionContent>At any rack inside the blue line.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+### Several open at once
+
+One item is open at a time. Set `multiple` to let the others stay open; the
+value is then an array.
+
+```tsx
+<Accordion multiple defaultValue={['size', 'color']}>
+  …
+</Accordion>
+```
+
+### Controlled
+
+Pass `value` and `onChange` to own the open item yourself. `null` means that all
+of them are closed.
+
+```tsx
+const [open, setOpen] = useState<string | null>(null);
+
+<Accordion value={open} onChange={setOpen}>
+  …
+</Accordion>
+```
+
+### Collapsible
+
+One item by itself is a collapsible section. There is no separate component for
+it.
+
+```tsx
+<Accordion>
+  <AccordionItem value="details">
+    <AccordionTrigger>Order details</AccordionTrigger>
+    <AccordionContent>…</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+### Your own indicator
+
+`indicator` replaces the chevron. Pass a function to draw it differently while
+the item is open, or `null` to leave it out.
+
+```tsx
+<AccordionTrigger indicator={(open) => (open ? 'Hide' : 'Show')}>
+  Ingredients
+</AccordionTrigger>
+```
+
+## Behavior
+
+- Uncontrolled by default: `defaultValue` picks what starts open and `Accordion`
+  keeps track from there. `onChange` still fires on every press.
+- Pressing the open item closes it, so all of them can be closed.
+- The open trigger fills with `primary`, its chevron turns over, and a line in
+  the border's width separates it from the content.
+- The height animates when an item opens, closes, or its content changes size.
+  With `animation` off in the theme it changes at once.
+- Closed content is unmounted, so it loses its local state. Keep state that
+  should survive above the `Accordion`.
+- A string or number child of `AccordionTrigger` and `AccordionContent` is
+  wrapped in `Text` and colored to contrast with its background. Any other child
+  renders as-is.
+- A disabled item can't be pressed and its trigger is dimmed. If it is open, its
+  content stays readable.
+- Corners are rounded by `24px` at most, so that a radius of `full` doesn't cut
+  off the text.
+- `AccordionItem` throws if rendered outside `Accordion`, and `AccordionTrigger`
+  and `AccordionContent` throw outside `AccordionItem`.
+
+## Props
+
+### Accordion
+
+| Prop           | Type                              | Default | Description                                               |
+| :------------- | :-------------------------------- | :------ | :-------------------------------------------------------- |
+| `multiple`     | `boolean`                         | `false` | Lets several items be open at once.                       |
+| `value`        | `string \| null`                  | —       | Open item. Pass with `onChange` to control it.            |
+| `defaultValue` | `string \| null`                  | —       | Item that starts open when `value` is not set.            |
+| `onChange`     | `(value: string \| null) => void` | —       | Called with the item that is now open, or `null`.         |
+
+With `multiple`, `value` and `defaultValue` are a `string[]`, and `onChange`
+receives the values of every open item.
+
+`Accordion` is a `Box` with a `12px` gap between its children, and accepts all
+`Box` props.
+
+### AccordionItem
+
+| Prop              | Type                 | Default      | Description                            |
+| :---------------- | :------------------- | :----------- | :------------------------------------- |
+| `value`           | `string`             | **Required** | Identifies the item.                   |
+| `disabled`        | `boolean`            | `false`      | Keeps the item from opening or closing. |
+| `backgroundColor` | `BgColors \| string` | `'surface'`  | Background of the item.                |
+| `border`          | `boolean`            | From theme   | Whether to show a border.              |
+| `shadow`          | `boolean`            | From theme   | Whether to show a shadow.              |
+
+Also accepts all other `Box` props.
+
+### AccordionTrigger
+
+| Prop                    | Type                                              | Default                | Description                                |
+| :---------------------- | :------------------------------------------------ | :--------------------- | :----------------------------------------- |
+| `activeBackgroundColor` | `BgColors \| string`                              | `'primary'`            | Background while the item is open.         |
+| `indicator`             | `ReactNode \| ((open: boolean) => ReactNode)`     | Chevron                | Replaces the chevron.                      |
+| `textColor`             | `Colors \| string`                                | Auto (from background) | Text color while the item is closed.       |
+| `fontSize`              | `FontSize`                                        | `'lg'`                 | Font size of the label.                    |
+| `fontWeight`            | `'normal' \| 'medium' \| 'bold'`                  | `'bold'`               | Font weight of the label.                  |
+| `fontFamily`            | `string`                                          | —                      | Font family of the label.                  |
+| `style`                 | `StyleProp<ViewStyle>`                            | —                      | Style applied to the trigger.              |
+
+Also accepts React Native `Pressable` props such as `onPress`, `testID` and
+`accessibilityLabel`. `disabled` belongs on the item.
+
+### AccordionContent
+
+A `Box` with a `padding` of `'lg'`. Accepts all `Box` props.
+
+## Accessibility
+
+`AccordionTrigger` sets `accessibilityRole="button"` with `aria-expanded`, and
+is disabled together with its item. On web, `aria-controls` points to the
+content. The indicator is hidden from screen readers. Closed content is
+unmounted, so neither screen readers nor the Tab key can reach it.

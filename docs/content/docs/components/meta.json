@@ -2,5 +2,5 @@
   "title": "Components",
   "collapsible": false,
   "defaultOpen": true,
-  "pages": ["box", "text", "card", "dialog", "badge", "alert", "pressable", "input", "select", "checkbox", "radio", "switch", "tabs", "progress", "skeleton", "toast"]
+  "pages": ["box", "text", "card", "separator", "item", "avatar", "badge", "alert", "pressable", "toggle", "dropdown-menu", "field", "input", "textarea", "input-otp", "select", "checkbox", "radio", "radio-group", "switch", "slider", "stepper", "calendar", "dialog", "sheet", "tabs", "accordion", "carousel", "progress", "spinner", "skeleton", "toast"]
 }

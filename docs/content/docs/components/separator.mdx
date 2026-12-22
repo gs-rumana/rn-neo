@@ -1,0 +1,63 @@
+---
+title: Separator
+description: Line between blocks, with an optional label
+---
+
+A line that divides content, in the same thickness and color as the borders of
+the theme. It runs across a column, stands upright in a row, or carries a word
+such as "or" in its middle.
+
+## Usage
+
+```tsx
+import { Separator } from 'rn-neo';
+
+<Separator />
+
+// With a label
+<Separator label="or" />
+
+// Between things in a row
+<View style={{ flexDirection: 'row', gap: 12 }}>
+  <Text>4.8 stars</Text>
+  <Separator orientation="vertical" />
+  <Text>12 min</Text>
+</View>
+
+// Thickness, color and space around it
+<Separator size="thick" color="primary" marginVertical="lg" />
+```
+
+## Behavior
+
+- The line stretches across its parent, also when the parent centers its
+  children. A vertical one stretches to the height of the row.
+- `size` follows `borderSize` in the theme. The line is at least `1px` thick
+  when that size is `none`, and it still shows when `border` is off in the theme.
+- `label` only shows on a horizontal separator. A long label wraps and leaves a
+  piece of the line on both sides.
+- A `ref` is forwarded to the outer `View`.
+
+## Props
+
+### Separator
+
+| Prop          | Type                         | Default          | Description                                   |
+| :------------ | :--------------------------- | :--------------- | :-------------------------------------------- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'`   | Direction of the line.                        |
+| `label`       | `string`                     | —                | Text in the middle of a horizontal line.      |
+| `size`        | `BorderSize \| number`       | From theme       | Thickness of the line. Token or raw number.   |
+| `color`       | `Colors \| string`           | `'border'`       | Color of the line.                            |
+| `textColor`   | `Colors \| string`           | `'onBackground'` | Color of the label.                           |
+| `style`       | `StyleProp<ViewStyle>`       | —                | Style applied to the `View` around the line.  |
+| `testID`      | `string`                     | —                | Test id of the `View` around the line.        |
+
+### Spacing
+
+<Callout>Accepts the standard `padding*` and `margin*` props. See
+[Box → Spacing](/docs/components/box#spacing) for the full list.</Callout>
+
+## Accessibility
+
+A separator without a label is hidden from screen readers with `aria-hidden`.
+With a label, only the text is read.

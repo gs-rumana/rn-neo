@@ -1,0 +1,109 @@
+---
+title: Field
+description: Label, hint and error message around a form control
+---
+
+Puts a label above a control and a hint or an error message below it, and
+connects them for screen readers. It works with [Input](/docs/components/input),
+[Textarea](/docs/components/textarea), [InputOTP](/docs/components/input-otp),
+[Select](/docs/components/select) or a control of your own.
+
+## Usage
+
+```tsx
+import { Field, Input } from 'rn-neo';
+
+<Field label="Email" hint="We send the receipt here.">
+  <Input value={email} onChangeText={setEmail} keyboardType="email-address" />
+</Field>
+```
+
+### Errors
+
+Pass `error` to show what is wrong. It takes the place of the hint.
+
+```tsx
+<Field label="Email" required error={error}>
+  <Input value={email} onChangeText={setEmail} />
+</Field>
+```
+
+Screen readers announce an error when it appears and when its text changes. A
+user who submits the form again without fixing it would hear nothing, because
+the error is still the same. Change `errorKey` to announce it again:
+
+```tsx
+const [attempt, setAttempt] = useState(0);
+
+<Field label="Email" error={error} errorKey={attempt}>
+  <Input value={email} onChangeText={setEmail} />
+</Field>
+
+<Pressable onPress={() => setAttempt((current) => current + 1)}>
+  <Text>Save</Text>
+</Pressable>
+```
+
+### Several controls
+
+```tsx
+<Field label="Address" hint="The second line is optional.">
+  <Input accessibilityLabel="Address line 1" />
+  <Input accessibilityLabel="Address line 2" />
+</Field>
+```
+
+Controls are stacked with a gap of `12px`. Each one needs its own
+`accessibilityLabel`.
+
+## Behavior
+
+- The error is plain text in the `error` color. The control itself doesn't
+  change.
+- The theme's `error` color is mixed with a little white or black when it is too
+  close to the background to be read as text. The mixed color has a contrast of
+  at least 4.5 to 1 with `backgroundColor` or, when that is not set, with the
+  theme's `background` and `surface`. If one of those two is light and the other
+  dark, only `background` counts.
+- The hint has the color of the label at 70% opacity.
+- Label and hint are colored to contrast with `backgroundColor`, or with the
+  theme's `background` when it is not set.
+- `required` only adds an asterisk to the label, and `aria-required` on web. It
+  doesn't check anything.
+- Pressing the label doesn't focus the control.
+
+## Props
+
+### Field
+
+| Prop       | Type               | Default | Description                                        |
+| :--------- | :----------------- | :------ | :------------------------------------------------- |
+| `label`    | `string`           | —       | Text above the control, and its screen reader name. |
+| `hint`     | `string`           | —       | Help below the control, until there is an `error`. |
+| `error`    | `string`           | —       | What is wrong. Takes the place of the hint.        |
+| `errorKey` | `string \| number` | —       | Change it to announce the same error again.        |
+| `required` | `boolean`          | `false` | Adds an asterisk to the label.                     |
+| `children` | `ReactNode`        | —       | The control or controls.                           |
+
+### Box props
+
+<Callout>Field renders a `Box` with an `8px` gap, so it also accepts all `Box`
+props, such as `margin*` and `style`. See the [Box](/docs/components/box) page
+for the full reference.</Callout>
+
+## Accessibility
+
+A single control gets `label` as its `accessibilityLabel`, unless it has its
+own. On Android it also gets `accessibilityLabelledBy`, because TalkBack reads
+the placeholder of an input instead of its label. On web it also gets
+`aria-describedby`, which points to the hint or error, `aria-invalid` while there
+is an error, and `aria-required`. Several controls become a `group` on web, named
+by the label and described by the hint or error.
+
+The error has the `alert` role and a polite live region, which web and Android
+announce. iOS has no live regions, so there the message goes through
+`AccessibilityInfo`, queued behind what VoiceOver is saying. An error that is
+there on the first render is not announced on iOS.
+
+A `View` around the control, for example to put a button over the input, is what
+gets the label. Set `accessibilityLabel` on the control inside it.

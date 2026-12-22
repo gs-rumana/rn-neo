@@ -9,8 +9,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [0.6.0] - 2026-12-22
+
 ### Added
 
+- **Accordion Components:** `Accordion`, `AccordionItem`, `AccordionTrigger` and `AccordionContent`. One item open at a time, or several with `multiple`.
+- **Avatar Components:** `Avatar` shows an image, or initials until it has loaded. `AvatarGroup` overlaps several and counts the rest with `max`.
+- **Calendar Component:** Month grid that picks one day or a `range`, with `min`, `max`, `isDateDisabled` and a `locale`. Dates are `YYYY-MM-DD` strings, so time zones can't shift them.
+- **Carousel Component:** Slides that snap into place, with dots, optional arrows and a `peek` at the next one.
+- **DropdownMenu Component:** Menu of actions next to its trigger, with icons, ticks, separators and destructive items.
+- **Field Component:** `label`, `hint` and `error` around a control. It names the control for screen readers and announces errors.
+- **InputOTP Component:** Boxes for a one-time code, with paste, SMS autofill and `onComplete`.
+- **Item Components:** `Item` is a list row with `start` and `end` slots that can be a button or a switch. `ItemGroup` joins rows in one box.
+- **RadioGroup Components:** `RadioGroup` and `RadioGroupItem`, with a label and description or your own content, such as a plan card.
+- **Separator Component:** Horizontal or vertical line, with an optional `label`.
+- **Sheet Component:** Panel that slides up from the bottom edge and can be swiped away, with a `title`, scrolling content and a `footer`.
+- **Slider Component:** Picks a number by dragging, with `min`, `max` and `step`.
+- **Spinner Component:** Animated mark for work in progress.
+- **Stepper Component:** Minus and plus buttons around a number, with `onRemove` for the last step down.
+- **Textarea Component:** `Input` for several lines that can grow up to `maxRows`.
+- **Toggle Components:** `Toggle`, `ToggleGroup` and `ToggleGroupItem`, for filter chips and format buttons.
 - **Blocks command:** `npx rn-neo@latest add <block>` copies a finished screen or section from [blocks.rn-neo.dev](https://blocks.rn-neo.dev) into your app. It finds the packages your app is missing and asks before installing them, in versions that fit the app. `npx rn-neo@latest list` shows every block.
 
 ### Changed
