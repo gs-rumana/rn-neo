@@ -21,6 +21,7 @@ import Text from '../Text';
 
 import { getInitials } from './initials';
 
+import { leftToRight } from '../../core/a11y/isRTL';
 import { useNeo } from '../../core/hooks/useNeo';
 import { fill } from '../../core/styles/fill';
 
@@ -188,7 +189,7 @@ export const AvatarGroup = memo(
               {hidden > 0 ? (
                 <Avatar
                   backgroundColor="surface"
-                  fallback={`+${hidden}`}
+                  fallback={leftToRight(`+${hidden}`)}
                   accessibilityLabel={`${hidden} more`}
                   style={avatarStyle}
                 />

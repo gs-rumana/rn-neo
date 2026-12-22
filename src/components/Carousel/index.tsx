@@ -46,6 +46,7 @@ const TARGET = 44;
 // Scroll events stop this long before the carousel counts as resting. Momentum
 // events would tell, but Android and the web don't send them for every scroll.
 const REST_DELAY = 120;
+const RETRY_DELAY = 50;
 
 // Room for the focus ring of a slide, on the sides where no shadow falls.
 const RING = 4;
@@ -107,6 +108,8 @@ const Carousel = memo(
         dragging: false,
         /** Slide it last came to rest on. */
         rested: null as number | null,
+        /** How often a slide can still be put back in its place. */
+        retries: 0,
         timer: undefined as ReturnType<typeof setTimeout> | undefined,
       });
 
@@ -139,6 +142,19 @@ const Carousel = memo(
       const rest = () => {
         const state = scroll.current;
         if (!width || !count || state.dragging) return;
+
+        // A scroll can reach the native view before the layout it was meant for,
+        // which then cuts it short or moves the content once more.
+        if (
+          state.retries > 0 &&
+          state.target !== null &&
+          Math.abs(offsetOf(state.target) - state.offset) > 2
+        ) {
+          state.retries--;
+          scrollToSlide(state.target, false);
+          waitForRest(RETRY_DELAY);
+          return;
+        }
 
         const { slide, distance } = nearest(state.offset);
 
@@ -198,6 +214,7 @@ const Carousel = memo(
         const state = scroll.current;
 
         state.target = next;
+        state.retries = 0;
         setIndex(next);
         scrollToSlide(next, animated && !!theme.animation);
         // Longer, as no scroll event may come at all, or the first one late.
@@ -236,8 +253,9 @@ const Carousel = memo(
         }
 
         state.target = index;
+        state.retries = isWeb ? 0 : 10;
         scrollToSlide(index, false);
-        waitForRest();
+        waitForRest(state.retries ? RETRY_DELAY : undefined);
       };
 
       // For timers and native events that outlive the render they started in.

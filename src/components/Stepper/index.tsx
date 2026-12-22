@@ -20,6 +20,7 @@ import Glyph from '../internal/Glyph';
 import { addSteps } from '../internal/addSteps';
 import Text from '../Text';
 
+import { leftToRight } from '../../core/a11y/isRTL';
 import { useNeo } from '../../core/hooks/useNeo';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
 import { fill } from '../../core/styles/fill';
@@ -98,7 +99,9 @@ const Stepper = memo(
       const { button, glyph, fontSize: defaultFontSize } = SIZE_MAP[size];
 
       const removes = onRemove !== undefined && value <= min;
-      const text = formatValue ? formatValue(value) : String(value);
+      const text = formatValue
+        ? formatValue(value)
+        : leftToRight(String(value));
       const name = (verb: string) =>
         accessibilityLabel ? `${verb} ${accessibilityLabel}` : verb;
 
