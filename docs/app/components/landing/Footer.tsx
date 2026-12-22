@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
-import { githubUrl, npmUrl, snackUrl } from '@/lib/shared';
+import { blocksUrl, githubUrl, npmUrl, snackUrl } from '@/lib/shared';
 
 const linkClass =
   'inline-flex min-h-6 items-center gap-1 underline-offset-4 transition-colors duration-150 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none';
@@ -12,6 +12,7 @@ const internal = [
 ];
 
 const external = [
+  { label: 'Blocks', href: blocksUrl },
   { label: 'GitHub', href: githubUrl },
   { label: 'npm', href: npmUrl },
   { label: 'Expo Snack', href: snackUrl },
