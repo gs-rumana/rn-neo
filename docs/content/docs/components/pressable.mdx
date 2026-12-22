@@ -48,13 +48,15 @@ import { Pressable, Text } from 'rn-neo';
   the component is neither `disabled` nor `loading`.
 - When `loading` is `true`, the component is disabled and ignores all
   interactions. `disabled` and `loading` set the matching accessibility states.
+- `Text` inside is black or white, whichever is easier to read on
+  `backgroundColor`. Set `textColor`, or `color` on the `Text`, for another color.
 - Your `onPressIn` / `onPressOut` handlers run alongside the internal tracking —
   they are not replaced.
 
 <Callout>Defaults that differ from `Box`: `padding` is `'md'`,
 `backgroundColor` is `'primary'`, `accessibilityRole` is `'button'`, and `border`
-and `shadow` follow the theme. Font props (`textColor`, `fontSize`, `fontWeight`,
-`fontFamily`) don't reach `Text` children, so set them on the `Text` itself.</Callout>
+and `shadow` follow the theme. `Text` inside takes `textColor`, but not `fontSize`,
+`fontWeight` or `fontFamily`, so set those on the `Text` itself.</Callout>
 
 ## Props
 
@@ -66,12 +68,12 @@ and `shadow` follow the theme. Font props (`textColor`, `fontSize`, `fontWeight`
 
 ### Font
 
-| Prop         | Type                             | Default | Description                                                       |
-| :----------- | :------------------------------- | :------ | :---------------------------------------------------------------- |
-| `textColor`  | `Colors \| string`               | —       | Doesn't reach `Text` children. Set `color` on the `Text` instead. |
-| `fontSize`   | `FontSize`                       | —       | Font size token.                                                  |
-| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | —       | Font weight token.                                                |
-| `fontFamily` | `string`                         | —       | Custom font family string.                                        |
+| Prop         | Type                             | Default                | Description                                                  |
+| :----------- | :------------------------------- | :--------------------- | :----------------------------------------------------------- |
+| `textColor`  | `Colors \| string`               | Auto (from background) | Color of the `Text` inside, unless that has its own `color`. |
+| `fontSize`   | `FontSize`                       | —                      | Font size token.                                             |
+| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | —                      | Font weight token.                                           |
+| `fontFamily` | `string`                         | —                      | Custom font family string.                                   |
 
 ### Background
 
