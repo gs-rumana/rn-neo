@@ -101,22 +101,22 @@ const insets = useSafeAreaInsets();
 
 ### Select
 
-| Prop                    | Type                   | Default             | Description                                    |
-| :---------------------- | :--------------------- | :------------------ | :--------------------------------------------- |
-| `value`                 | `T`                    | —                   | Value of the selected option.                  |
-| `onChange`              | `(value: T) => void`   | **Required**        | Called with the value of the picked option.    |
-| `options`               | `SelectOption<T>[]`    | **Required**        | `{ label, value, disabled? }` for each option. |
-| `placeholder`           | `string`               | `'Select…'`         | Shown while nothing is selected.               |
-| `title`                 | `string`               | —                   | Heading at the top of the option list.         |
-| `disabled`              | `boolean`              | —                   | Disables the trigger and reduces its opacity.  |
-| `presentation`          | `'dialog' \| 'sheet'`  | `'dialog'`          | Centered panel, or a sheet at the bottom edge. |
-| `bottomInset`           | `number`               | See above           | Space below the last option of a sheet.        |
-| `backgroundColor`       | `BgColors \| string`   | `'surface'`         | Background of the trigger and the list.        |
-| `activeBackgroundColor` | `BgColors \| string`   | `'primary'`         | Background of the selected option.             |
-| `backdropColor`         | `string`               | `'rgba(0,0,0,0.5)'` | Overlay color behind the list.                 |
-| `style`                 | `StyleProp<ViewStyle>` | —                   | Style applied to the trigger.                  |
-| `accessibilityLabel`    | `string`               | —                   | Screen reader label of the trigger.            |
-| `testID`                | `string`               | —                   | Test id of the trigger.                        |
+| Prop                    | Type                   | Default             | Description                                                        |
+| :---------------------- | :--------------------- | :------------------ | :----------------------------------------------------------------- |
+| `value`                 | `T`                    | —                   | Value of the selected option.                                      |
+| `onChange`              | `(value: T) => void`   | **Required**        | Called with the value of the picked option.                        |
+| `options`               | `SelectOption<T>[]`    | **Required**        | `{ label, value, disabled? }` for each option.                     |
+| `placeholder`           | `string`               | `'Select…'`         | Shown while nothing is selected.                                   |
+| `title`                 | `string`               | —                   | Heading at the top of the option list.                             |
+| `disabled`              | `boolean`              | —                   | Disables the trigger and reduces its opacity.                      |
+| `presentation`          | `'dialog' \| 'sheet'`  | `'dialog'`          | Centered panel, or a sheet at the bottom edge.                     |
+| `bottomInset`           | `number`               | See above           | Space below the last option of a sheet.                            |
+| `backgroundColor`       | `BgColors \| string`   | `'surface'`         | Background of the trigger and the list.                            |
+| `activeBackgroundColor` | `BgColors \| string`   | `'primary'`         | Background of the selected option.                                 |
+| `backdropColor`         | `string`               | `'rgba(0,0,0,0.5)'` | Overlay color behind the list.                                     |
+| `style`                 | `StyleProp<ViewStyle>` | —                   | Style applied to the trigger.                                      |
+| `accessibilityLabel`    | `string`               | —                   | Screen reader label of the trigger, read before the picked option. |
+| `testID`                | `string`               | —                   | Test id of the trigger.                                            |
 
 `T` is `string | number`.
 
@@ -144,7 +144,8 @@ trigger. `padding` defaults to `'md'`, the same as `Input`. See
 
 ## Accessibility
 
-The trigger sets `accessibilityRole="combobox"` and passes `expanded` and
-`disabled` to `accessibilityState`. Options set `accessibilityRole="menuitem"`
-with `selected` and `disabled`. The backdrop is a labeled button
-("Close options").
+The trigger has the `combobox` role and tells screen readers whether it is
+expanded or disabled. With an `accessibilityLabel`, the picked option or the
+placeholder is its value, so both are read. Options are menu items on native, and
+options in a `listbox` on web, and say whether they are selected or disabled. On
+web, Space works like Enter. The backdrop is a labeled button ("Close options").

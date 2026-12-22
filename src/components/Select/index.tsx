@@ -20,13 +20,19 @@ import Animated from 'react-native-reanimated';
 import Box from '../Box';
 import Pressable, { type PressableRef } from '../Pressable';
 import Text from '../Text';
+import Glyph from '../internal/Glyph';
+import { ORIENTATIONS } from '../internal/orientations';
 
+import { pressOnSpace } from '../../core/a11y/pressOnSpace';
 import { useNeo } from '../../core/hooks/useNeo';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
+import { fill } from '../../core/styles/fill';
 
 import { resolveColorFromBG, resolveColors } from '../../resolvers/colors';
 
 import type { SelectProps } from '../../typings/components';
+
+const isWeb = Platform.OS === 'web';
 
 const AnimatedBox = Animated.createAnimatedComponent(Box);
 
@@ -114,7 +120,19 @@ function Select<T extends string | number = string>(
         ref={ref}
         accessibilityRole="combobox"
         accessibilityLabel={accessibilityLabel}
-        accessibilityState={{ disabled: !!disabled, expanded: open }}
+        // A label replaces the text inside, which is the picked option.
+        accessibilityValue={
+          accessibilityLabel
+            ? { text: selected ? selected.label : placeholder }
+            : undefined
+        }
+        // aria-* rather than accessibilityState, which react-native-web ignores.
+        aria-expanded={open}
+        aria-disabled={!!disabled}
+        {...(isWeb && {
+          'aria-haspopup': 'listbox',
+          ...(!disabled && pressOnSpace(() => setOpen(true))),
+        })}
         testID={testID}
         disabled={disabled}
         onPress={() => setOpen(true)}
@@ -140,12 +158,7 @@ function Select<T extends string | number = string>(
           {selected ? selected.label : placeholder}
         </Text>
 
-        <View
-          style={[
-            styles.chevron,
-            { borderColor: resolveColors(color, theme.colors) },
-          ]}
-        />
+        <Glyph name="chevron-down" color={resolveColors(color, theme.colors)} />
       </Pressable>
 
       <Modal
@@ -154,6 +167,7 @@ function Select<T extends string | number = string>(
         animationType="fade"
         onRequestClose={close}
         statusBarTranslucent
+        supportedOrientations={ORIENTATIONS}
       >
         <View style={sheet ? styles.sheetContainer : styles.container}>
           <RNPressable
@@ -202,23 +216,36 @@ function Select<T extends string | number = string>(
               </Text>
             ) : null}
 
-            <ScrollView bounces={false}>
+            <ScrollView
+              bounces={false}
+              // React Native has no such role.
+              {...(isWeb &&
+                ({
+                  'role': 'listbox',
+                  'aria-label': title ?? accessibilityLabel ?? placeholder,
+                } as object))}
+            >
               {options.map((option, index) => {
                 const active = option.value === value;
+
+                const pick = () => {
+                  close();
+                  onChange(option.value);
+                };
 
                 return (
                   <RNPressable
                     key={option.value}
                     accessibilityRole="menuitem"
-                    accessibilityState={{
-                      selected: active,
-                      disabled: !!option.disabled,
-                    }}
+                    aria-selected={active}
+                    aria-disabled={!!option.disabled}
                     disabled={option.disabled}
-                    onPress={() => {
-                      close();
-                      onChange(option.value);
-                    }}
+                    onPress={pick}
+                    // A native `option` is announced without a role.
+                    {...(isWeb && {
+                      role: 'option',
+                      ...(!option.disabled && pressOnSpace(pick)),
+                    })}
                     style={({ pressed }) => [
                       styles.option,
                       index > 0 && {
@@ -272,15 +299,6 @@ const styles = StyleSheet.create({
   label: {
     flex: 1,
   },
-  // The right and bottom borders of a box turned 45° — a caret without an icon font.
-  chevron: {
-    width: 8,
-    height: 8,
-    marginRight: 4,
-    borderRightWidth: 2,
-    borderBottomWidth: 2,
-    transform: [{ translateY: -2 }, { rotate: '45deg' }],
-  },
   container: {
     flex: 1,
     alignItems: 'center',
@@ -288,7 +306,7 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   backdrop: {
-    ...StyleSheet.absoluteFillObject,
+    ...fill,
   },
   sheetContainer: {
     flex: 1,

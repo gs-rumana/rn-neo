@@ -2,6 +2,7 @@ import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { pressOnSpace } from '../../core/a11y/pressOnSpace';
 import { useNeo } from '../../core/hooks/useNeo';
 import { useSpacingStyles } from '../../core/hooks/styles/useSpacingStyles';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
@@ -182,6 +183,7 @@ const Radio = memo(function Radio({
       // aria-* rather than accessibilityState, which react-native-web ignores.
       aria-checked={selected}
       aria-disabled={!!disabled}
+      {...(!disabled && pressOnSpace(() => onChange(!selected)))}
       {...props}
     >
       <View style={innerStyle} />

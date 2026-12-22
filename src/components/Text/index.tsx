@@ -1,9 +1,16 @@
-import { type ComponentRef, forwardRef, memo, useMemo } from 'react';
+import {
+  type ComponentRef,
+  forwardRef,
+  memo,
+  useContext,
+  useMemo,
+} from 'react';
 import { Text as RNText, type TextStyle, type StyleProp } from 'react-native';
 
 import { useSpacingStyles } from '../../core/hooks/styles/useSpacingStyles';
 import { useFontStyles } from '../../core/hooks/styles/useFontStyles';
 import { useTextShadowStyles } from '../../core/hooks/styles/useTextShadowStyles';
+import { TextColorContext } from '../../core/provider/textColor';
 
 import type { TextProps } from '../../typings/components';
 
@@ -31,13 +38,15 @@ const Text = memo(
       },
       ref
     ) => {
+      const inheritedColor = useContext(TextColorContext);
+
       const spacingStyles = useSpacingStyles(props);
 
       const fontStyles = useFontStyles({
         fontFamily,
         fontSize,
         fontWeight,
-        textColor: color,
+        textColor: color ?? inheritedColor,
       });
 
       const shadowStyles = useTextShadowStyles({

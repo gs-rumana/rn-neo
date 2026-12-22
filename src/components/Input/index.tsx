@@ -1,5 +1,11 @@
 import { type ComponentRef, forwardRef, memo, useMemo, useState } from 'react';
-import { TextInput, type FocusEvent } from 'react-native';
+import {
+  type FocusEvent,
+  Platform,
+  StyleSheet,
+  TextInput,
+  type TextStyle,
+} from 'react-native';
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 
 import { useNeo } from '../../core/hooks/useNeo';
@@ -12,6 +18,37 @@ import { useSpacingStyles } from '../../core/hooks/styles/useSpacingStyles';
 import { resolveColors } from '../../resolvers/colors';
 
 import type { InputProps } from '../../typings/components';
+
+const isAndroid = Platform.OS === 'android';
+
+/**
+ * Whenever its shadow changes, Android gives a text input new padding of its
+ * own. React Native only puts the real padding back when that changed as well,
+ * so with every new shadow this moves it by too little to see.
+ */
+function useKeepPadding(style: TextStyle): TextStyle | undefined {
+  // What Android draws the background from.
+  const paint = JSON.stringify([
+    style.boxShadow,
+    style.backgroundColor,
+    style.borderWidth,
+    style.outlineWidth,
+  ]);
+
+  const [last, setLast] = useState({ paint, nudge: 0 });
+
+  // Set while rendering, so both changes reach Android in the same update.
+  if (isAndroid && last.paint !== paint) {
+    setLast({ paint, nudge: last.nudge ? 0 : 0.01 });
+  }
+
+  const side = style.paddingEnd === undefined ? 'paddingRight' : 'paddingEnd';
+  const padding = style[side] ?? style.paddingHorizontal ?? style.padding;
+
+  return isAndroid && typeof padding === 'number'
+    ? { [side]: padding + last.nudge }
+    : undefined;
+}
 
 const AnimatedInput = Animated.createAnimatedComponent(TextInput);
 
@@ -121,9 +158,12 @@ const Input = memo(
           ...fontStyles,
           ...(shadowStyles && {
             boxShadow: `${shadowStyles.shadowSize}px ${shadowStyles.shadowSize}px 0 ${shadowStyles.shadowColor}`,
-            transitionProperty: 'boxShadow',
-            transitionTimingFunction: 'ease-in-out',
-            transitionDuration: theme.animationDuration,
+            // Android would lose the padding again with every frame.
+            ...(!isAndroid && {
+              transitionProperty: 'boxShadow',
+              transitionTimingFunction: 'ease-in-out',
+              transitionDuration: theme.animationDuration,
+            }),
           }),
           ...spacingStyles,
         }),
@@ -135,6 +175,10 @@ const Input = memo(
           spacingStyles,
           theme.animationDuration,
         ]
+      );
+
+      const keptPadding = useKeepPadding(
+        StyleSheet.flatten([inputStyles as TextStyle, style]) ?? {}
       );
 
       const defaultPlaceholderColor = useMemo(
@@ -158,7 +202,7 @@ const Input = memo(
       return (
         <AnimatedInput
           ref={ref}
-          style={[inputStyles, style]}
+          style={[inputStyles, style, keptPadding]}
           onFocus={handleFocus}
           onBlur={handleBlur}
           placeholderTextColor={placeholderTextColor ?? defaultPlaceholderColor}

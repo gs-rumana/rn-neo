@@ -1,10 +1,20 @@
-import { type ComponentRef, forwardRef, memo, useMemo } from 'react';
+import {
+  type ComponentRef,
+  forwardRef,
+  memo,
+  useContext,
+  useMemo,
+} from 'react';
 import { View } from 'react-native';
 
 import { useBackgroundStyles } from '../../core/hooks/styles/useBackgroundStyles';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
 import { useShadowStyles } from '../../core/hooks/styles/useShadowStyles';
 import { useSpacingStyles } from '../../core/hooks/styles/useSpacingStyles';
+import { useNeo } from '../../core/hooks/useNeo';
+import { TextColorContext } from '../../core/provider/textColor';
+
+import { resolveColorFromBG } from '../../resolvers/colors';
 
 import type { BoxProps } from '../../typings';
 
@@ -51,6 +61,9 @@ const Box = memo(
       },
       ref
     ) => {
+      const { theme } = useNeo();
+      const inheritedColor = useContext(TextColorContext);
+
       const backgroundStyles = useBackgroundStyles({
         backgroundColor,
       });
@@ -99,7 +112,20 @@ const Box = memo(
         [backgroundStyles, borderStyles, shadowStyles, spacingStyles, style]
       );
 
-      return <View ref={ref} style={composedStyle} {...props} />;
+      const box = <View ref={ref} style={composedStyle} {...props} />;
+
+      // The color for text on the pressable around it may not be readable here.
+      if (inheritedColor !== undefined && backgroundColor) {
+        return (
+          <TextColorContext.Provider
+            value={resolveColorFromBG(backgroundColor, theme.colors)}
+          >
+            {box}
+          </TextColorContext.Provider>
+        );
+      }
+
+      return box;
     }
   )
 );

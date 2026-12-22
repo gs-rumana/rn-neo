@@ -2,6 +2,8 @@ import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { isRTL } from '../../core/a11y/isRTL';
+import { pressOnSpace } from '../../core/a11y/pressOnSpace';
 import { useNeo } from '../../core/hooks/useNeo';
 import { useSpacingStyles } from '../../core/hooks/styles/useSpacingStyles';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
@@ -109,7 +111,8 @@ const Switch = memo(function Switch({
     (dimensions.height - thumbSize - resolvedBorderSize * 2) * 0.5;
   const maxTranslateX =
     dimensions.width - resolvedBorderSize * 2 - internalPadding * 2 - thumbSize;
-  const translateX = value ? maxTranslateX : 0;
+  // The thumb rests at the start, which is on the right in right-to-left layouts.
+  const translateX = value ? maxTranslateX * (isRTL() ? -1 : 1) : 0;
 
   const containerRadius =
     typeof borderStyles.borderRadius === 'number'
@@ -187,6 +190,7 @@ const Switch = memo(function Switch({
         backgroundStyles,
         style,
       ]}
+      {...(!disabled && pressOnSpace(() => onChange(!value)))}
       {...props}
     >
       <Animated.View style={[styles.thumb, thumbStyles]} />
