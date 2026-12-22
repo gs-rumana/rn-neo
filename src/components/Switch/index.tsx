@@ -2,6 +2,8 @@ import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { isRTL } from '../../core/a11y/isRTL';
+import { pressOnSpace } from '../../core/a11y/pressOnSpace';
 import { useNeo } from '../../core/hooks/useNeo';
 import { useSpacingStyles } from '../../core/hooks/styles/useSpacingStyles';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
@@ -46,7 +48,23 @@ const Switch = memo(function Switch({
   shadowColor,
   shadowSize,
 
-  ...spacingProps
+  padding: paddingProp,
+  paddingBottom,
+  paddingHorizontal,
+  paddingLeft,
+  paddingRight,
+  paddingTop,
+  paddingVertical,
+
+  margin,
+  marginBottom,
+  marginHorizontal,
+  marginLeft,
+  marginRight,
+  marginTop,
+  marginVertical,
+
+  ...props
 }: SwitchProps) {
   const { theme } = useNeo();
 
@@ -89,21 +107,35 @@ const Switch = memo(function Switch({
     typeof borderStyles.borderWidth === 'number' ? borderStyles.borderWidth : 0;
 
   const thumbSize = dimensions.height * 0.6;
-  const padding =
+  const internalPadding =
     (dimensions.height - thumbSize - resolvedBorderSize * 2) * 0.5;
   const maxTranslateX =
-    dimensions.width - resolvedBorderSize * 2 - padding * 2 - thumbSize;
-  const translateX = value ? maxTranslateX : 0;
+    dimensions.width - resolvedBorderSize * 2 - internalPadding * 2 - thumbSize;
+  // The thumb rests at the start, which is on the right in right-to-left layouts.
+  const translateX = value ? maxTranslateX * (isRTL() ? -1 : 1) : 0;
 
   const containerRadius =
     typeof borderStyles.borderRadius === 'number'
       ? borderStyles.borderRadius
       : 0;
-  const thumbRadius = Math.max(0, containerRadius - padding);
+  const thumbRadius = Math.max(0, containerRadius - internalPadding);
 
   const spacingStyles = useSpacingStyles({
-    padding,
-    ...spacingProps,
+    padding: paddingProp ?? internalPadding,
+    paddingBottom,
+    paddingHorizontal,
+    paddingLeft,
+    paddingRight,
+    paddingTop,
+    paddingVertical,
+
+    margin,
+    marginBottom,
+    marginHorizontal,
+    marginLeft,
+    marginRight,
+    marginTop,
+    marginVertical,
   });
 
   const containerStyles = useMemo<ViewStyle>(
@@ -142,10 +174,9 @@ const Switch = memo(function Switch({
       disabled={disabled}
       onPress={() => onChange(!value)}
       accessibilityRole="switch"
-      accessibilityState={{
-        checked: value,
-        disabled,
-      }}
+      // aria-* rather than accessibilityState, which react-native-web ignores.
+      aria-checked={value}
+      aria-disabled={!!disabled}
       style={[
         styles.container,
         containerStyles,
@@ -159,6 +190,8 @@ const Switch = memo(function Switch({
         backgroundStyles,
         style,
       ]}
+      {...(!disabled && pressOnSpace(() => onChange(!value)))}
+      {...props}
     >
       <Animated.View style={[styles.thumb, thumbStyles]} />
     </AnimatedPressable>

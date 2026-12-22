@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import {
+  type GestureResponderEvent,
   Pressable,
   StyleSheet,
   type PressableProps as RNPressableProps,
@@ -19,6 +20,7 @@ import Animated from 'react-native-reanimated';
 import Box, { type BoxRef } from '../Box';
 import Text from '../Text';
 
+import { pressOnSpace } from '../../core/a11y/pressOnSpace';
 import { useNeo } from '../../core/hooks/useNeo';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
 
@@ -173,10 +175,16 @@ export const TabsTrigger = memo(
         <AnimatedPressable
           ref={ref}
           accessibilityRole="tab"
-          accessibilityState={{ selected: active, disabled: !!disabled }}
+          // aria-* rather than accessibilityState, which react-native-web ignores.
+          aria-selected={active}
+          aria-disabled={!!disabled}
           disabled={disabled}
           onPress={handlePress}
           style={[styles.trigger, borderStyles, triggerStyles, style]}
+          {...(!disabled &&
+            pressOnSpace((event) =>
+              handlePress(event as unknown as GestureResponderEvent)
+            ))}
           {...props}
         >
           {typeof children === 'string' || typeof children === 'number' ? (

@@ -3,6 +3,9 @@ import { PixelRatio, Pressable, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { pressOnSpace } from '../../core/a11y/pressOnSpace';
+import { corner } from '../internal/Glyph';
+
 import { useNeo } from '../../core/hooks/useNeo';
 import { useSpacingStyles } from '../../core/hooks/styles/useSpacingStyles';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
@@ -47,15 +50,47 @@ const Checkbox = memo(function Checkbox({
 
   style,
 
-  ...spacingProps
+  onPressIn,
+  onPressOut,
+
+  padding,
+  paddingBottom,
+  paddingHorizontal,
+  paddingLeft,
+  paddingRight,
+  paddingTop,
+  paddingVertical,
+
+  margin,
+  marginBottom,
+  marginHorizontal,
+  marginLeft,
+  marginRight,
+  marginTop,
+  marginVertical,
+
+  ...props
 }: CheckboxProps & { style?: ViewStyle }) {
   const { theme } = useNeo();
 
   const [pressed, setPressed] = useState(false);
 
   const spacingStyles = useSpacingStyles({
-    padding: 0,
-    ...spacingProps,
+    padding: padding ?? 0,
+    paddingBottom,
+    paddingHorizontal,
+    paddingLeft,
+    paddingRight,
+    paddingTop,
+    paddingVertical,
+
+    margin,
+    marginBottom,
+    marginHorizontal,
+    marginLeft,
+    marginRight,
+    marginTop,
+    marginVertical,
   });
 
   const borderStyles = useBorderStyles({
@@ -144,6 +179,7 @@ const Checkbox = memo(function Checkbox({
     return {
       width: short,
       height: unit * TICK.long,
+      ...corner,
       borderRightWidth: stroke,
       borderBottomWidth: stroke,
       borderColor: resolvedCheckColor,
@@ -158,8 +194,14 @@ const Checkbox = memo(function Checkbox({
   return (
     <AnimatedPressable
       disabled={disabled}
-      onPressIn={() => setPressed(true)}
-      onPressOut={() => setPressed(false)}
+      onPressIn={(event) => {
+        setPressed(true);
+        onPressIn?.(event);
+      }}
+      onPressOut={(event) => {
+        setPressed(false);
+        onPressOut?.(event);
+      }}
       onPress={() => onChange(!checked)}
       style={[
         containerStyle,
@@ -173,10 +215,11 @@ const Checkbox = memo(function Checkbox({
         style,
       ]}
       accessibilityRole="checkbox"
-      accessibilityState={{
-        checked,
-        disabled,
-      }}
+      // aria-* rather than accessibilityState, which react-native-web ignores.
+      aria-checked={checked}
+      aria-disabled={!!disabled}
+      {...(!disabled && pressOnSpace(() => onChange(!checked)))}
+      {...props}
     >
       {checked ? <View style={tickStyle} /> : null}
     </AnimatedPressable>

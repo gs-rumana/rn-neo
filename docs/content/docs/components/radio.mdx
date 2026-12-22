@@ -99,5 +99,6 @@ for the full list.</Callout>
 
 ## Accessibility
 
-Radio sets `accessibilityRole="radio"` and passes `selected` and `disabled` to
-`accessibilityState` automatically.
+Radio sets `accessibilityRole="radio"` and tells screen readers whether it is
+checked (from `selected`) and disabled. Pass `accessibilityLabel` to name it. Other
+`Pressable` props, such as `testID`, `hitSlop` and `onLongPress`, work too.

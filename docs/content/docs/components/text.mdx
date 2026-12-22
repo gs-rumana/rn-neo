@@ -35,6 +35,8 @@ import { Text } from 'rn-neo';
 - Uses `textShadowOffset` with `textShadowRadius: 0` for the hard shadow look.
 - `color` accepts any theme color token (`primary`, `onBackground`, `surface`, …)
   or a standard CSS color string.
+- In a [`Pressable`](/docs/components/pressable), the default `color` is one that is
+  readable on its background.
 - `fontSize` and `fontWeight` map to values defined in your `NeoConfig`.
 - Spacing props position text blocks without extra wrapper views.
 
@@ -49,11 +51,11 @@ import { Text } from 'rn-neo';
 
 ### Font
 
-| Prop         | Type                             | Default    | Description                                                                                                                                                |
-| :----------- | :------------------------------- | :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fontSize`   | `FontSize`                       | —          | Font size token. Uses React Native's own size when not set.                                                                                                |
-| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | `'normal'` | Font weight token. Maps to a font family in `config.fonts`, where all three [look the same by default](/docs/customization#font-weight-tokens-fontweight). |
-| `fontFamily` | `string`                         | —          | Custom font family string.                                                                                                                                 |
+| Prop         | Type                             | Default    | Description                                                                                                      |
+| :----------- | :------------------------------- | :--------- | :--------------------------------------------------------------------------------------------------------------- |
+| `fontSize`   | `FontSize`                       | —          | Font size token. Uses React Native's own size when not set.                                                      |
+| `fontWeight` | `'normal' \| 'medium' \| 'bold'` | `'normal'` | Font weight token. Maps to a font family in [`config.fonts`](/docs/customization#font-weight-tokens-fontweight). |
+| `fontFamily` | `string`                         | —          | Custom font family string.                                                                                       |
 
 ### Shadow
 

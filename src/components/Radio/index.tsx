@@ -2,6 +2,7 @@ import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { pressOnSpace } from '../../core/a11y/pressOnSpace';
 import { useNeo } from '../../core/hooks/useNeo';
 import { useSpacingStyles } from '../../core/hooks/styles/useSpacingStyles';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
@@ -50,13 +51,42 @@ const Radio = memo(function Radio({
 
   style,
 
-  ...spacingProps
+  padding,
+  paddingBottom,
+  paddingHorizontal,
+  paddingLeft,
+  paddingRight,
+  paddingTop,
+  paddingVertical,
+
+  margin,
+  marginBottom,
+  marginHorizontal,
+  marginLeft,
+  marginRight,
+  marginTop,
+  marginVertical,
+
+  ...props
 }: RadioProps & { style?: ViewStyle }) {
   const { theme } = useNeo();
 
   const spacingStyles = useSpacingStyles({
-    padding: spacingProps.padding ?? SIZE_MAP[size].padding,
-    ...spacingProps,
+    padding: padding ?? SIZE_MAP[size].padding,
+    paddingBottom,
+    paddingHorizontal,
+    paddingLeft,
+    paddingRight,
+    paddingTop,
+    paddingVertical,
+
+    margin,
+    marginBottom,
+    marginHorizontal,
+    marginLeft,
+    marginRight,
+    marginTop,
+    marginVertical,
   });
 
   const borderStyles = useBorderStyles({
@@ -150,10 +180,11 @@ const Radio = memo(function Radio({
       onPress={() => onChange(!selected)}
       style={composedStyle}
       accessibilityRole="radio"
-      accessibilityState={{
-        disabled,
-        selected,
-      }}
+      // aria-* rather than accessibilityState, which react-native-web ignores.
+      aria-checked={selected}
+      aria-disabled={!!disabled}
+      {...(!disabled && pressOnSpace(() => onChange(!selected)))}
+      {...props}
     >
       <View style={innerStyle} />
     </AnimatedPressable>

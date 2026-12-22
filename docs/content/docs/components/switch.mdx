@@ -91,5 +91,6 @@ for the full list.</Callout>
 
 ## Accessibility
 
-Switch sets `accessibilityRole="switch"` and passes `checked` (from `value`) and
-`disabled` to `accessibilityState` automatically.
+Switch sets `accessibilityRole="switch"` and tells screen readers whether it is
+checked (from `value`) and disabled. Pass `accessibilityLabel` to name it. Other
+`Pressable` props, such as `testID`, `hitSlop` and `onLongPress`, work too.
