@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Text on raw backgrounds:** `Alert`, `Badge`, `Select`, `Tabs` and `Toast` pick black or white text when the background isn't a theme token. The text used to get the same color as the background.
+- **Checkbox, Radio and Switch props:** they pass `accessibilityLabel`, `testID`, `hitSlop`, `onLongPress` and other `Pressable` props on, instead of dropping them. Thanks to [@harry0x](https://github.com/harry0x).
+- **Checkbox, Radio and Switch state:** screen readers hear whether they are checked on web, and `Radio` is announced as checked instead of selected.
 
 ---
 
