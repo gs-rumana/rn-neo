@@ -228,8 +228,9 @@ const myConfig: Partial<NeoConfig> = {
 #### Font weight tokens (`FontWeight`)
 
 Maps weight names to font family strings. The library uses these internally when
-rendering text with a specific `fontWeight` prop. All three default to the same
-system font, so `fontWeight="bold"` looks the same as `normal` until you set them.
+rendering text with a specific `fontWeight` prop. All three default to the system
+font, drawn in weight 400, 500 or 700. A custom font is used as it is, so give
+each weight its own font.
 
 | Token    | Default    |
 | :------- | :--------- |

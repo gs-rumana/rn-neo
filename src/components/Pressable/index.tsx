@@ -11,6 +11,9 @@ import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
 import { useFontStyles } from '../../core/hooks/styles/useFontStyles';
 import { useShadowStyles } from '../../core/hooks/styles/useShadowStyles';
 import { useSpacingStyles } from '../../core/hooks/styles/useSpacingStyles';
+import { TextColorContext } from '../../core/provider/textColor';
+
+import { resolveColorFromBG } from '../../resolvers/colors';
 
 import type { PressableProps } from '../../typings/components';
 
@@ -119,6 +122,9 @@ const Pressable = memo(
         textColor,
       });
 
+      const childColor =
+        textColor ?? resolveColorFromBG(backgroundColor, theme.colors);
+
       const animatedStyle = useMemo(() => {
         if (!shadowStyles) {
           return {};
@@ -190,7 +196,17 @@ const Pressable = memo(
           }}
           {...props}
         >
-          {children}
+          {typeof children === 'function' ? (
+            (state) => (
+              <TextColorContext.Provider value={childColor}>
+                {children(state)}
+              </TextColorContext.Provider>
+            )
+          ) : (
+            <TextColorContext.Provider value={childColor}>
+              {children}
+            </TextColorContext.Provider>
+          )}
         </AnimatedPressable>
       );
     }
