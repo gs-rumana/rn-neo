@@ -47,6 +47,9 @@ const Checkbox = memo(function Checkbox({
 
   style,
 
+  onPressIn,
+  onPressOut,
+
   padding,
   paddingBottom,
   paddingHorizontal,
@@ -187,8 +190,14 @@ const Checkbox = memo(function Checkbox({
   return (
     <AnimatedPressable
       disabled={disabled}
-      onPressIn={() => setPressed(true)}
-      onPressOut={() => setPressed(false)}
+      onPressIn={(event) => {
+        setPressed(true);
+        onPressIn?.(event);
+      }}
+      onPressOut={(event) => {
+        setPressed(false);
+        onPressOut?.(event);
+      }}
       onPress={() => onChange(!checked)}
       style={[
         containerStyle,
@@ -202,10 +211,9 @@ const Checkbox = memo(function Checkbox({
         style,
       ]}
       accessibilityRole="checkbox"
-      accessibilityState={{
-        checked,
-        disabled,
-      }}
+      // aria-* rather than accessibilityState, which react-native-web ignores.
+      aria-checked={checked}
+      aria-disabled={!!disabled}
       {...props}
     >
       {checked ? <View style={tickStyle} /> : null}

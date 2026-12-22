@@ -86,5 +86,6 @@ const [checked, setChecked] = useState(false);
 
 ## Accessibility
 
-Checkbox sets `accessibilityRole="checkbox"` and passes `checked` and `disabled`
-to `accessibilityState` automatically.
+Checkbox sets `accessibilityRole="checkbox"` and tells screen readers whether it is
+checked (from `checked`) and disabled. Pass `accessibilityLabel` to name it. Other
+`Pressable` props, such as `testID`, `hitSlop` and `onLongPress`, work too.

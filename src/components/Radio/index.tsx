@@ -179,10 +179,9 @@ const Radio = memo(function Radio({
       onPress={() => onChange(!selected)}
       style={composedStyle}
       accessibilityRole="radio"
-      accessibilityState={{
-        disabled,
-        checked: selected,
-      }}
+      // aria-* rather than accessibilityState, which react-native-web ignores.
+      aria-checked={selected}
+      aria-disabled={!!disabled}
       {...props}
     >
       <View style={innerStyle} />

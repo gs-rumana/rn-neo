@@ -171,10 +171,9 @@ const Switch = memo(function Switch({
       disabled={disabled}
       onPress={() => onChange(!value)}
       accessibilityRole="switch"
-      accessibilityState={{
-        checked: value,
-        disabled,
-      }}
+      // aria-* rather than accessibilityState, which react-native-web ignores.
+      aria-checked={value}
+      aria-disabled={!!disabled}
       style={[
         styles.container,
         containerStyles,
