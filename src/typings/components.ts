@@ -79,6 +79,20 @@ interface AccordionMultipleProps {
 export type AccordionProps = BoxProps &
   (AccordionSingleProps | AccordionMultipleProps);
 
+export interface AccordionPanelProps extends BoxProps, FontProps {
+  title: string;
+  multiple?: never;
+  value?: never;
+  defaultValue?: never;
+  onChange?: never;
+  /** Pass with onExpandedChange to control the panel. */
+  expanded?: boolean;
+  /** Initial state when uncontrolled. Defaults to collapsed. */
+  defaultExpanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
+  disabled?: boolean;
+}
+
 export interface AccordionItemProps extends BoxProps {
   /**
    * Identifies the item.
@@ -283,6 +297,14 @@ interface CalendarBaseProps extends Omit<BoxProps, 'children'> {
 export type CalendarProps = CalendarBaseProps &
   (CalendarSingleProps | CalendarRangeProps);
 
+export interface ButtonProps extends Omit<PressableProps, 'children'> {
+  /** Label rendered inside Text. */
+  children: ReactNode;
+  /** Leading element, replaced by a spinner while loading. */
+  icon?: ReactNode;
+  size?: ComponentSize;
+}
+
 export interface CardProps extends BoxProps {}
 
 export interface CarouselRef {
@@ -351,6 +373,14 @@ export interface CarouselProps extends SpacingProps {
 
   style?: StyleProp<ViewStyle>;
   testID?: string;
+}
+
+export interface DividerProps
+  extends
+    Omit<ViewProps, 'children'>,
+    Pick<BorderProps, 'borderSize' | 'borderColor'>,
+    Pick<SpacingProps, Extract<keyof SpacingProps, `margin${string}`>> {
+  orientation?: 'horizontal' | 'vertical';
 }
 
 export interface DialogProps extends BoxProps {

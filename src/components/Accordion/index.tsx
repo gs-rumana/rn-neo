@@ -24,6 +24,7 @@ import Box, { type BoxRef } from '../Box';
 import Glyph from '../internal/Glyph';
 import { capRadius, PressedTint, wrapText } from '../internal/parts';
 
+import { useMotionDuration } from '../../core/hooks/useMotionDuration';
 import { useNeo } from '../../core/hooks/useNeo';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
 
@@ -34,6 +35,7 @@ import type {
   AccordionContentProps,
   AccordionItemProps,
   AccordionProps,
+  AccordionPanelProps,
   AccordionTriggerProps,
 } from '../../typings/components';
 
@@ -76,6 +78,115 @@ const toList = (value: string | string[] | null | undefined) =>
   value == null ? [] : Array.isArray(value) ? value : [value];
 
 export const Accordion = memo(
+  forwardRef<BoxRef, AccordionProps | AccordionPanelProps>((props, ref) =>
+    'title' in props ? (
+      <Panel ref={ref} {...props} />
+    ) : (
+      <AccordionGroup ref={ref} {...props} />
+    )
+  )
+);
+
+Accordion.displayName = 'Accordion';
+
+const Panel = forwardRef<BoxRef, AccordionPanelProps>(
+  (
+    {
+      title,
+      children,
+      expanded,
+      defaultExpanded = false,
+      onExpandedChange,
+      fontSize,
+      fontWeight,
+      fontFamily,
+      textColor,
+      backgroundColor = 'surface',
+      accessibilityLabel = title,
+      ...props
+    },
+    ref
+  ) => {
+    const [internal, setInternal] = useState(defaultExpanded);
+    const open = expanded ?? internal;
+    const context = useMemo<AccordionContextValue>(
+      () => ({
+        values: open ? ['panel'] : [],
+        toggle: () => {
+          if (expanded === undefined) setInternal(!open);
+          onExpandedChange?.(!open);
+        },
+      }),
+      [expanded, onExpandedChange, open]
+    );
+
+    return (
+      <AccordionContext.Provider value={context}>
+        <AccordionItem
+          {...props}
+          value="panel"
+          ref={ref}
+          backgroundColor={backgroundColor}
+        >
+          <AccordionTrigger
+            accessibilityLabel={accessibilityLabel}
+            activeBackgroundColor={backgroundColor}
+            fontSize={fontSize}
+            fontWeight={fontWeight}
+            fontFamily={fontFamily}
+            textColor={textColor}
+            indicator={
+              <PanelIndicator
+                open={open}
+                backgroundColor={backgroundColor}
+                textColor={textColor}
+              />
+            }
+          >
+            {title}
+          </AccordionTrigger>
+          <AccordionContent>{children}</AccordionContent>
+        </AccordionItem>
+      </AccordionContext.Provider>
+    );
+  }
+);
+Panel.displayName = 'AccordionPanel';
+
+function PanelIndicator({
+  open,
+  backgroundColor,
+  textColor,
+}: Pick<AccordionPanelProps, 'textColor'> & {
+  open: boolean;
+  backgroundColor: NeoBgColor;
+}) {
+  const { theme } = useNeo();
+  const duration = useMotionDuration();
+  const color = resolveColors(
+    textColor ?? resolveColorFromBG(backgroundColor, theme.colors),
+    theme.colors
+  );
+  const turn = useMemo<ViewStyle>(
+    () => ({
+      position: 'absolute',
+      transform: [{ rotate: open ? '0deg' : '90deg' }],
+      transitionProperty: 'transform',
+      transitionDuration: duration,
+    }),
+    [duration, open]
+  );
+  return (
+    <View>
+      <Glyph name="minus" color={color} />
+      <Animated.View style={turn}>
+        <Glyph name="minus" color={color} />
+      </Animated.View>
+    </View>
+  );
+}
+
+const AccordionGroup = memo(
   forwardRef<BoxRef, AccordionProps>((accordionProps, ref) => {
     const { multiple, value, defaultValue, onChange, style, ...props } =
       accordionProps;
@@ -119,7 +230,7 @@ export const Accordion = memo(
   })
 );
 
-Accordion.displayName = 'Accordion';
+AccordionGroup.displayName = 'AccordionGroup';
 
 export const AccordionItem = memo(
   forwardRef<BoxRef, AccordionItemProps>(
@@ -222,12 +333,14 @@ export const AccordionTrigger = memo(
       ref
     ) => {
       const { theme, config } = useNeo();
+      const duration = useMotionDuration();
       const { open, disabled, toggle, contentId, backgroundColor } =
         useAccordionItem('AccordionTrigger');
 
-      const color = open
-        ? resolveColorFromBG(activeBackgroundColor, theme.colors)
-        : (textColor ?? resolveColorFromBG(backgroundColor, theme.colors));
+      const color =
+        open && activeBackgroundColor !== backgroundColor
+          ? resolveColorFromBG(activeBackgroundColor, theme.colors)
+          : (textColor ?? resolveColorFromBG(backgroundColor, theme.colors));
       const resolvedColor = resolveColors(color, theme.colors);
 
       const triggerStyles = useMemo<ViewStyle>(
@@ -239,11 +352,18 @@ export const AccordionTrigger = memo(
           opacity: disabled ? 0.5 : 1,
           ...(theme.animation && {
             transitionProperty: ['backgroundColor', 'opacity'],
-            transitionDuration: theme.animationDuration,
+            transitionDuration: duration,
             transitionTimingFunction: 'ease-in-out',
           }),
         }),
-        [activeBackgroundColor, config.spacing.lg, disabled, open, theme]
+        [
+          activeBackgroundColor,
+          config.spacing.lg,
+          disabled,
+          duration,
+          open,
+          theme,
+        ]
       );
 
       const handlePress: RNPressableProps['onPress'] = (event) => {
@@ -304,18 +424,18 @@ function Chevron({
   open: boolean;
   color: string | undefined;
 }) {
-  const { theme } = useNeo();
+  const duration = useMotionDuration();
 
   const turn = useMemo<ViewStyle>(
     () => ({
       transform: [{ rotate: open ? '180deg' : '0deg' }],
-      ...(theme.animation && {
+      ...(duration > 0 && {
         transitionProperty: 'transform',
-        transitionDuration: theme.animationDuration,
+        transitionDuration: duration,
         transitionTimingFunction: 'ease-in-out',
       }),
     }),
-    [open, theme.animation, theme.animationDuration]
+    [open, duration]
   );
 
   return (
@@ -332,7 +452,8 @@ export const AccordionContent = memo(
       const { open, contentId, backgroundColor, rule } =
         useAccordionItem('AccordionContent');
 
-      const animated = !!theme.animation;
+      const duration = useMotionDuration();
+      const animated = duration > 0;
 
       // An item that starts open shows its content at its own height until that is measured.
       const [height, setHeight] = useState<number>();
@@ -345,7 +466,7 @@ export const AccordionContent = memo(
         }
       }, [height]);
 
-      const leaving = useLeaving(open, theme.animationDuration ?? 0);
+      const leaving = useLeaving(open, duration);
 
       const color = resolveColorFromBG(
         props.backgroundColor ?? backgroundColor,
@@ -354,22 +475,24 @@ export const AccordionContent = memo(
 
       const slide = useMemo<ViewStyle>(
         () => ({
+          opacity: open ? 1 : 0,
           height: free ? undefined : open ? (height ?? 0) : 0,
           ...(animated && {
-            transitionProperty: 'height',
+            transitionProperty: ['height', 'opacity'],
             // Reanimated can't animate from no height to a number: it would
             // show the content closed for a frame.
-            transitionDuration: settled ? theme.animationDuration : 0,
+            transitionDuration: settled ? duration : 0,
             transitionTimingFunction: 'ease-in-out',
           }),
         }),
-        [animated, free, height, open, settled, theme.animationDuration]
+        [animated, free, height, open, settled, duration]
       );
 
       return (
         <Animated.View id={contentId} style={[styles.clip, slide]}>
           {open || (animated && leaving) ? (
             <View
+              pointerEvents={open ? 'auto' : 'none'}
               aria-hidden={!open}
               onLayout={(event) => setHeight(event.nativeEvent.layout.height)}
               style={[rule, !free && styles.measured]}

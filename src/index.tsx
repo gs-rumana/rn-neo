@@ -17,11 +17,13 @@ export {
 export { default as Alert } from './components/Alert';
 export { Avatar, AvatarGroup } from './components/Avatar';
 export { default as Badge } from './components/Badge';
+export { default as Button } from './components/Button';
 export { default as Box } from './components/Box';
 export { default as Calendar } from './components/Calendar';
 export { default as Card } from './components/Card';
 export { default as Carousel } from './components/Carousel';
 export { default as Checkbox } from './components/Checkbox';
+export { default as Divider } from './components/Divider';
 export { default as Dialog } from './components/Dialog';
 export { default as DropdownMenu } from './components/DropdownMenu';
 export { default as Field } from './components/Field';

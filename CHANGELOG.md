@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Button` supports text labels, icons, and transitions into and out of a loading state.
+- `Divider` draws a horizontal or vertical line using border tokens.
+- `Accordion` accepts a `title` for a single panel with optional controlled expansion.
+
+### Changed
+
+- Avatar photos fade in over the fallback. Accordion content fades as it slides.
+- Pressable transitions background and opacity even without a shadow. Pressable, Button, Avatar, and Accordion respect reduced motion at startup.
+
 ---
 
 ## [0.6.0] - 2026-12-22

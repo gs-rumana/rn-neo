@@ -7,6 +7,24 @@ Four parts that work together: `Accordion` holds which items are open,
 `AccordionItem` is one bordered box, `AccordionTrigger` is the row you press,
 and `AccordionContent` is what slides open below it.
 
+## Single panel
+
+Pass a `title` to use a single panel with a plus/minus indicator. It starts
+closed unless you set `defaultExpanded`. To control it, pass `expanded` and
+`onExpandedChange` together. `onExpandedChange` receives a boolean in this form. Set `disabled`
+to prevent toggling. Use the compound form below for groups.
+
+```tsx
+import { Accordion } from 'rn-neo';
+
+<Accordion title="Can I collect my order?" defaultExpanded>
+  Pick up your order at the studio on Saturdays.
+</Accordion>
+```
+
+The content fades as it slides. Tap again to reverse the transition.
+The body stops accepting touches as soon as it starts closing.
+
 ## Usage
 
 ```tsx

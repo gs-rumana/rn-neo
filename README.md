@@ -125,6 +125,7 @@ export default function App() {
 | `Box` | Base layout container with border, shadow, and spacing props. |
 | `Card` | `Box` with opinionated defaults — border, shadow, and surface background enabled. |
 | `Text` | Theme-aware typography with font size, weight, and color tokens. |
+| `Divider` | Horizontal or vertical rule with border tokens and margin props. |
 | `Separator` | Line between content, with an optional label. |
 | `Item` | List row with start and end slots that can be a button or a switch. `ItemGroup` joins rows. |
 | `Avatar` | Image or initials of a person. `AvatarGroup` overlaps several. |
@@ -132,6 +133,7 @@ export default function App() {
 | `Alert` | Inline callout with a title, description, and automatic text color. |
 | `Dialog` | Modal dialog with a title, a footer, and a backdrop that can dismiss it. |
 | `Sheet` | Panel that slides up from the bottom edge. |
+| `Button` | Labeled action with an optional icon and loading spinner. |
 | `Pressable` | Touchable container with a physical press animation. |
 | `Toggle` | Button that stays on. `ToggleGroup` makes filter chips and single choices. |
 | `DropdownMenu` | Menu of actions that opens next to its button. |

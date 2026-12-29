@@ -4,6 +4,10 @@ import {
   DefaultLightTheme,
   DefaultDarkTheme,
   Card,
+  Avatar,
+  Accordion,
+  Button,
+  Divider,
   Dialog,
   Text,
   Badge,
@@ -80,6 +84,7 @@ function Showcase() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
+      <ProfileExample />
       {/* ── Card ── */}
       <Section title="Card">
         <Card>
@@ -657,6 +662,77 @@ function Showcase() {
   );
 }
 
+function ProfileExample() {
+  const [following, setFollowing] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <>
+      <Section title="Avatar, Divider & Button">
+        <Card padding="lg" backgroundColor="background">
+          <View style={styles.row}>
+            <Avatar
+              radius="full"
+              name="Maya Chen"
+              size="lg"
+              backgroundColor="secondary"
+            />
+            <View style={styles.profile}>
+              <Text fontSize="xl" fontWeight="bold">
+                Maya Chen
+              </Text>
+              <Text>Product designer</Text>
+            </View>
+            <Button
+              size="sm"
+              backgroundColor={following ? 'surface' : 'primary'}
+              onPress={() => setFollowing(!following)}
+              aria-selected={following}
+            >
+              {following ? 'Following' : 'Follow'}
+            </Button>
+          </View>
+          <Divider marginVertical="lg" />
+          <View style={styles.row}>
+            <Avatar
+              radius="full"
+              backgroundColor="primary"
+              name="Sam Rivera"
+              size="sm"
+            />
+            <Avatar
+              name="Noor Ali"
+              size="sm"
+              radius="md"
+              backgroundColor="surface"
+            />
+            <Divider orientation="vertical" />
+            <Text fontWeight="medium">2 collaborators</Text>
+          </View>
+        </Card>
+      </Section>
+
+      <Section title="Accordion">
+        <Accordion
+          title="About Maya"
+          expanded={expanded}
+          onExpandedChange={setExpanded}
+        >
+          Maya designs mobile tools for illustrators and printmakers.
+        </Accordion>
+        <Accordion
+          title="Current project"
+          backgroundColor="secondary"
+          defaultExpanded
+        >
+          A pocket guide to screen printing, from mixing inks to pulling the
+          first print.
+        </Accordion>
+      </Section>
+    </>
+  );
+}
+
 function Section({
   title,
   children,
@@ -702,6 +778,7 @@ const styles = StyleSheet.create({
     gap: 12,
     flexWrap: 'wrap',
   },
+  profile: { flex: 1, minWidth: 115 },
   skeletonRow: {
     flexDirection: 'row',
     alignItems: 'center',

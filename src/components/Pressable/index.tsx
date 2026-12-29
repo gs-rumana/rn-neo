@@ -6,6 +6,7 @@ import {
 import Animated from 'react-native-reanimated';
 
 import { useNeo } from '../../core/hooks/useNeo';
+import { useMotionDuration } from '../../core/hooks/useMotionDuration';
 import { useBackgroundStyles } from '../../core/hooks/styles/useBackgroundStyles';
 import { useBorderStyles } from '../../core/hooks/styles/useBorderStyles';
 import { useFontStyles } from '../../core/hooks/styles/useFontStyles';
@@ -73,9 +74,10 @@ const Pressable = memo(
       ref
     ) => {
       const { theme } = useNeo();
-
-      // const scale = useSharedValue(0);
+      const duration = useMotionDuration();
       const [pressed, setPressed] = useState(false);
+
+      const depressed = theme.animation && pressed && !disabled && !loading;
 
       const spacingStyles = useSpacingStyles({
         padding,
@@ -112,7 +114,7 @@ const Pressable = memo(
           shadowColor,
           shadowSize,
         },
-        pressed ? 2 : 1
+        depressed ? 2 : 1
       );
 
       const fontStyles = useFontStyles({
@@ -126,24 +128,20 @@ const Pressable = memo(
         textColor ?? resolveColorFromBG(backgroundColor, theme.colors);
 
       const animatedStyle = useMemo(() => {
-        if (!shadowStyles) {
-          return {};
-        }
+        const offset =
+          depressed && shadowStyles ? shadowStyles.shadowSize / 2 : 0;
         return {
-          transform: [
-            {
-              translateX: pressed ? shadowStyles.shadowSize / 2 : 0,
-            },
-            {
-              translateY: pressed ? shadowStyles.shadowSize / 2 : 0,
-            },
-          ],
-          boxShadow: `${shadowStyles.shadowSize}px ${shadowStyles.shadowSize}px 0 ${shadowStyles.shadowColor}`,
-          transitionProperty: ['boxShadow', 'transform', 'backgroundColor'],
-          transitionDuration: theme.animationDuration,
+          ...(shadowStyles && {
+            transform: [{ translateX: offset }, { translateY: offset }],
+            boxShadow: `${shadowStyles.shadowSize}px ${shadowStyles.shadowSize}px 0 ${shadowStyles.shadowColor}`,
+          }),
+          transitionProperty: shadowStyles
+            ? ['boxShadow', 'transform', 'backgroundColor', 'opacity']
+            : ['backgroundColor', 'opacity'],
+          transitionDuration: duration,
           transitionTimingFunction: 'ease-in-out',
         };
-      }, [pressed, shadowStyles, theme.animationDuration]);
+      }, [depressed, shadowStyles, duration]);
 
       const composedStyles = useMemo(
         () => [
@@ -175,9 +173,7 @@ const Pressable = memo(
       };
 
       const handlePressOut: RNPressableProps['onPressOut'] = (event) => {
-        if (theme.animation && !disabled && !loading) {
-          setPressed(false);
-        }
+        setPressed(false);
 
         onPressOut?.(event);
       };

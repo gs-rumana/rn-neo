@@ -9,12 +9,10 @@ import {
   useMemo,
   useState,
 } from 'react';
-import {
-  Image,
-  type ImageSourcePropType,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { type ImageSourcePropType, StyleSheet, View } from 'react-native';
+
+import Animated from 'react-native-reanimated';
+import { useMotionDuration } from '../../core/hooks/useMotionDuration';
 
 import Box, { type BoxRef } from '../Box';
 import Text from '../Text';
@@ -87,7 +85,13 @@ export const Avatar = memo(
       const handleLoad = useCallback(() => settle(true), [settle]);
       const handleError = useCallback(() => settle(false), [settle]);
 
-      const label = accessibilityLabel || undefined;
+      const label = accessibilityLabel?.trim() || undefined;
+      const duration = useMotionDuration();
+      const fade = {
+        transitionProperty: 'opacity',
+        transitionDuration: duration,
+        transitionTimingFunction: 'ease-out',
+      } as const;
 
       const content = fallback || getInitials(name);
       // Two letters fill the tile well. A longer fallback, such as +128, is set smaller.
@@ -108,37 +112,49 @@ export const Avatar = memo(
           style={[styles.avatar, { width: pixels, height: pixels }, style]}
           {...props}
         >
-          {result?.ok ? null : typeof content === 'string' ||
-            typeof content === 'number' ? (
-            <Text
-              color={
-                textColor ?? resolveColorFromBG(backgroundColor, theme.colors)
-              }
-              fontWeight="bold"
-              // The letters are a picture here, and have to fit in the tile.
-              allowFontScaling={false}
-              numberOfLines={1}
-              ellipsizeMode="clip"
-              style={[
-                styles.text,
-                { fontSize: pixels * Math.min(0.36, 1 / length) },
-              ]}
-            >
-              {content}
-            </Text>
-          ) : (
-            content
-          )}
-
+          <Animated.View
+            aria-hidden={!!result?.ok}
+            pointerEvents={result?.ok ? 'none' : 'auto'}
+            style={[
+              styles.fallback,
+              fade,
+              result?.ok ? styles.hidden : styles.visible,
+            ]}
+          >
+            {typeof content === 'string' || typeof content === 'number' ? (
+              <Text
+                color={
+                  textColor ?? resolveColorFromBG(backgroundColor, theme.colors)
+                }
+                fontWeight="bold"
+                // The letters are a picture here, and have to fit in the tile.
+                allowFontScaling={false}
+                numberOfLines={1}
+                ellipsizeMode="clip"
+                style={[
+                  styles.text,
+                  { fontSize: pixels * Math.min(0.36, 1 / length) },
+                ]}
+              >
+                {content}
+              </Text>
+            ) : (
+              content
+            )}
+          </Animated.View>
           {source && image !== undefined && result?.ok !== false ? (
-            <Image
+            <Animated.Image
               key={image}
               source={source}
               resizeMode="cover"
               fadeDuration={0}
               onLoad={handleLoad}
               onError={handleError}
-              style={styles.image}
+              style={[
+                styles.image,
+                fade,
+                result?.ok ? styles.visible : styles.hidden,
+              ]}
             />
           ) : null}
         </Box>
@@ -213,6 +229,9 @@ const styles = StyleSheet.create({
   text: {
     includeFontPadding: false,
   },
+  fallback: { ...fill, alignItems: 'center', justifyContent: 'center' },
+  visible: { opacity: 1 },
+  hidden: { opacity: 0 },
   image: {
     ...fill,
     width: '100%',
