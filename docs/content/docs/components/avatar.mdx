@@ -6,6 +6,10 @@ description: Picture of a person or thing, with initials as a fallback
 A bordered tile that shows an image, or the initials of a name while there is no
 image to show. `AvatarGroup` overlaps several of them in a row.
 
+The photo fades in over the fallback using `theme.animationDuration`. The
+transition is skipped when the theme disables animation or reduced motion
+is enabled at startup.
+
 ## Usage
 
 ```tsx

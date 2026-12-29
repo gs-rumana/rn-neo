@@ -1,0 +1,39 @@
+---
+title: Divider
+description: Separate sections or items with a horizontal or vertical line
+---
+
+A horizontal divider stretches across its parent. In a row, a vertical
+divider stretches to match the row height. Give the row some content or an
+explicit height so the divider has space to draw.
+
+For a line with a label, use [Separator](/docs/components/separator).
+Divider supports native view props and uses the same border tokens as Box.
+A zero theme border width produces a one-point line.
+
+## Usage
+
+```tsx
+import { Box, Divider, Text } from 'rn-neo';
+
+<Box>
+  <Text fontWeight="bold">Print run</Text>
+  <Divider marginVertical="md" />
+  <Box style={{ flexDirection: 'row' }}>
+    <Text>24 prints</Text>
+    <Divider orientation="vertical" marginHorizontal="md" />
+    <Text>3 colors</Text>
+  </Box>
+</Box>
+```
+
+## Props
+
+| Prop | Default | Description |
+| :--- | :--- | :--- |
+| `orientation` | `horizontal` | Use `vertical` inside a row. |
+| `borderColor` | `border` | Theme color token or raw color. |
+| `borderSize` | Theme border size | Thickness as a border size token or number. |
+
+Accepts [margin props](/docs/components/box#spacing) and React Native view
+props such as `style` and `testID`.

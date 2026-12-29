@@ -1,0 +1,45 @@
+---
+title: Button
+description: Trigger an action with a labeled button
+---
+
+`Button` combines [Pressable](/docs/components/pressable) with a centered
+text label. The label color follows the background. During loading, a spinner
+replaces the leading icon and the button ignores further presses.
+
+When loading starts, the icon fades into the spinner. Without an icon,
+the label shifts to make room for the spinner. The button also transitions
+between background colors and fades when disabled.
+
+These transitions use `theme.animationDuration` and are skipped when
+`theme.animation` is false or reduced motion is enabled at app startup.
+
+## Usage
+
+```tsx
+import { Button } from 'rn-neo';
+
+function SaveButton({ saving, save }: { saving: boolean; save: () => void }) {
+  return (
+    <Button onPress={save} loading={saving} backgroundColor="secondary">
+      {saving ? 'Saving…' : 'Save changes'}
+    </Button>
+  );
+}
+```
+
+## Props
+
+| Prop | Default | Description |
+| :--- | :--- | :--- |
+| `children` | Required | Label rendered inside Text. |
+| `icon` | — | Element before the label. |
+| `size` | `md` | `sm`, `md`, or `lg` sets the font size and padding. |
+| `loading` | `false` | Shows a spinner and reports a busy, disabled button to screen readers. |
+| `disabled` | `false` | Dims the button and blocks presses. |
+| `backgroundColor` | `primary` | Theme token or raw color. |
+| `textColor` | Automatic | Color of the label and spinner. |
+
+The label defaults to bold. Override the font, border, shadow, spacing, and
+press handlers with [Pressable props](/docs/components/pressable). For a
+custom layout in place of the label, use Pressable directly.

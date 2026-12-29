@@ -8292,6 +8292,7 @@ __metadata:
     react-native: "npm:0.83.6"
     react-native-builder-bob: "npm:^0.41.0"
     react-native-reanimated: "npm:^4.3.0"
+    react-native-worklets: "npm:^0.8.3"
     turbo: "npm:^2.8.21"
     typescript: "npm:^6.0.2"
   peerDependencies:
